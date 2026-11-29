@@ -21,10 +21,14 @@
 
     html, body {
       background-color: #030305;
+      /* Cinematic radial darkroom vignette background */
+      background-image: radial-gradient(circle at 50% 20%, #111118 0%, #030305 75%);
+      background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     /* Film Grain Overlay */
@@ -40,20 +44,20 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= SMART HIDING TOP NAV & FILM LEVER ================= */
+    /* ================= SMART HIDING TOP NAV & MECHANICAL LEVER ================= */
     .top-nav {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 70px;
+      height: clamp(60px, 8vh, 80px);
       background: rgba(3, 3, 5, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 2rem;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
       z-index: 100;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -62,23 +66,15 @@
       transform: translateY(-100%);
     }
 
-    .nav-brand {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
     .nav-controls {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      justify-content: space-between;
+      width: 100%;
     }
 
     .back-home {
-      font-size: 0.75rem;
+      font-size: clamp(0.7rem, 1vw, 0.8rem);
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: #a1a1aa;
@@ -90,14 +86,14 @@
       color: #ffffff;
     }
 
-    /* Physical Camera Film Advance Lever Styling */
+    /* Authentic Mechanical SLR Film Advance Lever */
     .film-lever-container {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 1rem;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.4rem 1rem;
+      padding: 0.4rem 1.1rem;
       border-radius: 999px;
       cursor: pointer;
       user-select: none;
@@ -111,72 +107,78 @@
 
     .lever-label {
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 0.8rem;
+      font-size: clamp(0.75rem, 1.1vw, 0.85rem);
       letter-spacing: 0.15em;
       color: #d4d4d8;
     }
 
-    /* Miniature Camera Winding Lever Component */
+    /* Heavy Mechanical Winding Lever Mechanism */
     .lever-mechanism {
-      width: 28px;
-      height: 14px;
+      width: 36px;
+      height: 18px;
       position: relative;
     }
 
-    .lever-pivot {
+    .lever-pivot-drum {
       position: absolute;
-      left: 0;
+      left: 2px;
       top: 1px;
-      width: 12px;
-      height: 12px;
-      background: #18181b;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle, #52525b 40%, #18181b 80%);
       border: 1px solid #71717a;
       border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      z-index: 2;
     }
 
-    .lever-arm {
+    .lever-angular-arm {
       position: absolute;
-      left: 6px;
-      top: 3px;
-      width: 22px;
-      height: 8px;
+      left: 10px;
+      top: 4px;
+      width: 32px;
+      height: 10px;
       background: linear-gradient(90deg, #27272a, #71717a);
-      border-radius: 4px;
-      transform-origin: left center;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+      border-radius: 3px 6px 6px 3px;
+      transform-origin: 2px center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.7);
+      z-index: 1;
     }
 
-    .lever-arm::after {
+    .lever-angular-arm::after {
       content: '';
       position: absolute;
-      right: -2px;
-      top: -2px;
-      width: 12px;
-      height: 12px;
-      background: #a1a1aa;
+      right: -3px;
+      top: -3px;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #d4d4d8, #52525b);
       border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
 
-    .film-lever-container.active .lever-arm {
-      transform: rotate(-40deg);
-      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    .film-lever-container.active .lever-angular-arm {
+      transform: rotate(-55deg);
+      background: linear-gradient(90deg, #1e3a8a, #60a5fa);
     }
 
     /* ================= MAIN CONTAINER ================= */
     main {
-      padding-top: 100px;
+      padding-top: clamp(80px, 12vh, 110px);
       min-height: 100vh;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
     }
 
-    /* ================= VIEW 1: GRID MODE ================= */
+    /* ================= VIEW 1: GRID MODE (Fluid & Zoom Adaptive) ================= */
     .grid-view {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 2rem;
+      width: 100%;
+      padding: clamp(1rem, 3vw, 3rem);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 25vw, 360px), 1fr));
+      gap: clamp(1rem, 2vw, 2rem);
     }
 
     .photo-card {
@@ -222,13 +224,12 @@
     .filmstrip-view {
       display: none;
       width: 100vw;
-      height: calc(100vh - 100px);
+      height: calc(100vh - clamp(80px, 12vh, 110px));
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
-      padding: 2rem 4rem;
+      padding: clamp(1rem, 3vh, 3rem) clamp(2rem, 5vw, 6rem);
       align-items: center;
-      gap: 0; /* Continuous strip layout */
       scrollbar-width: none;
     }
 
@@ -236,22 +237,21 @@
       display: none;
     }
 
-    /* Continuous Horizontal Film Strip Background */
+    /* Continuous Horizontal Film Strip Track with Sprocket Holes */
     .film-strip-track {
       display: inline-flex;
       align-items: center;
-      background: #d4d4d8; /* Neutral film base tone matching reference */
-      padding: 18px 4rem;
+      background: #d4d4d8; 
+      padding: clamp(12px, 2vh, 20px) clamp(3rem, 6vw, 6rem);
       position: relative;
-      height: 480px;
+      height: clamp(320px, 55vh, 520px);
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
-      /* Repeating sprocket holes top and bottom */
       background-image: 
         radial-gradient(circle, #030305 55%, transparent 60%),
         radial-gradient(circle, #030305 55%, transparent 60%);
       background-size: 32px 14px;
       background-repeat: repeat-x, repeat-x;
-      background-position: top 3px left 10px, bottom 3px left 10px;
+      background-position: top 4px left 12px, bottom 4px left 12px;
     }
 
     .film-frame {
@@ -259,7 +259,7 @@
       flex-direction: column;
       align-items: center;
       background: #000000;
-      margin: 0 2rem;
+      margin: 0 clamp(1.5rem, 3vw, 3rem);
       padding: 10px;
       border-radius: 2px;
       cursor: pointer;
@@ -280,7 +280,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-width: 260px;
+      min-width: clamp(200px, 25vw, 320px);
     }
 
     .film-frame img {
@@ -319,7 +319,7 @@
 
     .lightbox img {
       max-width: 90vw;
-      max-height: 85vh;
+      max-height: 82vh;
       object-fit: contain;
       border-radius: 4px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
@@ -327,7 +327,7 @@
 
     .exif-hud {
       position: absolute;
-      bottom: 2rem;
+      bottom: clamp(1.5rem, 4vh, 3rem);
       left: 50%;
       transform: translateX(-50%);
       background: rgba(15, 15, 20, 0.85);
@@ -336,11 +336,12 @@
       padding: 0.75rem 1.5rem;
       border-radius: 999px;
       display: flex;
-      gap: 1.5rem;
-      font-size: 0.75rem;
+      gap: clamp(1rem, 2vw, 2rem);
+      font-size: clamp(0.7rem, 1vw, 0.8rem);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #a1a1aa;
       letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .exif-hud span span {
@@ -350,12 +351,12 @@
 
     .lightbox-close {
       position: absolute;
-      top: 2rem;
-      right: 2rem;
+      top: clamp(1.5rem, 4vh, 2.5rem);
+      right: clamp(1.5rem, 4vw, 2.5rem);
       background: none;
       border: none;
       color: #a1a1aa;
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       cursor: pointer;
       transition: color 0.2s ease;
     }
@@ -365,33 +366,26 @@
     }
 
     @media (max-width: 768px) {
-      .film-strip-track {
-        height: 340px;
-        padding: 12px 2rem;
-      }
-      .film-frame {
-        margin: 0 1rem;
-      }
       .exif-hud {
         flex-direction: column;
         gap: 0.3rem;
         text-align: center;
         border-radius: 12px;
+        white-space: normal;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Smart Nav & Cinematic Film Lever -->
+  <!-- Top Smart Nav & Mechanical Film Lever -->
   <nav class="top-nav" id="topNav">
-    <a href="../index.html" class="nav-brand">shootwmid | Aviation</a>
     <div class="nav-controls">
       <div class="film-lever-container" id="leverToggle" title="Advance film mode">
         <span class="lever-label">FILM ADVANCE</span>
         <div class="lever-mechanism">
-          <div class="lever-pivot"></div>
-          <div class="lever-arm"></div>
+          <div class="lever-pivot-drum"></div>
+          <div class="lever-angular-arm"></div>
         </div>
       </div>
       <a href="../index.html" class="back-home">&larr; Home</a>
@@ -401,13 +395,13 @@
   <main>
     <!-- VIEW 1: Grid Mode -->
     <section class="grid-view" id="gridView">
-      <!-- Generated dynamically from the photos array below -->
+      <!-- Generated dynamically from photos array -->
     </section>
 
     <!-- VIEW 2: Horizontal Filmstrip Mode -->
     <section class="filmstrip-view" id="filmstripView">
       <div class="film-strip-track" id="filmTrack">
-        <!-- Generated dynamically from the photos array below -->
+        <!-- Generated dynamically from photos array -->
       </div>
     </section>
   </main>
@@ -440,13 +434,12 @@
     const gridView = document.getElementById('gridView');
     const filmTrack = document.getElementById('filmTrack');
 
-    // Automatically build both Grid and Filmstrip from the single array above
     function renderGallery() {
       gridView.innerHTML = '';
       filmTrack.innerHTML = '';
 
       photos.forEach((filename, index) => {
-        // 1. Build Grid Card
+        // 1. Grid Card
         const card = document.createElement('div');
         card.className = 'photo-card';
         card.dataset.full = filename;
@@ -470,7 +463,7 @@
         card.appendChild(placeholder);
         gridView.appendChild(card);
 
-        // 2. Build Film Frame inside horizontal film strip
+        // 2. Film Frame
         const frame = document.createElement('div');
         frame.className = 'film-frame';
         frame.dataset.full = filename;
@@ -517,7 +510,7 @@
     });
 
     /* =========================================================================
-       FILM LEVER TOGGLE & WHEEL-TO-HORIZONTAL MAPPING
+       LEVER TOGGLE & HORIZONTAL WHEEL SCROLLING
        ========================================================================= */
     const leverToggle = document.getElementById('leverToggle');
     const filmstripView = document.getElementById('filmstripView');
