@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>shootwmid | Aviation</title>
   
-  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
-
-  <!-- ExifReader CDN for real metadata extraction -->
   <script src="https://cdn.jsdelivr.net/npm/exifreader@4/dist/exif-reader.js"></script>
 
   <style>
@@ -21,21 +18,19 @@
 
     html, body {
       background-color: #030101;
-      /* Rich, deep darkroom red safe-light gradients with multi-zone lighting */
       background-image: 
         radial-gradient(circle at 50% -10%, rgba(185, 28, 28, 0.45) 0%, rgba(127, 29, 29, 0.2) 35%, #050202 75%),
         radial-gradient(circle at 15% 90%, rgba(153, 27, 27, 0.12) 0%, transparent 45%),
         radial-gradient(circle at 85% 85%, rgba(69, 10, 10, 0.2) 0%, transparent 50%);
       background-attachment: fixed;
       color: #f4f4f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Times New Roman", Times, Georgia, serif;
       overflow-x: hidden;
       line-height: 1.5;
       min-height: 100vh;
       position: relative;
     }
 
-    /* Heavy Film Grain & Darkroom Wall Texture Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -54,7 +49,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      padding: 1.5rem 2.5rem;
+      padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.5rem);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -73,17 +68,18 @@
     }
 
     .back-home {
-      font-size: 0.75rem;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: clamp(0.75rem, 1vw, 0.85rem);
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: #d4d4d8;
-      background: rgba(20, 10, 10, 0.85);
+      background: rgba(20, 10, 10, 0.88);
       border: 1px solid rgba(239, 68, 68, 0.3);
       backdrop-filter: blur(10px);
-      padding: 0.6rem 1.1rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
       transition: all 0.2s ease;
     }
 
@@ -93,100 +89,100 @@
       background: rgba(40, 15, 15, 0.95);
     }
 
-    /* ================= OPAQUE CAMERA BODY HOUSING FOR THE LEVER ================= */
+    /* ================= OPAQUE CAMERA BODY & SICKLE FILM ADVANCE LEVER ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
       cursor: pointer;
       user-select: none;
-      /* Solid camera top-plate body texture with simulated leatherette grain and metallic rim */
-      background-color: #121215;
+      background-color: #141417;
       background-image: 
-        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 60%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.15'/%3E%3C/svg%3E");
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.18'/%3E%3C/svg%3E");
       border: 1.5px solid #27272a;
-      border-top-color: #3f3f46; /* Highlighted top bevel edge */
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: all 0.25s ease;
+      border-top-color: #52525b;
+      padding: 0.6rem 1.1rem;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .film-lever-wrapper:hover {
-      border-color: #52525b;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border-color: #71717a;
       transform: translateY(-1px);
     }
 
     .slr-lever-housing {
       position: relative;
-      width: 110px;
-      height: 44px;
+      width: 118px;
+      height: 48px;
     }
 
-    /* Knurled Winding Drum Base positioned on the RIGHT */
+    /* Knurled Winding Drum Base (Right Fulcrum) */
     .slr-drum {
       position: absolute;
       right: 8px;
-      top: 4px;
-      width: 34px;
-      height: 34px;
+      top: 5px;
+      width: 36px;
+      height: 36px;
       background: radial-gradient(circle, #e4e4e7 30%, #52525b 75%, #18181b 95%);
       border: 1.5px solid #d4d4d8;
       border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.85);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
       z-index: 2;
     }
 
     .slr-drum::after {
       content: '';
       position: absolute;
-      inset: 8px;
-      background: #09090b;
+      inset: 7px;
+      background-color: #121215;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cap'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cap)' opacity='0.3'/%3E%3C/svg%3E");
       border-radius: 50%;
       border: 1px solid #3f3f46;
     }
 
-    /* Sickle-Curved Winding Arm pivoting from the right, extending left */
+    /* Tapered Crescent Sickle Arm */
     .slr-arm {
       position: absolute;
       right: 22px;
       top: 10px;
-      width: 82px;
-      height: 20px;
-      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 60%, #3f3f46 100%);
-      border-radius: 16px 4px 4px 16px;
+      width: 86px;
+      height: 24px;
+      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 50%, #27272a 100%);
+      border-radius: 18px 6px 12px 24px;
       transform-origin: right center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.75);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75);
       z-index: 1;
     }
 
-    /* Ergonomic Plastic Thumb Grip on the left tip */
+    /* Molded Ergonomic Beveled Thumb Grip Tip */
     .slr-arm::after {
       content: '';
       position: absolute;
-      left: -4px;
-      top: -3px;
-      width: 22px;
-      height: 26px;
-      background: linear-gradient(225deg, #27272a 0%, #09090b 100%);
+      left: -6px;
+      top: -2px;
+      width: 26px;
+      height: 28px;
+      background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
       border: 1.5px solid #52525b;
-      border-radius: 10px 6px 6px 10px;
-      box-shadow: -2px 2px 6px rgba(0,0,0,0.6);
+      border-radius: 14px 4px 10px 14px;
+      transform: rotate(-12deg);
+      box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
     }
 
-    /* Active State: Counterclockwise sweep */
+    /* Active State: 135° Counterclockwise Sweep */
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
-      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 60%, #52525b 100%);
+      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 50%, #52525b 100%);
     }
 
     /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
     main {
       position: relative;
-      padding-top: 120px;
+      padding-top: clamp(100px, 14vh, 130px);
       min-height: 100vh;
       width: 100%;
       z-index: 10;
@@ -196,9 +192,9 @@
     .grid-view {
       max-width: 1500px;
       margin: 0 auto;
-      padding: 3rem;
-      columns: 320px;
-      column-gap: 2rem;
+      padding: clamp(1.25rem, 3vw, 3rem);
+      columns: clamp(260px, 24vw, 340px);
+      column-gap: clamp(1.25rem, 2vw, 2rem);
       opacity: 1;
       transform: translateX(0);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
@@ -211,7 +207,7 @@
       pointer-events: none;
       visibility: hidden;
       position: absolute;
-      top: 120px;
+      top: clamp(100px, 14vh, 130px);
       left: 0;
       right: 0;
     }
@@ -222,7 +218,7 @@
       border-radius: 12px;
       overflow: hidden;
       break-inside: avoid;
-      margin-bottom: 2rem;
+      margin-bottom: clamp(1.25rem, 2vw, 2rem);
       width: 100%;
       cursor: pointer;
       border: 1px solid rgba(239, 68, 68, 0.15);
@@ -230,7 +226,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .photo-card.is-placeholder {
@@ -239,7 +235,7 @@
 
     .photo-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(239, 68, 68, 0.4);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .photo-card img {
@@ -295,10 +291,9 @@
       display: inline-flex;
       align-items: center;
       background: #d4d4d8; 
-      padding: 20px 8vw;
+      padding: clamp(14px, 2.2vh, 22px) 8vw;
       position: relative;
-      height: 65vh;
-      min-height: 400px;
+      height: clamp(320px, 64vh, 640px);
       min-width: 100vw;
       width: max-content;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
@@ -321,7 +316,7 @@
       cursor: pointer;
       vertical-align: middle;
       height: 100%;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
       transition: transform 0.3s ease;
     }
 
@@ -336,7 +331,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-width: 280px;
+      min-width: clamp(200px, 24vw, 320px);
     }
 
     .film-frame img {
@@ -383,36 +378,36 @@
 
     .exif-hud {
       position: absolute;
-      bottom: 2.5rem;
+      bottom: clamp(1.25rem, 3.5vh, 2.5rem);
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(30, 10, 10, 0.85);
-      border: 1px solid rgba(239, 68, 68, 0.2);
+      background: rgba(30, 10, 10, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.25);
       backdrop-filter: blur(8px);
       padding: 0.75rem 1.5rem;
       border-radius: 999px;
       display: flex;
-      gap: 2rem;
-      font-size: 0.8rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      gap: clamp(1rem, 2vw, 2rem);
+      font-size: clamp(0.7rem, 1vw, 0.82rem);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      letter-spacing: 0.08em;
       color: #d4d4d8;
-      letter-spacing: 0.05em;
       white-space: nowrap;
     }
 
     .exif-hud span span {
       color: #ffffff;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .lightbox-close {
       position: absolute;
-      top: 2rem;
-      right: 2.5rem;
+      top: clamp(1.25rem, 3vh, 2rem);
+      right: clamp(1.5rem, 3.5vw, 2.5rem);
       background: none;
       border: none;
       color: #a1a1aa;
-      font-size: 1.8rem;
+      font-size: 2rem;
       cursor: pointer;
       transition: color 0.2s ease;
     }
@@ -422,12 +417,6 @@
     }
 
     @media (max-width: 768px) {
-      .floating-header {
-        padding: 1rem 1.5rem;
-      }
-      .grid-view {
-        padding: 1.5rem;
-      }
       .exif-hud {
         flex-direction: column;
         gap: 0.3rem;
