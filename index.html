@@ -120,7 +120,7 @@
     #shader-canvas canvas {
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover; /* Prevents mobile squishing */
+      object-fit: cover;
     }
 
     .hero-overlay {
@@ -162,20 +162,6 @@
     .scroll-cue:hover {
       color: #ffffff;
       transform: translateY(3px);
-    }
-
-    /* ================= GENIE SCROLL REVEAL WRAPPER ================= */
-    .genie-section {
-      opacity: 0;
-      transform: translateY(70px) scale(0.88) perspective(900px) rotateX(8deg);
-      transform-origin: bottom center;
-      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
-      will-change: transform, opacity;
-    }
-
-    .genie-section.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1) perspective(900px) rotateX(0deg);
     }
 
     /* ================= FULLY ROUNDED THICK 3D CAROUSEL CARDS ================= */
@@ -472,7 +458,7 @@
   </header>
 
   <!-- 2. QUICK PREVIEW (ROUNDED THICK 3D CAROUSEL CARDS) -->
-  <section id="preview" class="preview-section genie-section">
+  <section id="preview" class="preview-section">
     <h2 class="section-title">Quick Preview</h2>
     <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
 
@@ -490,7 +476,7 @@
   </section>
 
   <!-- 3. FOLDER NAVIGATION BUTTONS -->
-  <section id="galleries" class="categories-section genie-section">
+  <section id="galleries" class="categories-section">
     <h2 class="section-title">Explore Galleries</h2>
     <p class="section-subtitle">Select a category to view full collections</p>
 
@@ -519,7 +505,7 @@
   </section>
 
   <!-- 4. INSTAGRAM WIDGET SECTION -->
-  <section id="instagram" class="ig-section genie-section">
+  <section id="instagram" class="ig-section">
     <h2 class="section-title">Latest on Instagram</h2>
     <p class="section-subtitle">Live feed from @mid.gonna.shoot.you</p>
     <div class="ig-widget-box">
@@ -546,7 +532,6 @@
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       
-      // Limit pixel ratio to 2 max for performance optimization on high-res mobile screens
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
@@ -613,7 +598,6 @@
         }
       });
 
-      // Touch support for mobile interaction
       window.addEventListener('touchmove', (e) => {
         if (e.touches.length > 0) {
           const touch = e.touches[0];
@@ -764,22 +748,9 @@
     })();
 
     /* =========================================================================
-       3. GENIE SCROLL REVEAL & BACK-TO-TOP BUTTON
+       3. BACK-TO-TOP BUTTON SCROLL HANDLER
        ========================================================================= */
     (function initScrollEffects() {
-      const genieSections = document.querySelectorAll('.genie-section');
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      genieSections.forEach((sec) => observer.observe(sec));
-
       const backToTop = document.getElementById('backToTop');
       window.addEventListener('scroll', () => {
         if (window.scrollY > 500) {
