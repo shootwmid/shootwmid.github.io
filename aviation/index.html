@@ -90,7 +90,7 @@
       color: #ffffff;
     }
 
-    /* Classic Cinematic Film Advance Lever Component */
+    /* Physical Camera Film Advance Lever Styling */
     .film-lever-container {
       display: flex;
       align-items: center;
@@ -111,38 +111,56 @@
 
     .lever-label {
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-style: italic;
       font-size: 0.8rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       color: #d4d4d8;
     }
 
-    /* Mechanical Lever Arm */
-    .lever-arm {
+    /* Miniature Camera Winding Lever Component */
+    .lever-mechanism {
       width: 28px;
-      height: 12px;
-      background: linear-gradient(90deg, #52525b, #a1a1aa);
-      border-radius: 6px;
+      height: 14px;
       position: relative;
+    }
+
+    .lever-pivot {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 12px;
+      height: 12px;
+      background: #18181b;
+      border: 1px solid #71717a;
+      border-radius: 50%;
+    }
+
+    .lever-arm {
+      position: absolute;
+      left: 6px;
+      top: 3px;
+      width: 22px;
+      height: 8px;
+      background: linear-gradient(90deg, #27272a, #71717a);
+      border-radius: 4px;
+      transform-origin: left center;
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
 
     .lever-arm::after {
       content: '';
       position: absolute;
-      right: -3px;
-      top: -3px;
-      width: 18px;
-      height: 18px;
-      background: #e4e4e7;
+      right: -2px;
+      top: -2px;
+      width: 12px;
+      height: 12px;
+      background: #a1a1aa;
       border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
 
     .film-lever-container.active .lever-arm {
-      transform: rotate(-35deg);
-      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      transform: rotate(-40deg);
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
     }
 
     /* ================= MAIN CONTAINER ================= */
@@ -192,17 +210,15 @@
       transform: scale(1.03);
     }
 
-    /* Elegant placeholder styling when image is missing */
     .photo-card .placeholder-art {
       color: #3f3f46;
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-style: italic;
       font-size: 1rem;
       letter-spacing: 0.1em;
       pointer-events: none;
     }
 
-    /* ================= VIEW 2: FILMSTRIP MODE ================= */
+    /* ================= VIEW 2: HORIZONTAL FILMSTRIP MODE ================= */
     .filmstrip-view {
       display: none;
       width: 100vw;
@@ -212,7 +228,7 @@
       white-space: nowrap;
       padding: 2rem 4rem;
       align-items: center;
-      gap: 4rem;
+      gap: 0; /* Continuous strip layout */
       scrollbar-width: none;
     }
 
@@ -220,17 +236,36 @@
       display: none;
     }
 
+    /* Continuous Horizontal Film Strip Background */
+    .film-strip-track {
+      display: inline-flex;
+      align-items: center;
+      background: #d4d4d8; /* Neutral film base tone matching reference */
+      padding: 18px 4rem;
+      position: relative;
+      height: 480px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+      /* Repeating sprocket holes top and bottom */
+      background-image: 
+        radial-gradient(circle, #030305 55%, transparent 60%),
+        radial-gradient(circle, #030305 55%, transparent 60%);
+      background-size: 32px 14px;
+      background-repeat: repeat-x, repeat-x;
+      background-position: top 3px left 10px, bottom 3px left 10px;
+    }
+
     .film-frame {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      background: #f4f4f5; /* Classic white light-table mount */
-      padding: 16px 16px 28px 16px;
-      border-radius: 4px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+      background: #000000;
+      margin: 0 2rem;
+      padding: 10px;
+      border-radius: 2px;
       cursor: pointer;
       vertical-align: middle;
-      height: 480px;
+      height: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       transition: transform 0.3s ease;
     }
 
@@ -245,7 +280,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-width: 280px;
+      min-width: 260px;
     }
 
     .film-frame img {
@@ -256,9 +291,8 @@
     }
 
     .film-frame .placeholder-art {
-      color: #52525b;
+      color: #71717a;
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-style: italic;
       font-size: 0.9rem;
       padding: 2rem;
     }
@@ -331,12 +365,12 @@
     }
 
     @media (max-width: 768px) {
-      .filmstrip-view {
-        padding: 1rem 2rem;
-        gap: 2rem;
+      .film-strip-track {
+        height: 340px;
+        padding: 12px 2rem;
       }
       .film-frame {
-        height: 340px;
+        margin: 0 1rem;
       }
       .exif-hud {
         flex-direction: column;
@@ -351,11 +385,14 @@
 
   <!-- Top Smart Nav & Cinematic Film Lever -->
   <nav class="top-nav" id="topNav">
-    <a href="../index.html" class="nav-brand">shootwmid / aviation</a>
+    <a href="../index.html" class="nav-brand">shootwmid | Aviation</a>
     <div class="nav-controls">
       <div class="film-lever-container" id="leverToggle" title="Advance film mode">
         <span class="lever-label">FILM ADVANCE</span>
-        <div class="lever-arm"></div>
+        <div class="lever-mechanism">
+          <div class="lever-pivot"></div>
+          <div class="lever-arm"></div>
+        </div>
       </div>
       <a href="../index.html" class="back-home">&larr; Home</a>
     </div>
@@ -364,27 +401,14 @@
   <main>
     <!-- VIEW 1: Grid Mode -->
     <section class="grid-view" id="gridView">
-      <div class="photo-card" data-full="aviation1.jpg">
-        <img src="aviation1.jpg" alt="Aviation 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="placeholder-art" style="display:none;">Plate 01</div>
-      </div>
-      <div class="photo-card" data-full="aviation2.jpg">
-        <img src="aviation2.jpg" alt="Aviation 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="placeholder-art" style="display:none;">Plate 02</div>
-      </div>
-      <div class="photo-card" data-full="aviation3.jpg">
-        <img src="aviation3.jpg" alt="Aviation 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="placeholder-art" style="display:none;">Plate 03</div>
-      </div>
-      <div class="photo-card" data-full="aviation4.jpg">
-        <img src="aviation4.jpg" alt="Aviation 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="placeholder-art" style="display:none;">Plate 04</div>
-      </div>
+      <!-- Generated dynamically from the photos array below -->
     </section>
 
-    <!-- VIEW 2: Filmstrip Mode -->
+    <!-- VIEW 2: Horizontal Filmstrip Mode -->
     <section class="filmstrip-view" id="filmstripView">
-      <!-- Populated dynamically by script -->
+      <div class="film-strip-track" id="filmTrack">
+        <!-- Generated dynamically from the photos array below -->
+      </div>
     </section>
   </main>
 
@@ -404,7 +428,81 @@
 
   <script>
     /* =========================================================================
-       1. SMART HIDING HEADER ON SCROLL
+       SINGLE SOURCE OF TRUTH: Add or remove your photos here once!
+       ========================================================================= */
+    const photos = [
+      "aviation1.jpg",
+      "aviation2.jpg",
+      "aviation3.jpg",
+      "aviation4.jpg"
+    ];
+
+    const gridView = document.getElementById('gridView');
+    const filmTrack = document.getElementById('filmTrack');
+
+    // Automatically build both Grid and Filmstrip from the single array above
+    function renderGallery() {
+      gridView.innerHTML = '';
+      filmTrack.innerHTML = '';
+
+      photos.forEach((filename, index) => {
+        // 1. Build Grid Card
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.dataset.full = filename;
+
+        const img = document.createElement('img');
+        img.src = filename;
+        img.alt = `Aviation ${index + 1}`;
+        img.loading = 'lazy';
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'placeholder-art';
+        placeholder.style.display = 'none';
+        placeholder.textContent = `Plate 0${index + 1}`;
+
+        img.onerror = () => {
+          img.style.display = 'none';
+          placeholder.style.display = 'block';
+        };
+
+        card.appendChild(img);
+        card.appendChild(placeholder);
+        gridView.appendChild(card);
+
+        // 2. Build Film Frame inside horizontal film strip
+        const frame = document.createElement('div');
+        frame.className = 'film-frame';
+        frame.dataset.full = filename;
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'film-img-wrapper';
+
+        const stripImg = document.createElement('img');
+        stripImg.src = filename;
+        stripImg.alt = `Film Frame ${index + 1}`;
+
+        const stripPlaceholder = document.createElement('div');
+        stripPlaceholder.className = 'placeholder-art';
+        stripPlaceholder.style.display = 'none';
+        stripPlaceholder.textContent = `Negative 0${index + 1}`;
+
+        stripImg.onerror = () => {
+          stripImg.style.display = 'none';
+          stripPlaceholder.style.display = 'block';
+        };
+
+        imgWrapper.appendChild(stripImg);
+        imgWrapper.appendChild(stripPlaceholder);
+        frame.appendChild(imgWrapper);
+        filmTrack.appendChild(frame);
+      });
+    }
+
+    renderGallery();
+
+    /* =========================================================================
+       SMART HIDING HEADER ON SCROLL
        ========================================================================= */
     let lastScrollY = window.scrollY;
     const topNav = document.getElementById('topNav');
@@ -419,50 +517,11 @@
     });
 
     /* =========================================================================
-       2. FILM LEVER TOGGLE & WHEEL-TO-HORIZONTAL MAPPING
+       FILM LEVER TOGGLE & WHEEL-TO-HORIZONTAL MAPPING
        ========================================================================= */
     const leverToggle = document.getElementById('leverToggle');
-    const gridView = document.getElementById('gridView');
     const filmstripView = document.getElementById('filmstripView');
     let isFilmMode = false;
-
-    function buildFilmstrip() {
-      filmstripView.innerHTML = '';
-      const cards = gridView.querySelectorAll('.photo-card');
-      
-      cards.forEach((card, index) => {
-        const img = card.querySelector('img');
-        const imgSrc = img.src;
-        const fullSrc = card.dataset.full;
-
-        const frame = document.createElement('div');
-        frame.className = 'film-frame';
-        frame.dataset.full = fullSrc;
-
-        const imgWrapper = document.createElement('div');
-        imgWrapper.className = 'film-img-wrapper';
-
-        const stripImg = document.createElement('img');
-        stripImg.src = imgSrc;
-        stripImg.alt = `Film Frame ${index + 1}`;
-        
-        // Handle missing image gracefully in film mode too
-        stripImg.onerror = () => {
-          stripImg.style.display = 'none';
-          const placeholder = document.createElement('div');
-          placeholder.className = 'placeholder-art';
-          placeholder.textContent = `Negative 0${index + 1}`;
-          imgWrapper.appendChild(placeholder);
-        };
-
-        imgWrapper.appendChild(stripImg);
-        frame.appendChild(imgWrapper);
-
-        filmstripView.appendChild(frame);
-      });
-    }
-
-    buildFilmstrip();
 
     leverToggle.addEventListener('click', () => {
       isFilmMode = !isFilmMode;
@@ -477,7 +536,6 @@
       }
     });
 
-    // Map vertical mouse wheel / trackpad scrolling to horizontal film movement
     window.addEventListener('wheel', (e) => {
       if (isFilmMode) {
         e.preventDefault();
@@ -486,7 +544,7 @@
     }, { passive: false });
 
     /* =========================================================================
-       3. LIGHTBOX & REAL EXIF METADATA READER
+       LIGHTBOX & REAL EXIF METADATA READER
        ========================================================================= */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
