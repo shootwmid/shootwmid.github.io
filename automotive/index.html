@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>shootwmid | Automotive</title>
+  
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4/dist/exif-reader.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #030101;
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(185, 28, 28, 0.45) 0%, rgba(127, 29, 29, 0.2) 35%, #050202 75%),
+        radial-gradient(circle at 15% 90%, rgba(153, 27, 27, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(69, 10, 10, 0.2) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: #f4f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ================= HEADER CONTROLS ================= */
+    .floating-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.75rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 100;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+
+    .floating-header.is-hidden {
+      transform: translateY(-130%);
+      opacity: 0;
+    }
+
+    .floating-header > * {
+      pointer-events: auto;
+    }
+
+    /* Untinted Liquid Glass Home Button */
+    .back-home {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .back-home:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    /* ================= CAMERA BODY HOUSING & PRECISION DIALS ================= */
+    .film-lever-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 240px;
+      height: 82px;
+      cursor: pointer;
+      user-select: none;
+      background-color: #222227;
+      background-image: 
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.25'/%3E%3C/svg%3E");
+      border: 1.5px solid #3f3f46;
+      border-top-color: #71717a;
+      padding: 0.6rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .slr-lever-housing {
+      position: relative;
+      width: 200px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    /* Left Silver Grooved Dial */
+    .camera-dial-left {
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      width: 38px;
+      height: 38px;
+      background: radial-gradient(circle, #f4f4f5 30%, #a1a1aa 75%, #3f3f46 95%);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 4px);
+    }
+
+    .camera-dial-left::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      background: #18181b;
+      border-radius: 50%;
+      border: 1px solid #52525b;
+    }
+
+    /* Center Silver Grooved Dial */
+    .camera-dial-center {
+      position: absolute;
+      left: 52px;
+      top: 13px;
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle, #f4f4f5 30%, #a1a1aa 75%, #3f3f46 95%);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.35) 2px, rgba(0,0,0,0.35) 3px);
+    }
+
+    /* Knurled Winding Drum Base */
+    .slr-drum {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #f4f4f5 30%, #71717a 75%, #27272a 95%);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+    }
+
+    .slr-drum::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      background-color: #18181b;
+      border-radius: 50%;
+      border: 1px solid #52525b;
+    }
+
+    /* Straight Arm with Fixed Footprint and Centered Pivot Origin */
+    .slr-arm {
+      position: absolute;
+      right: 32px;
+      top: 17px;
+      width: 100px;
+      height: 22px;
+      background: linear-gradient(90deg, #27272a, #a1a1aa 50%, #f4f4f5);
+      border-radius: 4px;
+      transform-origin: 89px center;
+      transform: rotate(0deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.75);
+      z-index: 1;
+    }
+
+    /* Tilting Tip */
+    .slr-arm::after {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: -3px;
+      width: 26px;
+      height: 28px;
+      background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
+      border: 1.5px solid #71717a;
+      border-radius: 5px;
+      transform: rotate(-15deg);
+      transform-origin: right center;
+      box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .film-lever-wrapper.active .slr-arm {
+      transform: rotate(-135deg);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main {
+      position: relative;
+      padding-top: 130px;
+      min-height: 100vh;
+      width: 100%;
+      z-index: 10;
+    }
+
+    /* ================= VIEW 1: MASONRY GRID ================= */
+    .grid-view {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 3rem 4rem;
+      columns: 320px;
+      column-gap: 2rem;
+      opacity: 1;
+      transform: translateX(0);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
+      visibility: visible;
+    }
+
+    .grid-view.is-hidden {
+      opacity: 0;
+      transform: translateX(-35vw);
+      pointer-events: none;
+      visibility: hidden;
+      position: absolute;
+      top: 130px;
+      left: 0;
+      right: 0;
+    }
+
+    .photo-card {
+      position: relative;
+      background: #09090c;
+      border-radius: 12px;
+      overflow: hidden;
+      break-inside: avoid;
+      margin-bottom: 2rem;
+      width: 100%;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .photo-card.is-placeholder {
+      min-height: 280px;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-card .placeholder-art {
+      color: #71717a;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      pointer-events: none;
+    }
+
+    /* ================= VIEW 2: FILMSTRIP ================= */
+    .filmstrip-view {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      transform: translateX(100vw);
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      z-index: 20;
+    }
+
+    .filmstrip-view::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filmstrip-view.is-active {
+      transform: translateX(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .film-strip-track {
+      display: inline-flex;
+      flex: 0 0 max-content;
+      align-items: center;
+      background: #d4d4d8; 
+      padding: 20px 8vw;
+      position: relative;
+      height: 60vh;
+      width: max-content;
+      min-width: 100vw;
+      box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
+      background-image: 
+        radial-gradient(circle, #050202 55%, transparent 60%),
+        radial-gradient(circle, #050202 55%, transparent 60%);
+      background-size: 36px 16px;
+      background-repeat: repeat-x, repeat-x;
+      background-position: top 4px left 16px, bottom 4px left 16px;
+    }
+
+    .film-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 2.5vw;
+      border-radius: 2px;
+      cursor: pointer;
+      vertical-align: middle;
+      height: 100%;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .film-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .film-img-wrapper {
+      height: 100%;
+      width: auto;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .film-frame img {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .film-frame .placeholder-art {
+      color: #71717a;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      padding: 3rem;
+    }
+
+    /* ================= LIGHTBOX & CLEAN MINIMAL EXIF HUD ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 1, 1, 0.98);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Clean Matte Solid Pill Bar */
+    .exif-hud {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111113;
+      border: 1px solid #27272a;
+      padding: 0.7rem 1.75rem;
+      border-radius: 999px;
+      display: flex;
+      gap: 2rem;
+      font-size: 0.75rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.05em;
+      color: #a1a1aa;
+      white-space: nowrap;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .exif-hud.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 10px);
+    }
+
+    .exif-hud span span {
+      color: #f4f4f5;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2.5rem;
+      background: none;
+      border: none;
+      color: #71717a;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      color: #ffffff;
+    }
+
+    .exif-toggle-btn {
+      position: absolute;
+      top: 2rem;
+      left: 2.5rem;
+      background: #111113;
+      border: 1px solid #27272a;
+      color: #a1a1aa;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .exif-toggle-btn:hover {
+      color: #ffffff;
+      border-color: #52525b;
+      background: #18181b;
+    }
+
+    @media (max-width: 768px) {
+      .exif-hud {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+        border-radius: 12px;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Controls -->
+  <header class="floating-header" id="floatingHeader">
+    <a href="../index.html" class="back-home">&larr; Home</a>
+    <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
+      <div class="slr-lever-housing">
+        <div class="camera-dial-left"></div>
+        <div class="camera-dial-center"></div>
+        <div class="slr-drum"></div>
+        <div class="slr-arm"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: Masonry Grid -->
+    <section class="grid-view" id="gridView"></section>
+
+    <!-- VIEW 2: Filmstrip -->
+    <section class="filmstrip-view" id="filmstripView">
+      <div class="film-strip-track" id="filmTrack"></div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="exif-toggle-btn" id="exifToggleBtn">EXIF [I]</button>
+    <img id="lightboxImg" src="" alt="Full Resolution View" />
+    <div class="exif-hud" id="exifHud">
+      <span>Camera: <span id="exifCamera">Reading...</span></span>
+      <span>Focal Length: <span id="exifFocal">—</span></span>
+      <span>Aperture: <span id="exifAperture">—</span></span>
+      <span>Shutter: <span id="exifShutter">—</span></span>
+      <span>ISO: <span id="exifIso">—</span></span>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+      "automotive1.jpg",
+      "automotive2.jpg",
+      "automotive3.jpg",
+      "automotive4.jpg",
+      "automotive5.jpg",
+      "automotive6.jpg",
+      "automotive7.jpg",
+      "automotive8.jpg",
+      "automotive9.jpg",
+      "automotive10.jpg",
+      "automotive11.jpg",
+      "automotive12.jpg",
+      "automotive13.jpg",
+      "automotive14.jpg",
+      "automotive15.jpg",
+      "automotive16.jpg",
+      "automotive17.jpg",
+      "automotive18.jpg",
+      "automotive19.jpg",
+      "automotive20.jpg",
+      "automotive21.jpg"
+    ];
+
+    const gridView = document.getElementById('gridView');
+    const filmTrack = document.getElementById('filmTrack');
+    let currentIndex = 0;
+
+    function renderGallery() {
+      gridView.innerHTML = '';
+      filmTrack.innerHTML = '';
+
+      photos.forEach((filename, index) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.dataset.index = index;
+        card.dataset.full = filename;
+
+        const img = document.createElement('img');
+        img.src = filename;
+        img.alt = `Automotive ${index + 1}`;
+        img.loading = 'lazy';
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'placeholder-art';
+        placeholder.style.display = 'none';
+        placeholder.textContent = `Plate 0${index + 1}`;
+
+        img.onerror = () => {
+          img.style.display = 'none';
+          placeholder.style.display = 'block';
+          card.classList.add('is-placeholder');
+        };
+
+        card.appendChild(img);
+        card.appendChild(placeholder);
+        gridView.appendChild(card);
+
+        const frame = document.createElement('div');
+        frame.className = 'film-frame';
+        frame.dataset.index = index;
+        frame.dataset.full = filename;
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'film-img-wrapper';
+
+        const stripImg = document.createElement('img');
+        stripImg.src = filename;
+        stripImg.alt = `Film Frame ${index + 1}`;
+
+        const stripPlaceholder = document.createElement('div');
+        stripPlaceholder.className = 'placeholder-art';
+        stripPlaceholder.style.display = 'none';
+        stripPlaceholder.textContent = `Negative 0${index + 1}`;
+
+        stripImg.onerror = () => {
+          stripImg.style.display = 'none';
+          stripPlaceholder.style.display = 'block';
+        };
+
+        imgWrapper.appendChild(stripImg);
+        imgWrapper.appendChild(stripPlaceholder);
+        frame.appendChild(imgWrapper);
+        filmTrack.appendChild(frame);
+      });
+    }
+
+    renderGallery();
+
+    const floatingHeader = document.getElementById('floatingHeader');
+    let lastScrollY = window.scrollY;
+    let isFilmMode = false;
+
+    window.addEventListener('scroll', () => {
+      if (isFilmMode) {
+        floatingHeader.classList.remove('is-hidden');
+        return;
+      }
+
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 80) {
+        floatingHeader.classList.add('is-hidden');
+      } else {
+        floatingHeader.classList.remove('is-hidden');
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    const leverToggle = document.getElementById('leverToggle');
+    const filmstripView = document.getElementById('filmstripView');
+
+    leverToggle.addEventListener('click', () => {
+      isFilmMode = !isFilmMode;
+      leverToggle.classList.toggle('active', isFilmMode);
+      floatingHeader.classList.remove('is-hidden');
+
+      if (isFilmMode) {
+        filmstripView.scrollLeft = 0;
+        gridView.classList.add('is-hidden');
+        filmstripView.classList.add('is-active');
+      } else {
+        filmstripView.classList.remove('is-active');
+        gridView.classList.remove('is-hidden');
+        lastScrollY = window.scrollY;
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (isFilmMode) {
+        e.preventDefault();
+        filmstripView.scrollLeft += e.deltaY * 1.5;
+      }
+    }, { passive: false });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const exifHud = document.getElementById('exifHud');
+    const exifToggleBtn = document.getElementById('exifToggleBtn');
+    
+    const exifCamera = document.getElementById('exifCamera');
+    const exifFocal = document.getElementById('exifFocal');
+    const exifAperture = document.getElementById('exifAperture');
+    const exifShutter = document.getElementById('exifShutter');
+    const exifIso = document.getElementById('exifIso');
+
+    async function loadExifData(imgSrc) {
+      exifCamera.textContent = 'Reading...';
+      exifFocal.textContent = '—';
+      exifAperture.textContent = '—';
+      exifShutter.textContent = '—';
+      exifIso.textContent = '—';
+
+      try {
+        const response = await fetch(imgSrc);
+        const buffer = await response.arrayBuffer();
+        const tags = ExifReader.load(buffer);
+
+        const make = tags['Make'] ? tags['Make'].description.trim() : '';
+        const model = tags['Model'] ? tags['Model'].description.trim() : '';
+        
+        if (model.toLowerCase().includes(make.toLowerCase())) {
+          exifCamera.textContent = model || 'Unknown Camera';
+        } else {
+          exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
+        }
+        
+        if (tags['FocalLength']) {
+          const rawFocal = tags['FocalLength'].description.replace(/mm/gi, '').trim();
+          exifFocal.textContent = `${rawFocal}mm`;
+        } else {
+          exifFocal.textContent = '—';
+        }
+
+        if (tags['FNumber']) {
+          let fVal = tags['FNumber'].description.toString().replace(/f\/?/gi, '').trim();
+          exifAperture.textContent = `f/${fVal}`;
+        } else {
+          exifAperture.textContent = '—';
+        }
+
+        exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
+        exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
+      } catch (error) {
+        console.error("No EXIF metadata found:", error);
+        exifCamera.textContent = 'Available Light / No EXIF';
+      }
+    }
+
+    function openLightbox(index) {
+      currentIndex = parseInt(index);
+      const imgSrc = photos[currentIndex];
+      lightboxImg.src = imgSrc;
+      lightbox.classList.add('open');
+      document.body.classList.add('lightbox-open');
+      loadExifData(imgSrc);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lightbox-open');
+      lightboxImg.src = '';
+    }
+
+    function nextPhoto() {
+      currentIndex = (currentIndex + 1) % photos.length;
+      openLightbox(currentIndex);
+    }
+
+    function prevPhoto() {
+      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+      openLightbox(currentIndex);
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.photo-card, .film-frame');
+      if (card) {
+        openLightbox(card.dataset.index);
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    exifToggleBtn.addEventListener('click', () => {
+      exifHud.classList.toggle('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        nextPhoto();
+      } else if (e.key === 'ArrowLeft') {
+        prevPhoto();
+      } else if (e.key === 'i' || e.key === 'I') {
+        exifHud.classList.toggle('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
