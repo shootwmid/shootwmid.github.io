@@ -95,6 +95,19 @@
       transform: translateZ(0);
     }
 
+    /* Instant CSS Fallback Image (Guarantees zero black screens) */
+    #hero-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.88);
+      z-index: 0;
+      pointer-events: none;
+    }
+
     #shader-canvas {
       position: absolute;
       inset: 0;
@@ -102,12 +115,18 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #shader-canvas.ready {
+      opacity: 1;
     }
 
     #shader-canvas canvas {
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover;
+      display: block;
     }
 
     /* Seamless bottom gradient blend for the hero */
@@ -140,7 +159,7 @@
     }
 
     .hero-overlay p {
-      font-size: clamp(0.85rem, 1.8vm, 1.1rem);
+      font-size: clamp(0.85rem, 1.8vw, 1.1rem);
       color: #a1a1aa;
       letter-spacing: 0.25em;
       text-transform: uppercase;
@@ -318,7 +337,6 @@
       margin-top: 3rem;
     }
 
-    /* Asymmetric editorial card layout mapping */
     .col-card:nth-child(1) { grid-column: span 7; }
     .col-card:nth-child(2) { grid-column: span 5; }
     .col-card:nth-child(3) { grid-column: span 4; }
@@ -494,8 +512,9 @@
   <!-- Dynamic Procedural Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- 1. HERO WITH SEAMLESS GRADIENT BLEND -->
+  <!-- 1. HERO WITH INSTANT FALLBACK + ASPECT-ADAPTIVE SHADER -->
   <header class="hero">
+    <img id="hero-fallback" src="hero.jpeg" alt="shootwmid hero" />
     <div id="shader-canvas"></div>
     <div class="hero-overlay">
       <h1>shootwmid</h1>
@@ -519,7 +538,7 @@
     </div>
   </section>
 
-  <!-- 3. COLLECTIONS GRID (RAW EDITORIAL STYLE) -->
+  <!-- 3. COLLECTIONS GRID -->
   <section id="collections" class="collections-section">
     <h2 class="section-title">Collections</h2>
 
@@ -584,10 +603,11 @@
 
   <script>
     /* =========================================================================
-       1. HIGH-PERFORMANCE HERO FRAGMENT SHADER (FIXED MOBILE SIZING & TOUCH)
+       1. ASPECT-ADAPTIVE HERO SHADER WITH SAFE FALLBACK
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
+      const fallbackImg = document.getElementById('hero-fallback');
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       
@@ -597,10 +617,12 @@
       container.appendChild(renderer.domElement);
 
       const textureLoader = new THREE.TextureLoader();
-      const heroTexture = textureLoader.load('hero.jpeg');
+      let currentMode = null;
 
       const uniforms = {
-        u_texture: { value: heroTexture },
+        u_texture: { value: null },
+        u_screenAspect: { value: container.clientWidth / container.clientHeight },
+        u_imageAspect: { value: 1.5 },
         u_mouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_targetMouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_time: { value: 0.0 },
@@ -618,6 +640,8 @@
       const fragmentShader = `
         precision mediump float;
         uniform sampler2D u_texture;
+        uniform float u_screenAspect;
+        uniform float u_imageAspect;
         uniform vec2 u_mouse;
         uniform float u_time;
         uniform float u_hover;
@@ -625,9 +649,21 @@
 
         void main() {
           vec2 uv = vUv;
+
+          // Object-fit: cover math (crops edges automatically instead of squishing)
+          vec2 ratio = vec2(
+            min(u_screenAspect / u_imageAspect, 1.0),
+            min(u_imageAspect / u_screenAspect, 1.0)
+          );
+
+          vec2 centeredUv = vec2(
+            uv.x * ratio.x + (1.0 - ratio.x) * 0.5,
+            uv.y * ratio.y + (1.0 - ratio.y) * 0.5
+          );
+
           float dist = distance(uv, u_mouse);
           float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.015 * u_hover;
-          vec2 distortedUv = uv + normalize(uv - u_mouse + 0.0001) * wave;
+          vec2 distortedUv = centeredUv + normalize(uv - u_mouse + 0.0001) * wave;
 
           vec3 color = texture2D(u_texture, distortedUv).rgb * 0.88;
           gl_FragColor = vec4(color, 1.0);
@@ -637,6 +673,47 @@
       const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
       scene.add(mesh);
+
+      function applyTexture(src) {
+        textureLoader.load(
+          src,
+          (texture) => {
+            texture.minFilter = THREE.LinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            texture.generateMipmaps = false;
+            if (texture.image) {
+              uniforms.u_imageAspect.value = texture.image.width / texture.image.height;
+            }
+            uniforms.u_texture.value = texture;
+            fallbackImg.src = src;
+            container.classList.add('ready');
+          },
+          undefined,
+          () => {
+            // If hero-vertical.jpeg does not exist yet, cleanly fall back to hero.jpeg
+            if (src !== 'hero.jpeg') {
+              applyTexture('hero.jpeg');
+            }
+          }
+        );
+      }
+
+      function updateHeroAsset() {
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
+        const aspect = width / height;
+        uniforms.u_screenAspect.value = aspect;
+
+        const targetMode = aspect < 1.0 ? 'portrait' : 'landscape';
+
+        if (targetMode !== currentMode) {
+          currentMode = targetMode;
+          const imgSrc = targetMode === 'portrait' ? 'hero-vertical.jpeg' : 'hero.jpeg';
+          applyTexture(imgSrc);
+        }
+      }
+
+      updateHeroAsset();
 
       window.addEventListener('mousemove', (e) => {
         const rect = container.getBoundingClientRect();
@@ -658,21 +735,26 @@
       }, { passive: true });
 
       window.addEventListener('resize', () => {
-        renderer.setSize(container.clientWidth, container.clientHeight);
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || window.innerHeight;
+        renderer.setSize(w, h);
+        updateHeroAsset();
       });
 
       function animateShader() {
         requestAnimationFrame(animateShader);
-        uniforms.u_time.value += 0.02;
-        uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.1);
-        uniforms.u_hover.value *= 0.97;
-        renderer.render(scene, camera);
+        if (uniforms.u_texture.value) {
+          uniforms.u_time.value += 0.02;
+          uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.1);
+          uniforms.u_hover.value *= 0.97;
+          renderer.render(scene, camera);
+        }
       }
       animateShader();
     })();
 
     /* =========================================================================
-       2. PROCEDURAL ATMOSPHERIC BACKGROUND (CANVAS NOISE & PARTICLES)
+       2. PROCEDURAL ATMOSPHERIC BACKGROUND
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
@@ -698,7 +780,6 @@
       function draw() {
         ctx.clearRect(0, 0, width, height);
 
-        // Rich atmospheric depth gradient instead of flat black
         let grad = ctx.createRadialGradient(width * 0.5, height * 0.3, 50, width * 0.5, height * 0.5, Math.max(width, height) * 0.8);
         grad.addColorStop(0, '#0d0d17');
         grad.addColorStop(0.5, '#060609');
@@ -706,7 +787,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
-        // Render subtle drifting ambient dust/light particles
         particles.forEach(p => {
           p.x += p.speedX;
           p.y += p.speedY;
@@ -728,7 +808,7 @@
     })();
 
     /* =========================================================================
-       3. OPTIMIZED 3D CYLINDER CAROUSEL (FIXED TOUCH & DRAG)
+       3. 3D CYLINDER CAROUSEL
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
