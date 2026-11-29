@@ -111,7 +111,7 @@
       transform: translateY(0) scale(1) perspective(900px) rotateX(0deg);
     }
 
-    /* ================= THICK 3D CAROUSEL CARDS ================= */
+    /* ================= ROUNDED THICK 3D CAROUSEL CARDS ================= */
     .preview-section {
       padding: 6rem 1.5rem 4rem;
       max-width: 1200px;
@@ -161,13 +161,13 @@
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      border-radius: 14px;
+      border-radius: 20px; /* Rounded out */
     }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 14px;
+      border-radius: 20px; /* Rounded out */
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.2);
       backface-visibility: hidden;
@@ -177,7 +177,7 @@
 
     .card-front {
       background: #141418;
-      transform: translateZ(8px); /* Gives front plate depth */
+      transform: translateZ(8px);
     }
 
     .card-front img {
@@ -190,7 +190,7 @@
 
     .card-back {
       background: linear-gradient(135deg, #14141a, #0a0a0e);
-      transform: rotateY(180deg) translateZ(8px); /* Gives back plate depth */
+      transform: rotateY(180deg) translateZ(8px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -204,7 +204,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 16px; /* Card physical thickness */
+      width: 16px;
       background: linear-gradient(to right, #1f1f26, #121217);
       backface-visibility: hidden;
     }
@@ -238,8 +238,8 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: #f4f4f5;
-      padding: 0.6rem 1.25rem;
-      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px; /* Rounded pill buttons */
       font-size: 0.85rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -276,7 +276,7 @@
       padding: 2.25rem 1.25rem;
       background: linear-gradient(145deg, #16161c, #0d0d12);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
+      border-radius: 20px; /* Nicely rounded cards */
       color: #f4f4f5;
       text-decoration: none;
       overflow: hidden;
@@ -327,13 +327,17 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      padding: 0.6rem 0.9rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 50%;
-      font-size: 0.9rem;
+      font-size: 1rem;
       text-decoration: none;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease, background 0.3s ease;
+      transition: opacity 0.3s ease, background 0.3s ease, color 0.3s ease;
       z-index: 100;
     }
 
@@ -388,14 +392,14 @@
     <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
   </header>
 
-  <!-- 2. QUICK PREVIEW (THICK 3D CAROUSEL CARDS) -->
+  <!-- 2. QUICK PREVIEW (ROUNDED THICK 3D CAROUSEL CARDS) -->
   <section id="preview" class="preview-section genie-section">
     <h2 class="section-title">Quick Preview</h2>
     <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
 
     <div class="cylinder-stage" id="cylinder-stage">
       <div class="cylinder-ring" id="cylinder-ring">
-        <!-- Populated dynamically with thick 3D cards -->
+        <!-- Populated dynamically with rounded thick 3D cards -->
       </div>
     </div>
 
@@ -449,7 +453,7 @@
   </footer>
 
   <!-- Back to Top Button -->
-  <a href="#" class="back-to-top" id="backToTop">&uarr; Top</a>
+  <a href="#" class="back-to-top" id="backToTop">&uarr;</a>
 
   <!-- Three.js CDN for Hero Fragment Shader -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -542,7 +546,7 @@
     })();
 
     /* =========================================================================
-       2. 3D CYLINDER CAROUSEL (Thick 3D Cards with Metadata Backs)
+       2. 3D CYLINDER CAROUSEL (Rounded Thick 3D Cards)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -585,7 +589,7 @@
           img.alt = `Preview ${index + 1}`;
           frontFace.appendChild(img);
 
-          // Back Face (Metadata only, no title)
+          // Back Face (Metadata)
           const backFace = document.createElement('div');
           backFace.className = 'card-face card-back';
           backFace.innerHTML = `<div class="back-details">${slide.meta}</div>`;
