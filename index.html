@@ -19,7 +19,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -27,7 +26,8 @@
     }
 
     body {
-      background-color: #070709;
+      background: linear-gradient(180deg, #08080a 0%, #0c0c14 30%, #11111d 70%, #07070b 100%);
+      background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
@@ -35,7 +35,7 @@
       position: relative;
     }
 
-    /* Ambient Glow Background */
+    /* Ambient glowing background orbs */
     .ambient-glow {
       position: fixed;
       top: 0;
@@ -45,29 +45,38 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      opacity: 0.25;
+      opacity: 0.4;
       transform: translateZ(0);
     }
 
     .glow-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(140px);
+      filter: blur(100px);
       will-change: transform;
-      animation: floatOrb 24s ease-in-out infinite alternate;
+      animation: floatOrb 20s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      top: 20%;
-      left: 20%;
+      top: 25%;
+      left: 15%;
+      width: 400px;
+      height: 400px;
+      background: rgba(30, 41, 59, 0.3);
+    }
+
+    .orb-2 {
+      top: 60%;
+      right: 10%;
       width: 500px;
       height: 500px;
-      background: rgba(20, 24, 33, 0.4);
+      background: rgba(49, 46, 129, 0.2);
+      animation-delay: -5s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) translateZ(0); }
-      100% { transform: translate(40px, -50px) translateZ(0); }
+      100% { transform: translate(30px, -40px) translateZ(0); }
     }
 
     header, section, footer, .back-to-top {
@@ -75,7 +84,7 @@
       z-index: 1;
     }
 
-    /* ================= HERO SECTION ================= */
+    /* ================= HERO SECTION (SEAMLESS GRADIENT BLEND) ================= */
     .hero {
       position: relative;
       width: 100%;
@@ -87,6 +96,7 @@
       text-align: center;
       overflow: hidden;
       z-index: 2;
+      transform: translateZ(0);
     }
 
     #shader-canvas {
@@ -101,7 +111,20 @@
     #shader-canvas canvas {
       width: 100% !important;
       height: 100% !important;
-      display: block;
+      object-fit: cover;
+    }
+
+    /* Smooth gradient overlay at the bottom of the hero to eliminate the hard line */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(to bottom, rgba(8, 8, 10, 0) 0%, #08080a 100%);
+      z-index: 2;
+      pointer-events: none;
     }
 
     .hero-overlay {
@@ -112,30 +135,30 @@
     }
 
     .hero-overlay h1 {
-      font-size: clamp(3rem, 9vw, 7rem);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.95);
-      margin-bottom: 0.3rem;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+      margin-bottom: 0.4rem;
     }
 
     .hero-overlay p {
-      font-size: clamp(0.85rem, 1.8vw, 1.1rem);
-      color: #a1a1aa;
-      letter-spacing: 0.25em;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: #d4d4d8;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.95);
     }
 
     .scroll-cue {
       position: absolute;
-      bottom: 2.5rem;
+      bottom: 2rem;
       z-index: 3;
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: #71717a;
+      color: #a1a1aa;
       text-decoration: none;
       transition: color 0.3s ease, transform 0.3s ease;
     }
@@ -147,38 +170,35 @@
 
     /* ================= 3D CYLINDER CAROUSEL ================= */
     .preview-section {
-      padding: 9rem 1.5rem 5rem;
-      max-width: 1300px;
+      padding: 7rem 1.5rem 4rem;
+      max-width: 1200px;
       margin: 0 auto;
       text-align: center;
     }
 
     .section-title {
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      letter-spacing: 0.15em;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
     }
 
     .section-subtitle {
-      color: #71717a;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 4rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 3.5rem;
     }
 
     .cylinder-stage {
       position: relative;
       width: 100%;
       height: 420px;
-      perspective: 1800px;
+      perspective: 1600px;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
       cursor: grab;
-      touch-action: pan-y;
       user-select: none;
     }
 
@@ -193,29 +213,30 @@
       transform-style: preserve-3d;
       will-change: transform;
       transform: translateZ(0);
+      transition: transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
     }
 
     .cylinder-card {
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      border-radius: 20px;
+      border-radius: 24px;
       will-change: transform;
     }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
     }
 
     .card-front {
-      background: #0f0f13;
+      background: #141418;
       transform: translateZ(10px);
     }
 
@@ -230,7 +251,7 @@
     /* Frosted Liquid Glass Back Face */
     .card-back {
       transform: rotateY(180deg) translateZ(10px);
-      background: rgba(12, 12, 18, 0.8);
+      background: rgba(15, 15, 22, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,19 +263,19 @@
       object-fit: cover;
       display: block;
       transform: scaleX(-1);
-      filter: blur(12px) brightness(0.55) saturate(1.1);
+      filter: blur(8px) brightness(0.65) saturate(1.2);
       pointer-events: none;
     }
 
-    /* Clean 3D Card Edge Panels */
+    /* Smooth 3D Card Edge Extrusion Panels */
     .card-side-edge {
       position: absolute;
-      top: 10px;
-      bottom: 10px;
+      top: 12px;
+      bottom: 12px;
       width: 20px;
-      background: linear-gradient(to right, #181822, #0d0d12);
+      background: linear-gradient(to right, #242433, #13131c);
       backface-visibility: hidden;
-      border-radius: 6px;
+      border-radius: 8px;
     }
     .card-side-edge.left {
       left: 0;
@@ -270,41 +291,41 @@
     .cylinder-controls {
       display: flex;
       justify-content: center;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
     .ctrl-btn {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #a1a1aa;
-      padding: 0.5rem 1.25rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f4f4f5;
+      padding: 0.6rem 1.4rem;
       border-radius: 999px;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .ctrl-btn:hover {
-      border-color: rgba(255, 255, 255, 0.4);
-      color: #ffffff;
+      background: #ffffff;
+      color: #08080a;
     }
 
-    /* ================= CATEGORY NAVIGATION ================= */
+    /* ================= CATEGORY NAVIGATION BUTTONS ================= */
     .categories-section {
-      padding: 6rem 1.5rem 7rem;
-      max-width: 1100px;
+      padding: 5rem 1.5rem 6rem;
+      max-width: 1050px;
       margin: 0 auto;
       text-align: center;
     }
 
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 1.25rem;
-      margin-top: 3rem;
+      margin-top: 2.5rem;
     }
 
     .cat-btn {
@@ -313,69 +334,69 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 2.5rem 1.25rem;
-      background: #0b0b0f;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
+      padding: 2.25rem 1.25rem;
+      background: linear-gradient(145deg, rgba(22, 22, 32, 0.9), rgba(13, 13, 20, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
       color: #f4f4f5;
       text-decoration: none;
       overflow: hidden;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .cat-btn:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
     }
 
     .cat-btn span.cat-name {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .cat-btn span.cat-path {
-      font-size: 0.7rem;
-      color: #71717a;
+      font-size: 0.75rem;
+      color: #94a3b8;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* ================= INSTAGRAM FEED ================= */
     .ig-section {
-      padding: 5rem 1.5rem 7rem;
+      padding: 4rem 1.5rem 6rem;
       max-width: 1100px;
       margin: 0 auto;
       text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ig-widget-box {
-      margin-top: 2.5rem;
+      margin-top: 2rem;
       min-height: 200px;
     }
 
-    /* ================= BACK TO TOP ================= */
+    /* ================= BACK TO TOP BUTTON ================= */
     .back-to-top {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: rgba(15, 15, 20, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      color: #a1a1aa;
-      width: 40px;
-      height: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      font-size: 0.85rem;
+      font-size: 1rem;
       text-decoration: none;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      transition: opacity 0.3s ease, background 0.3s ease, color 0.3s ease;
       z-index: 100;
     }
 
@@ -385,24 +406,22 @@
     }
 
     .back-to-top:hover {
-      border-color: rgba(255, 255, 255, 0.4);
-      color: #ffffff;
+      background: #ffffff;
+      color: #08080a;
     }
 
     /* ================= FOOTER ================= */
     footer {
-      padding: 3rem 1.5rem;
+      padding: 2.5rem 1.5rem;
       text-align: center;
-      color: #52525b;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      color: #71717a;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     footer a {
       color: #a1a1aa;
       text-decoration: none;
-      transition: color 0.2s ease;
     }
 
     footer a:hover {
@@ -425,9 +444,10 @@
   <!-- Ambient Glow Background -->
   <div class="ambient-glow">
     <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
   </div>
 
-  <!-- 1. HERO WITH ASPECT-CORRECT SHADER -->
+  <!-- 1. HERO WITH SEAMLESS GRADIENT BLEND -->
   <header class="hero">
     <div id="shader-canvas"></div>
     <div class="hero-overlay">
@@ -440,7 +460,7 @@
   <!-- 2. QUICK PREVIEW CAROUSEL -->
   <section id="preview" class="preview-section">
     <h2 class="section-title">Quick Preview</h2>
-    <p class="section-subtitle">Drag or use controls to navigate</p>
+    <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
 
     <div class="cylinder-stage" id="cylinder-stage">
       <div class="cylinder-ring" id="cylinder-ring"></div>
@@ -448,15 +468,15 @@
 
     <div class="cylinder-controls">
       <button class="ctrl-btn" id="prev-btn">&larr; Prev</button>
-      <button class="ctrl-btn" id="toggle-spin-btn">Pause</button>
+      <button class="ctrl-btn" id="toggle-spin-btn">Pause Spin</button>
       <button class="ctrl-btn" id="next-btn">Next &rarr;</button>
     </div>
   </section>
 
   <!-- 3. FOLDER NAVIGATION BUTTONS -->
   <section id="galleries" class="categories-section">
-    <h2 class="section-title">Galleries</h2>
-    <p class="section-subtitle">Select a collection</p>
+    <h2 class="section-title">Explore Galleries</h2>
+    <p class="section-subtitle">Select a category to view full collections</p>
 
     <div class="category-grid">
       <a href="aviation/index.html" class="cat-btn">
@@ -484,8 +504,8 @@
 
   <!-- 4. INSTAGRAM WIDGET SECTION -->
   <section id="instagram" class="ig-section">
-    <h2 class="section-title">Instagram Feed</h2>
-    <p class="section-subtitle">@mid.gonna.shoot.you</p>
+    <h2 class="section-title">Latest on Instagram</h2>
+    <p class="section-subtitle">Live feed from @mid.gonna.shoot.you</p>
     <div class="ig-widget-box">
       <!-- SnapWidget -->
       <div class="snapwidget-embed" data-widget-id="1b48462c-89b7-4b55-b0f9-0570ee760a91" style="aspect-ratio:765/510; padding-bottom:22px"></div>
@@ -505,36 +525,28 @@
 
   <script>
     /* =========================================================================
-       1. ASPECT-CORRECTED HERO FRAGMENT SHADER
+       1. HIGH-PERFORMANCE HERO FRAGMENT SHADER
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       
-      const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
+      const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.setSize(container.clientWidth, container.clientHeight);
       container.appendChild(renderer.domElement);
 
       const textureLoader = new THREE.TextureLoader();
-      
+      const heroTexture = textureLoader.load('hero.jpeg');
+
       const uniforms = {
-        u_texture: { value: null },
-        u_screenAspect: { value: container.clientWidth / container.clientHeight },
-        u_imageAspect: { value: 3.0 / 2.0 },
+        u_texture: { value: heroTexture },
         u_mouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_targetMouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_time: { value: 0.0 },
         u_hover: { value: 0.0 }
       };
-
-      textureLoader.load('hero.jpeg', (texture) => {
-        if (texture.image) {
-          uniforms.u_imageAspect.value = texture.image.width / texture.image.height;
-        }
-        uniforms.u_texture.value = texture;
-      });
 
       const vertexShader = `
         varying vec2 vUv;
@@ -547,8 +559,6 @@
       const fragmentShader = `
         precision mediump float;
         uniform sampler2D u_texture;
-        uniform float u_screenAspect;
-        uniform float u_imageAspect;
         uniform vec2 u_mouse;
         uniform float u_time;
         uniform float u_hover;
@@ -556,54 +566,40 @@
 
         void main() {
           vec2 uv = vUv;
-          
-          vec2 ratio = vec2(1.0, 1.0);
-          if (u_screenAspect > u_imageAspect) {
-            ratio.y = u_imageAspect / u_screenAspect;
-            uv.y = (uv.y - 0.5) * ratio.y + 0.5;
-          } else {
-            ratio.x = u_screenAspect / u_imageAspect;
-            uv.x = (uv.x - 0.5) * ratio.x + 0.5;
-          }
-
           float dist = distance(uv, u_mouse);
           float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.015 * u_hover;
           vec2 distortedUv = uv + normalize(uv - u_mouse + 0.0001) * wave;
 
           vec3 color = texture2D(u_texture, distortedUv).rgb * 0.88;
-          float fade = smoothstep(0.25, 0.0, vUv.y);
-          
-          gl_FragColor = vec4(color, fade);
+          gl_FragColor = vec4(color, 1.0);
         }
       `;
 
-      const material = new THREE.ShaderMaterial({ 
-        uniforms, 
-        vertexShader, 
-        fragmentShader, 
-        transparent: true 
-      });
-
+      const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
       scene.add(mesh);
 
-      const updateMouse = (clientX, clientY) => {
+      window.addEventListener('mousemove', (e) => {
         const rect = container.getBoundingClientRect();
-        uniforms.u_targetMouse.value.x = (clientX - rect.left) / rect.width;
-        uniforms.u_targetMouse.value.y = 1.0 - (clientY - rect.top) / rect.height;
-        uniforms.u_hover.value = 1.0;
-      };
+        if (e.clientY <= rect.bottom) {
+          uniforms.u_targetMouse.value.x = (e.clientX - rect.left) / rect.width;
+          uniforms.u_targetMouse.value.y = 1.0 - (e.clientY - rect.top) / rect.height;
+          uniforms.u_hover.value = 1.0;
+        }
+      });
 
-      window.addEventListener('mousemove', (e) => updateMouse(e.clientX, e.clientY));
       window.addEventListener('touchmove', (e) => {
         if (e.touches.length > 0) {
-          updateMouse(e.touches[0].clientX, e.touches[0].clientY);
+          const touch = e.touches[0];
+          const rect = container.getBoundingClientRect();
+          uniforms.u_targetMouse.value.x = (touch.clientX - rect.left) / rect.width;
+          uniforms.u_targetMouse.value.y = 1.0 - (touch.clientY - rect.top) / rect.height;
+          uniforms.u_hover.value = 1.0;
         }
       }, { passive: true });
 
       window.addEventListener('resize', () => {
         renderer.setSize(container.clientWidth, container.clientHeight);
-        uniforms.u_screenAspect.value = container.clientWidth / container.clientHeight;
       });
 
       function animateShader() {
@@ -617,7 +613,7 @@
     })();
 
     /* =========================================================================
-       2. UNIFIED INERTIA TOUCH & MOUSE 3D CAROUSEL
+       2. OPTIMIZED 3D CYLINDER CAROUSEL
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -630,16 +626,13 @@
       const count = previewImages.length;
       const angleStep = 360 / count;
       let currentAngle = 0;
-      let targetAngle = 0;
       let autoSpin = true;
       let isDragging = false;
       let startX = 0;
-      let lastX = 0;
-      let velocity = 0;
 
       function buildCards() {
         ring.innerHTML = '';
-        const radius = window.innerWidth < 640 ? 220 : 380;
+        const radius = window.innerWidth < 640 ? 240 : 380;
 
         previewImages.forEach((src, index) => {
           const card = document.createElement('div');
@@ -677,64 +670,50 @@
       buildCards();
       window.addEventListener('resize', buildCards);
 
-      const onStart = (clientX) => {
+      stage.addEventListener('pointerdown', (e) => {
         isDragging = true;
-        autoSpin = false;
-        toggleSpinBtn.textContent = 'Resume';
-        startX = clientX;
-        lastX = clientX;
-        velocity = 0;
-      };
+        startX = e.clientX;
+      });
 
-      const onMove = (clientX) => {
+      window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        const deltaX = clientX - lastX;
-        velocity = deltaX * 0.4;
-        targetAngle += velocity;
-        lastX = clientX;
-      };
+        const deltaX = e.clientX - startX;
+        startX = e.clientX;
+        currentAngle += deltaX * 0.35;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+      });
 
-      const onEnd = () => {
-        isDragging = false;
-      };
+      window.addEventListener('pointerup', () => { isDragging = false; });
 
-      stage.addEventListener('pointerdown', (e) => onStart(e.clientX));
-      window.addEventListener('pointermove', (e) => onMove(e.clientX));
-      window.addEventListener('pointerup', onEnd);
-
-      function animateToAngle(newAngle) {
-        targetAngle = newAngle;
-        autoSpin = false;
-        toggleSpinBtn.textContent = 'Resume';
+      function animateToAngle(targetAngle) {
+        ring.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        currentAngle = targetAngle;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+        setTimeout(() => { ring.style.transition = 'transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1)'; }, 600);
       }
 
-      prevBtn.addEventListener('click', () => animateToAngle(targetAngle + angleStep));
-      nextBtn.addEventListener('click', () => animateToAngle(targetAngle - angleStep));
+      prevBtn.addEventListener('click', () => { animateToAngle(currentAngle + angleStep); });
+      nextBtn.addEventListener('click', () => { animateToAngle(currentAngle - angleStep); });
 
       toggleSpinBtn.addEventListener('click', () => {
         if (autoSpin) {
           autoSpin = false;
-          toggleSpinBtn.textContent = 'Resume';
+          toggleSpinBtn.textContent = 'Resume Spin';
+          animateToAngle(Math.round(currentAngle / angleStep) * angleStep);
         } else {
           autoSpin = true;
-          toggleSpinBtn.textContent = 'Pause';
+          toggleSpinBtn.textContent = 'Pause Spin';
         }
       });
 
-      function carouselLoop() {
+      function spinLoop() {
         if (autoSpin && !isDragging) {
-          targetAngle -= 0.18;
-        } else if (!isDragging) {
-          velocity *= 0.92;
-          targetAngle += velocity;
+          currentAngle -= 0.18;
+          ring.style.transform = `rotateY(${currentAngle}deg)`;
         }
-
-        currentAngle += (targetAngle - currentAngle) * 0.1;
-        ring.style.transform = `rotateY(${currentAngle}deg)`;
-
-        requestAnimationFrame(carouselLoop);
+        requestAnimationFrame(spinLoop);
       }
-      carouselLoop();
+      spinLoop();
     })();
 
     /* =========================================================================
