@@ -43,76 +43,82 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= FIXED TOP NAV & 135° SLR FILM ADVANCE LEVER ================= */
-    .top-nav {
+    /* ================= MINIMAL FLOATING CONTROLS & LARGE COUNTERCLOCKWISE LEVER ================= */
+    .floating-header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 84px;
-      background: rgba(3, 3, 5, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem 2.5rem;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 0 clamp(1.5rem, 4vw, 3rem);
+      align-items: flex-start;
       z-index: 100;
+      pointer-events: none;
     }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
+    .floating-header > * {
+      pointer-events: auto;
     }
 
     .back-home {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: #a1a1aa;
+      background: rgba(15, 15, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .back-home:hover {
       color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Mechanical SLR Film Advance Lever (Sweeps 135° Left -> Right) */
+    /* Large, Distinctive SLR Film Advance Lever */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
-      justify-content: center;
       cursor: pointer;
       user-select: none;
-      padding: 0.5rem 0.75rem;
-      border-radius: 12px;
-      transition: background 0.25s ease;
+      background: rgba(39, 39, 45, 0.85); /* Lighter, more visible base panel */
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.1rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: all 0.25s ease;
     }
 
     .film-lever-wrapper:hover {
-      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(54, 54, 63, 0.9);
+      transform: translateY(-1px);
     }
 
     .slr-lever-housing {
       position: relative;
-      width: 110px;
-      height: 54px;
+      width: 90px;
+      height: 40px;
     }
 
-    /* Knurled Winding Drum Base (Right-side pivot so lever rests pointing left) */
+    /* Knurled Winding Drum Base */
     .slr-drum {
       position: absolute;
-      right: 26px;
-      bottom: 6px;
+      left: 6px;
+      top: 4px;
       width: 32px;
       height: 32px;
-      background: radial-gradient(circle, #52525b 35%, #18181b 85%);
-      border: 1.5px solid #71717a;
+      background: radial-gradient(circle, #71717a 35%, #27272a 85%);
+      border: 1.5px solid #a1a1aa;
       border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
       z-index: 2;
     }
 
@@ -120,50 +126,51 @@
       content: '';
       position: absolute;
       inset: 7px;
-      background: #09090b;
+      background: #18181b;
       border-radius: 50%;
-      border: 1px solid #3f3f46;
+      border: 1px solid #52525b;
     }
 
-    /* Angular Winding Arm extending left from drum, rotating 135° clockwise to the right */
+    /* Large Angular Winding Arm (Rotates Counterclockwise) */
     .slr-arm {
       position: absolute;
-      right: 42px;
-      bottom: 15px;
-      width: 56px;
-      height: 14px;
-      background: linear-gradient(270deg, #18181b, #63636e);
-      border-radius: 8px 3px 3px 8px;
-      transform-origin: right center;
+      left: 22px;
+      top: 10px;
+      width: 70px;
+      height: 20px;
+      background: linear-gradient(90deg, #27272a, #8e8e99);
+      border-radius: 4px 12px 12px 4px;
+      transform-origin: 4px center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.7);
       z-index: 1;
     }
 
-    /* Molded Thumb Rest Tip on the outer end */
+    /* Molded Thumb Rest Tip */
     .slr-arm::after {
       content: '';
       position: absolute;
-      left: -4px;
-      top: -3px;
-      width: 16px;
-      height: 20px;
-      background: #09090b;
-      border: 1px solid #52525b;
-      border-radius: 4px;
+      right: -4px;
+      top: -4px;
+      width: 20px;
+      height: 28px;
+      background: #18181b;
+      border: 1.5px solid #71717a;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
     }
 
-    /* Active State: Sweeps 135 degrees clockwise from left to right */
+    /* Active State: Counterclockwise sweep (negative rotation) */
     .film-lever-wrapper.active .slr-arm {
-      transform: rotate(135deg);
-      background: linear-gradient(270deg, #27272a, #a1a1aa);
+      transform: rotate(-135deg);
+      background: linear-gradient(90deg, #1e3a8a, #60a5fa);
     }
 
     /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
     main {
       position: relative;
-      padding-top: 84px;
+      padding-top: 120px;
       min-height: 100vh;
       width: 100%;
     }
@@ -172,10 +179,10 @@
     .grid-view {
       max-width: 1500px;
       margin: 0 auto;
-      padding: clamp(1.5rem, 3vw, 3rem);
+      padding: 3rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 25vw, 340px), 1fr));
-      gap: clamp(1rem, 2vw, 2rem);
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
       opacity: 1;
       transform: translateX(0);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
@@ -188,7 +195,7 @@
       pointer-events: none;
       visibility: hidden;
       position: absolute;
-      top: 84px;
+      top: 120px;
       left: 0;
       right: 0;
     }
@@ -235,10 +242,10 @@
     /* ================= VIEW 2: HORIZONTAL FILMSTRIP (PULLS ONTO TABLE FROM RIGHT) ================= */
     .filmstrip-view {
       position: fixed;
-      top: 84px;
+      top: 0;
       left: 0;
       width: 100vw;
-      height: calc(100vh - 84px);
+      height: 100vh;
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
@@ -268,8 +275,8 @@
       background: #d4d4d8; 
       padding: 20px 8vw;
       position: relative;
-      height: 60vh;
-      min-height: 360px;
+      height: 65vh;
+      min-height: 400px;
       min-width: 100vw;
       width: max-content;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
@@ -292,7 +299,7 @@
       cursor: pointer;
       vertical-align: middle;
       height: 100%;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
       transition: transform 0.3s ease;
     }
 
@@ -307,7 +314,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-width: clamp(200px, 25vw, 320px);
+      min-width: 280px;
     }
 
     .film-frame img {
@@ -393,6 +400,9 @@
     }
 
     @media (max-width: 768px) {
+      .floating-header {
+        padding: 1rem 1.5rem;
+      }
       .exif-hud {
         flex-direction: column;
         gap: 0.3rem;
@@ -405,18 +415,16 @@
 </head>
 <body>
 
-  <!-- Fixed Top Nav & 135° SLR Film Advance Lever -->
-  <nav class="top-nav" id="topNav">
-    <div class="nav-controls">
-      <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
-        <div class="slr-lever-housing">
-          <div class="slr-drum"></div>
-          <div class="slr-arm"></div>
-        </div>
+  <!-- Minimal Floating Header: Large Film Advance Lever & Home Button -->
+  <header class="floating-header">
+    <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
+      <div class="slr-lever-housing">
+        <div class="slr-drum"></div>
+        <div class="slr-arm"></div>
       </div>
-      <a href="../index.html" class="back-home">&larr; Home</a>
     </div>
-  </nav>
+    <a href="../index.html" class="back-home">&larr; Home</a>
+  </header>
 
   <main>
     <!-- VIEW 1: Grid Mode -->
@@ -521,7 +529,7 @@
     renderGallery();
 
     /* =========================================================================
-       HORIZONTAL TABLE PULL TOGGLE & WHEEL SCROLLING
+       LEVER TOGGLE & HORIZONTAL WHEEL SCROLLING
        ========================================================================= */
     const leverToggle = document.getElementById('leverToggle');
     const filmstripView = document.getElementById('filmstripView');
