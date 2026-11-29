@@ -28,6 +28,19 @@
       overflow-x: hidden;
       line-height: 1.5;
       min-height: 100vh;
+      position: relative;
+    }
+
+    /* Cinematic Red Top-Down Ambient Light Layer (Behind images to protect quality) */
+    .ambient-red-light {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 50vh;
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.12) 0%, rgba(185, 28, 28, 0.03) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 1; /* Sits behind images and interactive elements */
     }
 
     /* Film Grain Overlay */
@@ -43,7 +56,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= MINIMAL FLOATING HEADER & AUTHENTIC SLR LEVER ================= */
+    /* ================= MINIMAL FLOATING HEADER ================= */
     .floating-header {
       position: fixed;
       top: 0;
@@ -81,7 +94,7 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Authentic Mechanical SLR Film Advance Lever Widget */
+    /* Authentic Mechanical SLR Film Advance Lever Widget (Right Side) */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
@@ -104,14 +117,14 @@
 
     .slr-lever-housing {
       position: relative;
-      width: 100px;
+      width: 110px;
       height: 44px;
     }
 
-    /* Knurled Winding Drum Base */
+    /* Knurled Winding Drum Base positioned on the RIGHT */
     .slr-drum {
       position: absolute;
-      left: 8px;
+      right: 8px;
       top: 4px;
       width: 34px;
       height: 34px;
@@ -131,40 +144,40 @@
       border: 1px solid #3f3f46;
     }
 
-    /* Contoured Crescent/Tapered Winding Arm */
+    /* Sickle-Curved Winding Arm pivoting from the right, extending left */
     .slr-arm {
       position: absolute;
-      left: 25px;
-      top: 11px;
-      width: 76px;
+      right: 22px;
+      top: 10px;
+      width: 82px;
       height: 20px;
-      background: linear-gradient(90deg, #d4d4d8 0%, #71717a 60%, #3f3f46 100%);
-      border-radius: 4px 16px 16px 4px;
-      transform-origin: 4px center;
+      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 60%, #3f3f46 100%);
+      border-radius: 16px 4px 4px 16px;
+      transform-origin: right center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
       box-shadow: 0 5px 12px rgba(0,0,0,0.75);
       z-index: 1;
     }
 
-    /* Molded Ergonomic Black Plastic Thumb Grip (Crescent Tip) */
+    /* Ergonomic Plastic Thumb Grip on the left tip */
     .slr-arm::after {
       content: '';
       position: absolute;
-      right: -4px;
+      left: -4px;
       top: -3px;
       width: 22px;
       height: 26px;
-      background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
+      background: linear-gradient(225deg, #27272a 0%, #09090b 100%);
       border: 1.5px solid #52525b;
-      border-radius: 6px 10px 10px 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      border-radius: 10px 6px 6px 10px;
+      box-shadow: -2px 2px 6px rgba(0,0,0,0.6);
     }
 
     /* Active State: Counterclockwise sweep */
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
-      background: linear-gradient(90deg, #e4e4e7 0%, #a1a1aa 60%, #52525b 100%);
+      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 60%, #52525b 100%);
     }
 
     /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
@@ -173,6 +186,7 @@
       padding-top: 120px;
       min-height: 100vh;
       width: 100%;
+      z-index: 10;
     }
 
     /* ================= VIEW 1: GRID MODE ================= */
@@ -256,6 +270,7 @@
       pointer-events: none;
       visibility: hidden;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      z-index: 20;
     }
 
     .filmstrip-view.is-active {
@@ -268,7 +283,6 @@
       display: none;
     }
 
-    /* Continuous Film Strip spanning entire width with sprocket holes */
     .film-strip-track {
       display: inline-flex;
       align-items: center;
@@ -415,15 +429,18 @@
 </head>
 <body>
 
-  <!-- Minimal Floating Header: Large SLR Film Advance Lever & Home Button -->
+  <!-- Cinematic Red Top-Down Lighting Layer (Behind content) -->
+  <div class="ambient-red-light"></div>
+
+  <!-- Minimal Floating Header: Home Button (Left) & Sickle SLR Lever (Right) -->
   <header class="floating-header">
+    <a href="../index.html" class="back-home">&larr; Home</a>
     <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
       <div class="slr-lever-housing">
         <div class="slr-drum"></div>
         <div class="slr-arm"></div>
       </div>
     </div>
-    <a href="../index.html" class="back-home">&larr; Home</a>
   </header>
 
   <main>
