@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>shootwmid | Aviation</title>
   
+  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+
+  <!-- ExifReader CDN for real metadata extraction -->
   <script src="https://cdn.jsdelivr.net/npm/exifreader@4/dist/exif-reader.js"></script>
 
   <style>
@@ -18,6 +21,7 @@
 
     html, body {
       background-color: #030101;
+      /* Rich, deep darkroom red safe-light gradients with multi-zone lighting */
       background-image: 
         radial-gradient(circle at 50% -10%, rgba(185, 28, 28, 0.45) 0%, rgba(127, 29, 29, 0.2) 35%, #050202 75%),
         radial-gradient(circle at 15% 90%, rgba(153, 27, 27, 0.12) 0%, transparent 45%),
@@ -31,6 +35,7 @@
       position: relative;
     }
 
+    /* Heavy Film Grain & Darkroom Wall Texture Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -89,7 +94,7 @@
       background: rgba(40, 15, 15, 0.95);
     }
 
-    /* ================= OPAQUE CAMERA BODY & SICKLE FILM ADVANCE LEVER ================= */
+    /* ================= OPAQUE CAMERA BODY & REMODELED SICKLE LEVER ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
@@ -114,14 +119,14 @@
 
     .slr-lever-housing {
       position: relative;
-      width: 118px;
+      width: 120px;
       height: 48px;
     }
 
     /* Knurled Winding Drum Base (Right Fulcrum) */
     .slr-drum {
       position: absolute;
-      right: 8px;
+      right: 6px;
       top: 5px;
       width: 36px;
       height: 36px;
@@ -142,16 +147,17 @@
       border: 1px solid #3f3f46;
     }
 
-    /* Tapered Crescent Sickle Arm */
+    /* Completely Remodeled Tapered Crescent/Sickle Shaft */
     .slr-arm {
       position: absolute;
-      right: 22px;
-      top: 10px;
-      width: 86px;
-      height: 24px;
-      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 50%, #27272a 100%);
-      border-radius: 18px 6px 12px 24px;
-      transform-origin: right center;
+      right: 20px;
+      top: 8px;
+      width: 90px;
+      height: 26px;
+      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 45%, #27272a 100%);
+      /* True curved sickle profile: thick near drum, gracefully swooping and tapering */
+      border-radius: 20px 8px 14px 28px;
+      transform-origin: calc(100% - 16px) center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75);
@@ -164,19 +170,19 @@
       position: absolute;
       left: -6px;
       top: -2px;
-      width: 26px;
-      height: 28px;
+      width: 28px;
+      height: 30px;
       background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
       border: 1.5px solid #52525b;
-      border-radius: 14px 4px 10px 14px;
-      transform: rotate(-12deg);
+      border-radius: 16px 4px 10px 16px;
+      transform: rotate(-14deg);
       box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
     }
 
     /* Active State: 135° Counterclockwise Sweep */
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
-      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 50%, #52525b 100%);
+      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 45%, #52525b 100%);
     }
 
     /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
@@ -316,7 +322,7 @@
       cursor: pointer;
       vertical-align: middle;
       height: 100%;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
       transition: transform 0.3s ease;
     }
 
