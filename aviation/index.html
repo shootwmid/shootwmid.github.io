@@ -95,38 +95,38 @@
       color: #ffffff;
     }
 
-    /* ================= LARGER CAMERA BODY HOUSING WITH GROOVED DIALS ================= */
+    /* ================= LARGER, LIGHTER, LEATHERY CAMERA BODY HOUSING ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
       cursor: pointer;
       user-select: none;
-      background-color: #141417;
+      background-color: #222227; /* Lighter charcoal body */
       background-image: 
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.18'/%3E%3C/svg%3E");
-      border: 1.5px solid #27272a;
-      border-top-color: #52525b;
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.25'/%3E%3C/svg%3E");
+      border: 1.5px solid #3f3f46;
+      border-top-color: #71717a;
       padding: 0.6rem 1.2rem;
       border-radius: 16px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .slr-lever-housing {
       position: relative;
-      width: 175px;
+      width: 185px;
       height: 56px;
     }
 
     /* Unlabeled Grooved Dial on the Left */
     .camera-dial-left {
       position: absolute;
-      left: 8px;
+      left: 6px;
       top: 8px;
       width: 38px;
       height: 38px;
-      background: radial-gradient(circle, #52525b 40%, #18181b 90%);
-      border: 1.5px solid #71717a;
+      background: radial-gradient(circle, #71717a 40%, #27272a 90%);
+      border: 1.5px solid #a1a1aa;
       border-radius: 50%;
       box-shadow: 0 4px 10px rgba(0,0,0,0.8);
       background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.5) 2px, rgba(0,0,0,0.5) 4px);
@@ -136,9 +136,9 @@
       content: '';
       position: absolute;
       inset: 6px;
-      background: #111115;
+      background: #18181b;
       border-radius: 50%;
-      border: 1px solid #3f3f46;
+      border: 1px solid #52525b;
     }
 
     /* Unlabeled Grooved Dial in the Center */
@@ -148,8 +148,8 @@
       top: 10px;
       width: 28px;
       height: 28px;
-      background: radial-gradient(circle, #71717a 40%, #27272a 90%);
-      border: 1.5px solid #a1a1aa;
+      background: radial-gradient(circle, #a1a1aa 40%, #3f3f46 90%);
+      border: 1.5px solid #d4d4d8;
       border-radius: 50%;
       box-shadow: 0 3px 8px rgba(0,0,0,0.7);
       background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 3px);
@@ -162,8 +162,8 @@
       top: 8px;
       width: 40px;
       height: 40px;
-      background: radial-gradient(circle, #e4e4e7 30%, #52525b 75%, #18181b 95%);
-      border: 1.5px solid #d4d4d8;
+      background: radial-gradient(circle, #f4f4f5 30%, #71717a 75%, #27272a 95%);
+      border: 1.5px solid #e4e4e7;
       border-radius: 50%;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
       z-index: 2;
@@ -173,23 +173,23 @@
       content: '';
       position: absolute;
       inset: 8px;
-      background-color: #121215;
+      background-color: #18181b;
       border-radius: 50%;
-      border: 1px solid #3f3f46;
+      border: 1px solid #52525b;
     }
 
-    /* Straight Arm with Tilting Tip */
+    /* Straight Arm */
     .slr-arm {
       position: absolute;
       right: 26px;
       top: 28px;
-      width: 95px;
+      width: 100px;
       height: 22px;
       margin-top: -11px;
       margin-right: -11px;
-      background: linear-gradient(90deg, #27272a, #a1a1aa 50%, #e4e4e7);
+      background: linear-gradient(90deg, #27272a, #a1a1aa 50%, #f4f4f5);
       border-radius: 4px;
-      transform-origin: 106px center;
+      transform-origin: 111px center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 5px 12px rgba(0,0,0,0.75);
@@ -205,7 +205,7 @@
       width: 26px;
       height: 28px;
       background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
-      border: 1.5px solid #52525b;
+      border: 1.5px solid #71717a;
       border-radius: 5px;
       transform: rotate(-15deg);
       transform-origin: right center;
