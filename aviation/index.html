@@ -43,7 +43,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= MINIMAL FLOATING CONTROLS & LARGE COUNTERCLOCKWISE LEVER ================= */
+    /* ================= MINIMAL FLOATING HEADER & AUTHENTIC SLR LEVER ================= */
     .floating-header {
       position: fixed;
       top: 0;
@@ -81,90 +81,90 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Large, Distinctive SLR Film Advance Lever */
+    /* Authentic Mechanical SLR Film Advance Lever Widget */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
       cursor: pointer;
       user-select: none;
-      background: rgba(39, 39, 45, 0.85); /* Lighter, more visible base panel */
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, rgba(212, 212, 216, 0.15) 0%, rgba(113, 113, 122, 0.15) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(12px);
-      padding: 0.6rem 1.1rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
       transition: all 0.25s ease;
     }
 
     .film-lever-wrapper:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      background: rgba(54, 54, 63, 0.9);
+      border-color: rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, rgba(212, 212, 216, 0.25) 0%, rgba(113, 113, 122, 0.25) 100%);
       transform: translateY(-1px);
     }
 
     .slr-lever-housing {
       position: relative;
-      width: 90px;
-      height: 40px;
+      width: 100px;
+      height: 44px;
     }
 
     /* Knurled Winding Drum Base */
     .slr-drum {
       position: absolute;
-      left: 6px;
+      left: 8px;
       top: 4px;
-      width: 32px;
-      height: 32px;
-      background: radial-gradient(circle, #71717a 35%, #27272a 85%);
-      border: 1.5px solid #a1a1aa;
+      width: 34px;
+      height: 34px;
+      background: radial-gradient(circle, #e4e4e7 30%, #52525b 75%, #18181b 95%);
+      border: 1.5px solid #d4d4d8;
       border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.85);
       z-index: 2;
     }
 
     .slr-drum::after {
       content: '';
       position: absolute;
-      inset: 7px;
-      background: #18181b;
+      inset: 8px;
+      background: #09090b;
       border-radius: 50%;
-      border: 1px solid #52525b;
+      border: 1px solid #3f3f46;
     }
 
-    /* Large Angular Winding Arm (Rotates Counterclockwise) */
+    /* Contoured Crescent/Tapered Winding Arm */
     .slr-arm {
       position: absolute;
-      left: 22px;
-      top: 10px;
-      width: 70px;
+      left: 25px;
+      top: 11px;
+      width: 76px;
       height: 20px;
-      background: linear-gradient(90deg, #27272a, #8e8e99);
-      border-radius: 4px 12px 12px 4px;
+      background: linear-gradient(90deg, #d4d4d8 0%, #71717a 60%, #3f3f46 100%);
+      border-radius: 4px 16px 16px 4px;
       transform-origin: 4px center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.7);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.75);
       z-index: 1;
     }
 
-    /* Molded Thumb Rest Tip */
+    /* Molded Ergonomic Black Plastic Thumb Grip (Crescent Tip) */
     .slr-arm::after {
       content: '';
       position: absolute;
       right: -4px;
-      top: -4px;
-      width: 20px;
-      height: 28px;
-      background: #18181b;
-      border: 1.5px solid #71717a;
-      border-radius: 5px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      top: -3px;
+      width: 22px;
+      height: 26px;
+      background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
+      border: 1.5px solid #52525b;
+      border-radius: 6px 10px 10px 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
     }
 
-    /* Active State: Counterclockwise sweep (negative rotation) */
+    /* Active State: Counterclockwise sweep */
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
-      background: linear-gradient(90deg, #1e3a8a, #60a5fa);
+      background: linear-gradient(90deg, #e4e4e7 0%, #a1a1aa 60%, #52525b 100%);
     }
 
     /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
@@ -415,7 +415,7 @@
 </head>
 <body>
 
-  <!-- Minimal Floating Header: Large Film Advance Lever & Home Button -->
+  <!-- Minimal Floating Header: Large SLR Film Advance Lever & Home Button -->
   <header class="floating-header">
     <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
       <div class="slr-lever-housing">
