@@ -26,7 +26,6 @@
     }
 
     body {
-      /* Seamless top gradient matching photo edge #08080a, opening up into rich atmospheric depth */
       background: linear-gradient(180deg, #08080a 0%, #0c0c14 30%, #11111d 70%, #07070b 100%);
       background-attachment: fixed;
       color: #f4f4f5;
@@ -94,7 +93,7 @@
       z-index: 1;
     }
 
-    /* ================= HERO SECTION (FRAGMENT SHADER) ================= */
+    /* ================= HERO SECTION (OPTIMIZED & RESPONSIVE) ================= */
     .hero {
       position: relative;
       width: 100%;
@@ -106,6 +105,8 @@
       text-align: center;
       overflow: hidden;
       z-index: 2;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
     }
 
     #shader-canvas {
@@ -114,6 +115,12 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+    }
+
+    #shader-canvas canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover; /* Prevents mobile squishing */
     }
 
     .hero-overlay {
@@ -171,7 +178,7 @@
       transform: translateY(0) scale(1) perspective(900px) rotateX(0deg);
     }
 
-    /* ================= ROUNDED THICK 3D CAROUSEL CARDS ================= */
+    /* ================= FULLY ROUNDED THICK 3D CAROUSEL CARDS ================= */
     .preview-section {
       padding: 7rem 1.5rem 4rem;
       max-width: 1200px;
@@ -248,7 +255,7 @@
       pointer-events: none;
     }
 
-    /* Frosted Liquid Glass Back Face (Mirrored Photo with heavy blur & tint) */
+    /* Frosted Liquid Glass Back Face (Mirrored Photo) */
     .card-back {
       transform: rotateY(180deg) translateZ(10px);
       background: rgba(15, 15, 22, 0.65);
@@ -264,20 +271,20 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scaleX(-1); /* Mirrored version of the front */
+      transform: scaleX(-1);
       filter: blur(10px) brightness(0.65) saturate(1.2);
       pointer-events: none;
     }
 
-    /* Smooth rounded 3D card edge extrusion panels */
+    /* Smooth 3D Card Edge Extrusion Panels with rounded corners matching the card */
     .card-side-edge {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: 12px;
+      bottom: 12px;
       width: 20px;
       background: linear-gradient(to right, #242433, #13131c);
       backface-visibility: hidden;
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .card-side-edge.left {
       left: 0;
@@ -532,13 +539,15 @@
 
   <script>
     /* =========================================================================
-       1. HERO FRAGMENT SHADER (Uses horizontal hero.jpeg)
+       1. HERO FRAGMENT SHADER (Optimized for Mobile & Performance)
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      
+      // Limit pixel ratio to 2 max for performance optimization on high-res mobile screens
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
       container.appendChild(renderer.domElement);
@@ -563,6 +572,7 @@
       `;
 
       const fragmentShader = `
+        precision mediump float;
         uniform sampler2D u_texture;
         uniform vec2 u_mouse;
         uniform float u_time;
@@ -573,14 +583,14 @@
           vec2 uv = vUv;
           float dist = distance(uv, u_mouse);
 
-          float wave = sin(dist * 24.0 - u_time * 4.5) * exp(-dist * 5.5) * 0.025 * u_hover;
+          float wave = sin(dist * 20.0 - u_time * 4.0) * exp(-dist * 5.0) * 0.02 * u_hover;
           vec2 distortedUv = uv + normalize(uv - u_mouse + 0.0001) * wave;
 
-          float r = texture2D(u_texture, distortedUv + vec2(wave * 0.45, 0.0)).r;
+          float r = texture2D(u_texture, distortedUv + vec2(wave * 0.4, 0.0)).r;
           float g = texture2D(u_texture, distortedUv).g;
-          float b = texture2D(u_texture, distortedUv - vec2(wave * 0.45, 0.0)).b;
+          float b = texture2D(u_texture, distortedUv - vec2(wave * 0.4, 0.0)).b;
 
-          vec3 color = vec3(r, g, b) * 0.82;
+          vec3 color = vec3(r, g, b) * 0.85;
           gl_FragColor = vec4(color, 1.0);
         }
       `;
@@ -603,13 +613,24 @@
         }
       });
 
+      // Touch support for mobile interaction
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          const rect = container.getBoundingClientRect();
+          uniforms.u_targetMouse.value.x = (touch.clientX - rect.left) / rect.width;
+          uniforms.u_targetMouse.value.y = 1.0 - (touch.clientY - rect.top) / rect.height;
+          uniforms.u_hover.value = 1.0;
+        }
+      }, { passive: true });
+
       window.addEventListener('resize', () => {
         renderer.setSize(container.clientWidth, container.clientHeight);
       });
 
       function animateShader() {
         requestAnimationFrame(animateShader);
-        uniforms.u_time.value += 0.03;
+        uniforms.u_time.value += 0.025;
         uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.08);
         uniforms.u_hover.value *= 0.985;
         renderer.render(scene, camera);
@@ -618,7 +639,7 @@
     })();
 
     /* =========================================================================
-       2. 3D CYLINDER CAROUSEL (Rounded Thick Cards + Frosted Mirrored Backs)
+       2. 3D CYLINDER CAROUSEL (Optimized & Rounded)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
