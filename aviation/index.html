@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -695,9 +695,14 @@
         const buffer = await response.arrayBuffer();
         const tags = ExifReader.load(buffer);
 
-        const make = tags['Make'] ? tags['Make'].description : '';
-        const model = tags['Model'] ? tags['Model'].description : '';
-        exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
+        const make = tags['Make'] ? tags['Make'].description.trim() : '';
+        const model = tags['Model'] ? tags['Model'].description.trim() : '';
+        
+        if (model.toLowerCase().includes(make.toLowerCase())) {
+          exifCamera.textContent = model || 'Unknown Camera';
+        } else {
+          exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
+        }
         
         if (tags['FocalLength']) {
           const rawFocal = tags['FocalLength'].description.replace(/mm/gi, '').trim();
@@ -706,7 +711,13 @@
           exifFocal.textContent = '—';
         }
 
-        exifAperture.textContent = tags['FNumber'] ? `f/${tags['FNumber'].description}` : '—';
+        if (tags['FNumber']) {
+          let fVal = tags['FNumber'].description.toString().replace(/f\/?/gi, '').trim();
+          exifAperture.textContent = `f/${fVal}`;
+        } else {
+          exifAperture.textContent = '—';
+        }
+
         exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
         exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
       } catch (error) {
