@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>shootwmid | Aviation</title>
+  <title>shootwmid | Photography Portfolio</title>
   
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
-
-  <!-- ExifReader CDN for real metadata extraction -->
-  <script src="https://cdn.jsdelivr.net/npm/exifreader@4/dist/exif-reader.js"></script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
   <style>
     * {
@@ -34,10 +30,6 @@
       position: relative;
     }
 
-    body.lightbox-open {
-      overflow: hidden;
-    }
-
     /* Heavy Film Grain & Darkroom Wall Texture Overlay */
     body::before {
       content: "";
@@ -51,677 +43,185 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= SMART HIDING FLOATING HEADER ================= */
-    .floating-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.5rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      z-index: 100;
-      pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-    }
-
-    .floating-header.is-hidden {
-      transform: translateY(-130%);
-      opacity: 0;
-    }
-
-    .floating-header > * {
-      pointer-events: auto;
-    }
-
-    .back-home {
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: clamp(0.75rem, 1vw, 0.85rem);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #d4d4d8;
-      background: rgba(20, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      backdrop-filter: blur(10px);
-      padding: 0.6rem 1.2rem;
-      border-radius: 999px;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-      transition: all 0.2s ease;
-    }
-
-    .back-home:hover {
-      color: #ffffff;
-      border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(40, 15, 15, 0.95);
-    }
-
-    /* ================= RIGID CAMERA BODY & SICKLE FILM ADVANCE LEVER ================= */
-    .film-lever-wrapper {
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-      background-color: #141417;
-      background-image: 
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.18'/%3E%3C/svg%3E");
-      border: 1.5px solid #27272a;
-      border-top-color: #52525b;
-      padding: 0.6rem 1.1rem;
-      border-radius: 14px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: border-color 0.25s ease; /* No transform shift on click/hover */
-    }
-
-    .film-lever-wrapper:hover {
-      border-color: #71717a;
-    }
-
-    .slr-lever-housing {
-      position: relative;
-      width: 120px;
-      height: 48px;
-    }
-
-    .slr-drum {
-      position: absolute;
-      right: 6px;
-      top: 5px;
-      width: 36px;
-      height: 36px;
-      background: radial-gradient(circle, #e4e4e7 30%, #52525b 75%, #18181b 95%);
-      border: 1.5px solid #d4d4d8;
-      border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
-      z-index: 2;
-    }
-
-    .slr-drum::after {
-      content: '';
-      position: absolute;
-      inset: 7px;
-      background-color: #121215;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cap'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cap)' opacity='0.3'/%3E%3C/svg%3E");
-      border-radius: 50%;
-      border: 1px solid #3f3f46;
-    }
-
-    .slr-arm {
-      position: absolute;
-      right: 20px;
-      top: 8px;
-      width: 90px;
-      height: 26px;
-      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 45%, #27272a 100%);
-      border-radius: 20px 8px 14px 28px;
-      transform-origin: calc(100% - 16px) center;
-      transform: rotate(0deg);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75);
-      z-index: 1;
-    }
-
-    .slr-arm::after {
-      content: '';
-      position: absolute;
-      left: -6px;
-      top: -2px;
-      width: 28px;
-      height: 30px;
-      background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
-      border: 1.5px solid #52525b;
-      border-radius: 16px 4px 10px 16px;
-      transform: rotate(-14deg);
-      box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
-    }
-
-    .film-lever-wrapper.active .slr-arm {
-      transform: rotate(-135deg);
-      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 45%, #52525b 100%);
-    }
-
-    /* ================= MAIN CONTAINER ================= */
+    /* ================= LANDING PAGE CONTAINER ================= */
     main {
       position: relative;
-      padding-top: clamp(100px, 14vh, 130px);
+      padding: clamp(100px, 14vh, 140px) clamp(1.5rem, 4vw, 4rem) 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
       min-height: 100vh;
-      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       z-index: 10;
     }
 
-    /* ================= VIEW 1: ASPECT-RATIO-AGNOSTIC MASONRY GRID ================= */
-    .grid-view {
-      max-width: 1500px;
-      margin: 0 auto;
-      padding: clamp(1.25rem, 3vw, 3rem);
-      columns: clamp(260px, 24vw, 340px);
-      column-gap: clamp(1.25rem, 2vw, 2rem);
-      opacity: 1;
-      transform: translateX(0);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
-      visibility: visible;
+    .portfolio-header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+      padding-bottom: 1.5rem;
     }
 
-    .grid-view.is-hidden {
-      opacity: 0;
-      transform: translateX(-35vw);
-      pointer-events: none;
-      visibility: hidden;
-      position: absolute;
-      top: clamp(100px, 14vh, 130px);
-      left: 0;
-      right: 0;
+    .portfolio-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #f4f4f5;
+      margin-bottom: 0.5rem;
     }
 
-    .photo-card {
+    .portfolio-subtitle {
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    /* ================= CATEGORIES MASONRY / GRID ================= */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .category-card {
       position: relative;
       background: #09090c;
       border-radius: 12px;
       overflow: hidden;
-      break-inside: avoid;
-      margin-bottom: clamp(1.25rem, 2vw, 2rem);
-      width: 100%;
-      cursor: pointer;
-      border: 1px solid rgba(239, 68, 68, 0.15);
+      text-decoration: none;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      flex-direction: column;
     }
 
-    .photo-card.is-placeholder {
-      min-height: 280px;
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(239, 68, 68, 0.5);
     }
 
-    .photo-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-
-    .photo-card img {
+    .category-img-wrapper {
+      position: relative;
       width: 100%;
-      height: auto;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #050202;
+    }
+
+    .category-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: brightness(0.9);
     }
 
-    .photo-card:hover img {
-      transform: scale(1.03);
+    .category-card:hover .category-img-wrapper img {
+      transform: scale(1.04);
+      filter: brightness(1);
     }
 
-    .photo-card .placeholder-art {
-      color: #71717a;
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 1rem;
-      letter-spacing: 0.1em;
-      pointer-events: none;
-    }
-
-    /* ================= VIEW 2: HORIZONTAL FILMSTRIP ================= */
-    .filmstrip-view {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow-x: auto;
-      overflow-y: hidden;
-      white-space: nowrap;
+    .category-meta {
+      padding: 1.5rem;
+      background: rgba(15, 10, 10, 0.9);
+      border-top: 1px solid rgba(239, 68, 68, 0.15);
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      scrollbar-width: none;
-      transform: translateX(100vw);
-      pointer-events: none;
-      visibility: hidden;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
-      z-index: 20;
     }
 
-    .filmstrip-view.is-active {
-      transform: translateX(0);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    .filmstrip-view::-webkit-scrollbar {
-      display: none;
-    }
-
-    .film-strip-track {
-      display: inline-flex;
-      align-items: center;
-      background: #d4d4d8; 
-      padding: clamp(14px, 2.2vh, 22px) 8vw;
-      position: relative;
-      height: clamp(320px, 64vh, 640px);
-      min-width: 100vw;
-      width: max-content;
-      box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
-      background-image: 
-        radial-gradient(circle, #050202 55%, transparent 60%),
-        radial-gradient(circle, #050202 55%, transparent 60%);
-      background-size: 36px 16px;
-      background-repeat: repeat-x, repeat-x;
-      background-position: top 4px left 16px, bottom 4px left 16px;
-    }
-
-    .film-frame {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      background: #000000;
-      margin: 0 3vw;
-      padding: 12px;
-      border-radius: 2px;
-      cursor: pointer;
-      vertical-align: middle;
-      height: 100%;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-      transition: transform 0.3s ease;
-    }
-
-    .film-frame:hover {
-      transform: scale(1.02);
-    }
-
-    .film-img-wrapper {
-      height: 100%;
-      background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-width: clamp(200px, 24vw, 320px);
-    }
-
-    .film-frame img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .film-frame .placeholder-art {
-      color: #71717a;
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 1rem;
-      padding: 3rem;
-    }
-
-    /* ================= FULLSCREEN LIGHTBOX & EXIF HUD ================= */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 2, 2, 0.96);
-      backdrop-filter: blur(16px);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 4px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
-    }
-
-    .exif-hud {
-      position: absolute;
-      bottom: clamp(1.25rem, 3.5vh, 2.5rem);
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(30, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      backdrop-filter: blur(8px);
-      padding: 0.75rem 1.5rem;
-      border-radius: 999px;
-      display: flex;
-      gap: clamp(1rem, 2vw, 2rem);
-      font-size: clamp(0.7rem, 1vw, 0.82rem);
-      font-family: "Times New Roman", Times, Georgia, serif;
+    .category-name {
+      font-size: 1.25rem;
       letter-spacing: 0.08em;
-      color: #d4d4d8;
-      white-space: nowrap;
-      transition: opacity 0.3s ease;
+      color: #f4f4f5;
+      font-weight: normal;
     }
 
-    .exif-hud.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .exif-hud span span {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: clamp(1.25rem, 3vh, 2rem);
-      right: clamp(1.5rem, 3.5vw, 2.5rem);
-      background: none;
-      border: none;
-      color: #a1a1aa;
-      font-size: 2rem;
-      cursor: pointer;
+    .category-action {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #ef4444;
       transition: color 0.2s ease;
     }
 
-    .lightbox-close:hover {
-      color: #ffffff;
+    .category-card:hover .category-action {
+      color: #f87171;
     }
 
-    .exif-toggle-btn {
-      position: absolute;
-      top: clamp(1.4rem, 3.2vh, 2.2rem);
-      left: clamp(1.5rem, 3.5vw, 2.5rem);
-      background: rgba(30, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      color: #d4d4d8;
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.2s ease;
-    }
-
-    .exif-toggle-btn:hover {
-      color: #ffffff;
-      border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(50, 15, 15, 0.95);
+    .placeholder-art {
+      color: #71717a;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
     }
 
     @media (max-width: 768px) {
-      .exif-hud {
-        flex-direction: column;
-        gap: 0.3rem;
-        text-align: center;
-        border-radius: 12px;
-        white-space: normal;
+      main {
+        padding-top: 90px;
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Controls -->
-  <header class="floating-header" id="floatingHeader">
-    <a href="../index.html" class="back-home">&larr; Home</a>
-    <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
-      <div class="slr-lever-housing">
-        <div class="slr-drum"></div>
-        <div class="slr-arm"></div>
-      </div>
-    </div>
-  </header>
-
   <main>
-    <!-- VIEW 1: Masonry Grid Mode -->
-    <section class="grid-view" id="gridView"></section>
+    <header class="portfolio-header">
+      <h1 class="portfolio-title">shootwmid</h1>
+      <p class="portfolio-subtitle">Analog Darkroom Portfolio &mdash; Master Index</p>
+    </header>
 
-    <!-- VIEW 2: Filmstrip Mode -->
-    <section class="filmstrip-view" id="filmstripView">
-      <div class="film-strip-track" id="filmTrack"></div>
+    <!-- Categories Directory -->
+    <section class="categories-grid">
+      
+      <!-- Category 1: Aviation -->
+      <a href="aviation/index.html" class="category-card">
+        <div class="category-img-wrapper">
+          <img src="aviation/aviation1.jpg" alt="Aviation Photography" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-art" style="display:none;">Plate Series: Aviation</div>
+        </div>
+        <div class="category-meta">
+          <h2 class="category-name">Aviation</h2>
+          <span class="category-action">Enter Gallery &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Category 2: Street (Example Template) -->
+      <a href="street/index.html" class="category-card">
+        <div class="category-img-wrapper">
+          <img src="street/street1.jpg" alt="Street Photography" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-art" style="display:none;">Plate Series: Street</div>
+        </div>
+        <div class="category-meta">
+          <h2 class="category-name">Street</h2>
+          <span class="category-action">Enter Gallery &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Category 3: Portraits (Example Template) -->
+      <a href="portraits/index.html" class="category-card">
+        <div class="category-img-wrapper">
+          <img src="portraits/portrait1.jpg" alt="Portrait Photography" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-art" style="display:none;">Plate Series: Portraits</div>
+        </div>
+        <div class="category-meta">
+          <h2 class="category-name">Portraits</h2>
+          <span class="category-action">Enter Gallery &rarr;</span>
+        </div>
+      </a>
+
     </section>
   </main>
 
-  <!-- Fullscreen Lightbox & EXIF HUD -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose">&times;</button>
-    <button class="exif-toggle-btn" id="exifToggleBtn">EXIF [I]</button>
-    <img id="lightboxImg" src="" alt="Full Resolution View" />
-    <div class="exif-hud" id="exifHud">
-      <span>Camera: <span id="exifCamera">Reading...</span></span>
-      <span>Lens: <span id="exifLens">—</span></span>
-      <span>Focal: <span id="exifFocal">—</span></span>
-      <span>Aperture: <span id="exifAperture">—</span></span>
-      <span>Shutter: <span id="exifShutter">—</span></span>
-      <span>ISO: <span id="exifIso">—</span></span>
-    </div>
-  </div>
-
-  <script>
-    const photos = [
-      "aviation1.jpg",
-      "aviation2.jpg",
-      "aviation3.jpg",
-      "aviation4.jpg"
-    ];
-
-    const gridView = document.getElementById('gridView');
-    const filmTrack = document.getElementById('filmTrack');
-    let currentIndex = 0;
-
-    function renderGallery() {
-      gridView.innerHTML = '';
-      filmTrack.innerHTML = '';
-
-      photos.forEach((filename, index) => {
-        // Grid Card
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-        card.dataset.index = index;
-        card.dataset.full = filename;
-
-        const img = document.createElement('img');
-        img.src = filename;
-        img.alt = `Aviation ${index + 1}`;
-        img.loading = 'lazy';
-
-        const placeholder = document.createElement('div');
-        placeholder.className = 'placeholder-art';
-        placeholder.style.display = 'none';
-        placeholder.textContent = `Plate 0${index + 1}`;
-
-        img.onerror = () => {
-          img.style.display = 'none';
-          placeholder.style.display = 'block';
-          card.classList.add('is-placeholder');
-        };
-
-        card.appendChild(img);
-        card.appendChild(placeholder);
-        gridView.appendChild(card);
-
-        // Film Frame
-        const frame = document.createElement('div');
-        frame.className = 'film-frame';
-        frame.dataset.index = index;
-        frame.dataset.full = filename;
-
-        const imgWrapper = document.createElement('div');
-        imgWrapper.className = 'film-img-wrapper';
-
-        const stripImg = document.createElement('img');
-        stripImg.src = filename;
-        stripImg.alt = `Film Frame ${index + 1}`;
-
-        const stripPlaceholder = document.createElement('div');
-        stripPlaceholder.className = 'placeholder-art';
-        stripPlaceholder.style.display = 'none';
-        stripPlaceholder.textContent = `Negative 0${index + 1}`;
-
-        stripImg.onerror = () => {
-          stripImg.style.display = 'none';
-          stripPlaceholder.style.display = 'block';
-        };
-
-        imgWrapper.appendChild(stripImg);
-        imgWrapper.appendChild(stripPlaceholder);
-        frame.appendChild(imgWrapper);
-        filmTrack.appendChild(frame);
-      });
-    }
-
-    renderGallery();
-
-    /* =========================================================================
-       SMART HIDING HEADER
-       ========================================================================= */
-    const floatingHeader = document.getElementById('floatingHeader');
-    let lastScrollY = window.scrollY;
-    let isFilmMode = false;
-
-    window.addEventListener('scroll', () => {
-      if (isFilmMode) {
-        floatingHeader.classList.remove('is-hidden');
-        return;
-      }
-
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        floatingHeader.classList.add('is-hidden');
-      } else {
-        floatingHeader.classList.remove('is-hidden');
-      }
-      lastScrollY = currentScrollY;
-    }, { passive: true });
-
-    /* =========================================================================
-       LEVER TOGGLE & HORIZONTAL WHEEL SCROLLING
-       ========================================================================= */
-    const leverToggle = document.getElementById('leverToggle');
-    const filmstripView = document.getElementById('filmstripView');
-
-    leverToggle.addEventListener('click', () => {
-      isFilmMode = !isFilmMode;
-      leverToggle.classList.toggle('active', isFilmMode);
-      floatingHeader.classList.remove('is-hidden');
-
-      if (isFilmMode) {
-        filmstripView.scrollLeft = 0;
-        gridView.classList.add('is-hidden');
-        filmstripView.classList.add('is-active');
-      } else {
-        filmstripView.classList.remove('is-active');
-        gridView.classList.remove('is-hidden');
-        lastScrollY = window.scrollY;
-      }
-    });
-
-    window.addEventListener('wheel', (e) => {
-      if (isFilmMode) {
-        e.preventDefault();
-        filmstripView.scrollLeft += e.deltaY * 1.5;
-      }
-    }, { passive: false });
-
-    /* =========================================================================
-       LIGHTBOX, EXIF HUD & KEYBOARD NAVIGATION
-       ========================================================================= */
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const exifHud = document.getElementById('exifHud');
-    const exifToggleBtn = document.getElementById('exifToggleBtn');
-    
-    const exifCamera = document.getElementById('exifCamera');
-    const exifLens = document.getElementById('exifLens');
-    const exifFocal = document.getElementById('exifFocal');
-    const exifAperture = document.getElementById('exifAperture');
-    const exifShutter = document.getElementById('exifShutter');
-    const exifIso = document.getElementById('exifIso');
-
-    async function loadExifData(imgSrc) {
-      exifCamera.textContent = 'Reading...';
-      exifLens.textContent = '—';
-      exifFocal.textContent = '—';
-      exifAperture.textContent = '—';
-      exifShutter.textContent = '—';
-      exifIso.textContent = '—';
-
-      try {
-        const tags = await ExifReader.load(imgSrc);
-        const make = tags['Make'] ? tags['Make'].description : '';
-        const model = tags['Model'] ? tags['Model'].description : '';
-        exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
-        
-        exifLens.textContent = tags['LensModel'] ? tags['LensModel'].description : '—';
-        exifFocal.textContent = tags['FocalLength'] ? `${tags['FocalLength'].description}mm` : '—';
-        exifAperture.textContent = tags['FNumber'] ? `f/${tags['FNumber'].description}` : '—';
-        exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
-        exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
-      } catch (error) {
-        console.error("No EXIF metadata found:", error);
-        exifCamera.textContent = 'Available Light / No EXIF';
-      }
-    }
-
-    function openLightbox(index) {
-      currentIndex = parseInt(index);
-      const imgSrc = photos[currentIndex];
-      lightboxImg.src = imgSrc;
-      lightbox.classList.add('open');
-      document.body.classList.add('lightbox-open');
-      loadExifData(imgSrc);
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.classList.remove('lightbox-open');
-      lightboxImg.src = '';
-    }
-
-    function nextPhoto() {
-      currentIndex = (currentIndex + 1) % photos.length;
-      openLightbox(currentIndex);
-    }
-
-    function prevPhoto() {
-      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
-      openLightbox(currentIndex);
-    }
-
-    // Click triggers
-    document.addEventListener('click', (e) => {
-      const card = e.target.closest('.photo-card, .film-frame');
-      if (card) {
-        openLightbox(card.dataset.index);
-      }
-    });
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    // EXIF toggle button
-    exifToggleBtn.addEventListener('click', () => {
-      exifHud.classList.toggle('hidden');
-    });
-
-    // Keyboard controls (Escape, Arrows, EXIF Toggle)
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-
-      if (e.key === 'Escape') {
-        closeLightbox();
-      } else if (e.key === 'ArrowRight') {
-        nextPhoto();
-      } else if (e.key === 'ArrowLeft') {
-        prevPhoto();
-      } else if (e.key === 'i' || e.key === 'I') {
-        exifHud.classList.toggle('hidden');
-      }
-    });
-  </script>
 </body>
 </html>
