@@ -24,7 +24,7 @@
         radial-gradient(circle at 85% 85%, rgba(69, 10, 10, 0.2) 0%, transparent 50%);
       background-attachment: fixed;
       color: #f4f4f5;
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
       line-height: 1.5;
       min-height: 100vh;
@@ -73,7 +73,7 @@
 
     /* Untinted Liquid Glass Home Button */
     .back-home {
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.8rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -183,7 +183,7 @@
       border: 1px solid #52525b;
     }
 
-    /* Straight Arm with Corrected Fixed Footprint */
+    /* Straight Arm with Fixed Footprint and Centered Pivot Origin */
     .slr-arm {
       position: absolute;
       right: 32px;
@@ -261,7 +261,7 @@
       margin-bottom: 2rem;
       width: 100%;
       cursor: pointer;
-      border: 1px solid rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
       display: flex;
       align-items: center;
@@ -275,7 +275,7 @@
 
     .photo-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(239, 68, 68, 0.45);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .photo-card img {
@@ -291,7 +291,7 @@
 
     .photo-card .placeholder-art {
       color: #71717a;
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 1rem;
       letter-spacing: 0.1em;
       pointer-events: none;
@@ -330,13 +330,14 @@
 
     .film-strip-track {
       display: inline-flex;
+      flex: 0 0 max-content;
       align-items: center;
       background: #d4d4d8; 
       padding: 20px 8vw;
       position: relative;
       height: 60vh;
-      min-width: 100vw;
       width: max-content;
+      min-width: 100vw;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
       background-image: 
         radial-gradient(circle, #050202 55%, transparent 60%),
@@ -350,14 +351,11 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      background: #000000;
       margin: 0 2.5vw;
-      padding: 10px;
       border-radius: 2px;
       cursor: pointer;
       vertical-align: middle;
       height: 100%;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
       transition: transform 0.3s ease;
       flex-shrink: 0;
     }
@@ -369,7 +367,7 @@
     .film-img-wrapper {
       height: 100%;
       width: auto;
-      background: #000000;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -386,17 +384,16 @@
 
     .film-frame .placeholder-art {
       color: #71717a;
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 1rem;
       padding: 3rem;
     }
 
-    /* ================= LIGHTBOX & EXIF HUD ================= */
+    /* ================= LIGHTBOX & CLEAN MINIMAL EXIF HUD ================= */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 2, 2, 0.96);
-      backdrop-filter: blur(16px);
+      background: rgba(3, 1, 1, 0.98);
       z-index: 1000;
       display: flex;
       align-items: center;
@@ -415,38 +412,39 @@
       max-width: 90vw;
       max-height: 82vh;
       object-fit: contain;
-      border-radius: 4px;
+      border-radius: 2px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
     }
 
+    /* Clean Matte Solid Pill Bar */
     .exif-hud {
       position: absolute;
       bottom: 2.5rem;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(30, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      backdrop-filter: blur(8px);
-      padding: 0.75rem 1.5rem;
+      background: #111113;
+      border: 1px solid #27272a;
+      padding: 0.7rem 1.75rem;
       border-radius: 999px;
       display: flex;
       gap: 2rem;
-      font-size: 0.8rem;
-      font-family: "Times New Roman", Times, Georgia, serif;
-      letter-spacing: 0.08em;
-      color: #d4d4d8;
+      font-size: 0.75rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.05em;
+      color: #a1a1aa;
       white-space: nowrap;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .exif-hud.hidden {
       opacity: 0;
       pointer-events: none;
+      transform: translate(-50%, 10px);
     }
 
     .exif-hud span span {
-      color: #ffffff;
-      font-weight: 700;
+      color: #f4f4f5;
+      font-weight: 600;
     }
 
     .lightbox-close {
@@ -455,7 +453,7 @@
       right: 2.5rem;
       background: none;
       border: none;
-      color: #a1a1aa;
+      color: #71717a;
       font-size: 2rem;
       cursor: pointer;
       transition: color 0.2s ease;
@@ -469,24 +467,23 @@
       position: absolute;
       top: 2rem;
       left: 2.5rem;
-      background: rgba(30, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      color: #d4d4d8;
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      background: #111113;
+      border: 1px solid #27272a;
+      color: #a1a1aa;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 0.5rem 1rem;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
       transition: all 0.2s ease;
     }
 
     .exif-toggle-btn:hover {
       color: #ffffff;
-      border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(50, 15, 15, 0.95);
+      border-color: #52525b;
+      background: #18181b;
     }
 
     @media (max-width: 768px) {
@@ -532,14 +529,13 @@
     <img id="lightboxImg" src="" alt="Full Resolution View" />
     <div class="exif-hud" id="exifHud">
       <span>Camera: <span id="exifCamera">Reading...</span></span>
-      <span>Lens: <span id="exifLens">—</span></span>
-      <span>Focal: <span id="exifFocal">—</span></span>
+      <span>Focal Length: <span id="exifFocal">—</span></span>
       <span>Aperture: <span id="exifAperture">—</span></span>
       <span>Shutter: <span id="exifShutter">—</span></span>
       <span>ISO: <span id="exifIso">—</span></span>
     </div>
   </div>
-<!------------------------------------------------------------------------------------- Photos List --------------------------------------------------------------------->
+
   <script>
     const photos = [
       "aviation1.jpg",
@@ -682,7 +678,6 @@
     const exifToggleBtn = document.getElementById('exifToggleBtn');
     
     const exifCamera = document.getElementById('exifCamera');
-    const exifLens = document.getElementById('exifLens');
     const exifFocal = document.getElementById('exifFocal');
     const exifAperture = document.getElementById('exifAperture');
     const exifShutter = document.getElementById('exifShutter');
@@ -690,14 +685,12 @@
 
     async function loadExifData(imgSrc) {
       exifCamera.textContent = 'Reading...';
-      exifLens.textContent = '—';
       exifFocal.textContent = '—';
       exifAperture.textContent = '—';
       exifShutter.textContent = '—';
       exifIso.textContent = '—';
 
       try {
-        // Fetch image as ArrayBuffer to ensure ExifReader reliably parses metadata
         const response = await fetch(imgSrc);
         const buffer = await response.arrayBuffer();
         const tags = ExifReader.load(buffer);
@@ -706,8 +699,13 @@
         const model = tags['Model'] ? tags['Model'].description : '';
         exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
         
-        exifLens.textContent = tags['LensModel'] ? tags['LensModel'].description : '—';
-        exifFocal.textContent = tags['FocalLength'] ? `${tags['FocalLength'].description}mm` : '—';
+        if (tags['FocalLength']) {
+          const rawFocal = tags['FocalLength'].description.replace(/mm/gi, '').trim();
+          exifFocal.textContent = `${rawFocal}mm`;
+        } else {
+          exifFocal.textContent = '—';
+        }
+
         exifAperture.textContent = tags['FNumber'] ? `f/${tags['FNumber'].description}` : '—';
         exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
         exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
