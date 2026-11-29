@@ -95,7 +95,7 @@
       color: #ffffff;
     }
 
-    /* ================= CAMERA BODY HOUSING WITH SILVER DIALS ================= */
+    /* ================= CAMERA BODY HOUSING & PRECISION DIALS ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
@@ -114,14 +114,14 @@
 
     .slr-lever-housing {
       position: relative;
-      width: 185px;
+      width: 200px;
       height: 56px;
     }
 
     /* Left Silver Grooved Dial */
     .camera-dial-left {
       position: absolute;
-      left: 6px;
+      left: 4px;
       top: 8px;
       width: 38px;
       height: 38px;
@@ -141,11 +141,11 @@
       border: 1px solid #52525b;
     }
 
-    /* Center Silver Grooved Dial (Shifted Up and Left) */
+    /* Center Silver Grooved Dial (Non-overlapping spacing) */
     .camera-dial-center {
       position: absolute;
-      left: 48px;
-      top: 6px;
+      left: 52px;
+      top: 13px;
       width: 28px;
       height: 28px;
       background: radial-gradient(circle, #f4f4f5 30%, #a1a1aa 75%, #3f3f46 95%);
@@ -155,10 +155,10 @@
       background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.35) 2px, rgba(0,0,0,0.35) 3px);
     }
 
-    /* Knurled Winding Drum Base (Right Fulcrum) */
+    /* Knurled Winding Drum Base (Right Fulcrum - Anchored correctly) */
     .slr-drum {
       position: absolute;
-      right: 6px;
+      right: 12px;
       top: 8px;
       width: 40px;
       height: 40px;
@@ -178,10 +178,10 @@
       border: 1px solid #52525b;
     }
 
-    /* Straight Arm */
+    /* Straight Arm with Centered Pivot Origin */
     .slr-arm {
       position: absolute;
-      right: 26px;
+      right: 32px;
       top: 28px;
       width: 100px;
       height: 22px;
@@ -189,7 +189,7 @@
       margin-right: -11px;
       background: linear-gradient(90deg, #27272a, #a1a1aa 50%, #f4f4f5);
       border-radius: 4px;
-      transform-origin: 111px center;
+      transform-origin: 105px center;
       transform: rotate(0deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 5px 12px rgba(0,0,0,0.75);
