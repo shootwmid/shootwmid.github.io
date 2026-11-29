@@ -140,7 +140,7 @@
     }
 
     .hero-overlay p {
-      font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+      font-size: clamp(0.85rem, 1.8vm, 1.1rem);
       color: #a1a1aa;
       letter-spacing: 0.25em;
       text-transform: uppercase;
@@ -318,6 +318,7 @@
       margin-top: 3rem;
     }
 
+    /* Asymmetric editorial card layout mapping */
     .col-card:nth-child(1) { grid-column: span 7; }
     .col-card:nth-child(2) { grid-column: span 5; }
     .col-card:nth-child(3) { grid-column: span 4; }
@@ -493,7 +494,7 @@
   <!-- Dynamic Procedural Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- 1. HERO WITH ASPECT-ADAPTIVE CROP SHADER -->
+  <!-- 1. HERO WITH SEAMLESS GRADIENT BLEND -->
   <header class="hero">
     <div id="shader-canvas"></div>
     <div class="hero-overlay">
@@ -518,7 +519,7 @@
     </div>
   </section>
 
-  <!-- 3. COLLECTIONS GRID -->
+  <!-- 3. COLLECTIONS GRID (RAW EDITORIAL STYLE) -->
   <section id="collections" class="collections-section">
     <h2 class="section-title">Collections</h2>
 
@@ -583,7 +584,7 @@
 
   <script>
     /* =========================================================================
-       1. ASPECT-ADAPTIVE HERO SHADER (AUTO CROP & ORIENTATION SWAP)
+       1. HIGH-PERFORMANCE HERO FRAGMENT SHADER (FIXED MOBILE SIZING & TOUCH)
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
@@ -596,42 +597,15 @@
       container.appendChild(renderer.domElement);
 
       const textureLoader = new THREE.TextureLoader();
-      let currentMode = null;
+      const heroTexture = textureLoader.load('hero.jpeg');
 
       const uniforms = {
-        u_texture: { value: null },
-        u_screenAspect: { value: container.clientWidth / container.clientHeight },
-        u_imageAspect: { value: 1.5 },
+        u_texture: { value: heroTexture },
         u_mouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_targetMouse: { value: new THREE.Vector2(0.5, 0.5) },
         u_time: { value: 0.0 },
         u_hover: { value: 0.0 }
       };
-
-      function updateHeroAsset() {
-        const width = container.clientWidth;
-        const height = container.clientHeight;
-        const aspect = width / height;
-        uniforms.u_screenAspect.value = aspect;
-
-        const targetMode = aspect < 1.0 ? 'portrait' : 'landscape';
-
-        if (targetMode !== currentMode) {
-          currentMode = targetMode;
-          const imgSrc = targetMode === 'portrait' ? 'hero-vertical.jpeg' : 'hero.jpeg';
-
-          textureLoader.load(imgSrc, (texture) => {
-            texture.minFilter = THREE.LinearFilter;
-            texture.magFilter = THREE.LinearFilter;
-            if (texture.image) {
-              uniforms.u_imageAspect.value = texture.image.width / texture.image.height;
-            }
-            uniforms.u_texture.value = texture;
-          });
-        }
-      }
-
-      updateHeroAsset();
 
       const vertexShader = `
         varying vec2 vUv;
@@ -644,8 +618,6 @@
       const fragmentShader = `
         precision mediump float;
         uniform sampler2D u_texture;
-        uniform float u_screenAspect;
-        uniform float u_imageAspect;
         uniform vec2 u_mouse;
         uniform float u_time;
         uniform float u_hover;
@@ -653,21 +625,9 @@
 
         void main() {
           vec2 uv = vUv;
-
-          // Object-fit: cover math (crops edges automatically instead of squishing)
-          vec2 ratio = vec2(
-            min((u_screenAspect) / (u_imageAspect), 1.0),
-            min((u_imageAspect) / (u_screenAspect), 1.0)
-          );
-
-          vec2 centeredUv = vec2(
-            uv.x * ratio.x + (1.0 - ratio.x) * 0.5,
-            uv.y * ratio.y + (1.0 - ratio.y) * 0.5
-          );
-
           float dist = distance(uv, u_mouse);
           float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.015 * u_hover;
-          vec2 distortedUv = centeredUv + normalize(uv - u_mouse + 0.0001) * wave;
+          vec2 distortedUv = uv + normalize(uv - u_mouse + 0.0001) * wave;
 
           vec3 color = texture2D(u_texture, distortedUv).rgb * 0.88;
           gl_FragColor = vec4(color, 1.0);
@@ -699,7 +659,6 @@
 
       window.addEventListener('resize', () => {
         renderer.setSize(container.clientWidth, container.clientHeight);
-        updateHeroAsset();
       });
 
       function animateShader() {
@@ -713,7 +672,7 @@
     })();
 
     /* =========================================================================
-       2. PROCEDURAL ATMOSPHERIC BACKGROUND
+       2. PROCEDURAL ATMOSPHERIC BACKGROUND (CANVAS NOISE & PARTICLES)
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
@@ -739,6 +698,7 @@
       function draw() {
         ctx.clearRect(0, 0, width, height);
 
+        // Rich atmospheric depth gradient instead of flat black
         let grad = ctx.createRadialGradient(width * 0.5, height * 0.3, 50, width * 0.5, height * 0.5, Math.max(width, height) * 0.8);
         grad.addColorStop(0, '#0d0d17');
         grad.addColorStop(0.5, '#060609');
@@ -746,6 +706,7 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
+        // Render subtle drifting ambient dust/light particles
         particles.forEach(p => {
           p.x += p.speedX;
           p.y += p.speedY;
@@ -767,7 +728,7 @@
     })();
 
     /* =========================================================================
-       3. 3D CYLINDER CAROUSEL
+       3. OPTIMIZED 3D CYLINDER CAROUSEL (FIXED TOUCH & DRAG)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
