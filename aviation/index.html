@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aviation | shootwmid</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+
+  <!-- ExifReader CDN for real metadata extraction -->
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4/dist/exif-reader.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #030305;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Film Grain Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ================= SMART HIDING TOP NAV & FILM LEVER ================= */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(3, 3, 5, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      z-index: 100;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .top-nav.hidden {
+      transform: translateY(-100%);
+    }
+
+    .nav-brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-home {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-home:hover {
+      color: #ffffff;
+    }
+
+    /* Film Advance Lever Widget */
+    .film-lever-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .film-lever-container:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .lever-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .lever-switch {
+      width: 28px;
+      height: 14px;
+      background: #27272a;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .lever-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .film-lever-container.active .lever-switch {
+      background: #3b82f6;
+    }
+
+    .film-lever-container.active .lever-switch::after {
+      transform: translateX(14px);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main {
+      padding-top: 100px;
+      min-height: 100vh;
+    }
+
+    /* ================= VIEW 1: GRID MODE ================= */
+    .grid-view {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-card {
+      position: relative;
+      background: #0f0f14;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ================= VIEW 2: FILMSTRIP MODE ================= */
+    .filmstrip-view {
+      display: none;
+      width: 100vw;
+      height: calc(100vh - 100px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding: 2rem 4rem;
+      align-items: center;
+      gap: 4rem;
+      scrollbar-width: none;
+    }
+
+    .filmstrip-view::-webkit-scrollbar {
+      display: none;
+    }
+
+    .film-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff; /* White negative border */
+      padding: 16px 16px 36px 16px;
+      border-radius: 4px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      vertical-align: middle;
+      height: 480px; /* Fixed light-table height */
+      transition: transform 0.3s ease;
+    }
+
+    .film-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .film-img-wrapper {
+      height: 100%;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .film-frame img {
+      height: 100%;
+      width: auto; /* Natural aspect ratio scaling with zero cropping or rotation */
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ================= FULLSCREEN LIGHTBOX & EXIF HUD ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 5, 0.96);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .exif-hud {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 15, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #a1a1aa;
+      letter-spacing: 0.05em;
+    }
+
+    .exif-hud span span {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: #a1a1aa;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .filmstrip-view {
+        padding: 1rem 2rem;
+        gap: 2rem;
+      }
+      .film-frame {
+        height: 340px;
+      }
+      .exif-hud {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Smart Nav & Film Lever -->
+  <nav class="top-nav" id="topNav">
+    <a href="../index.html" class="nav-brand">shootwmid / aviation</a>
+    <div class="nav-controls">
+      <div class="film-lever-container" id="leverToggle" title="Toggle filmstrip mode">
+        <span class="lever-label">Film Mode</span>
+        <div class="lever-switch"></div>
+      </div>
+      <a href="../index.html" class="back-home">&larr; Home</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- VIEW 1: Grid Mode -->
+    <section class="grid-view" id="gridView">
+      <div class="photo-card" data-full="aviation1.jpg">
+        <img src="aviation1.jpg" alt="Aviation 1" loading="lazy" />
+      </div>
+      <div class="photo-card" data-full="aviation2.jpg">
+        <img src="aviation2.jpg" alt="Aviation 2" loading="lazy" />
+      </div>
+      <div class="photo-card" data-full="aviation3.jpg">
+        <img src="aviation3.jpg" alt="Aviation 3" loading="lazy" />
+      </div>
+      <div class="photo-card" data-full="aviation4.jpg">
+        <img src="aviation4.jpg" alt="Aviation 4" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- VIEW 2: Filmstrip Mode -->
+    <section class="filmstrip-view" id="filmstripView">
+      <!-- Populated dynamically by script -->
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox & Real EXIF Metadata HUD -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <img id="lightboxImg" src="" alt="Full Resolution View" />
+    <div class="exif-hud" id="exifHud">
+      <span>Camera: <span id="exifCamera">Reading...</span></span>
+      <span>Lens: <span id="exifLens">—</span></span>
+      <span>Focal: <span id="exifFocal">—</span></span>
+      <span>Aperture: <span id="exifAperture">—</span></span>
+      <span>Shutter: <span id="exifShutter">—</span></span>
+      <span>ISO: <span id="exifIso">—</span></span>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SMART HIDING HEADER ON SCROLL
+       ========================================================================= */
+    let lastScrollY = window.scrollY;
+    const topNav = document.getElementById('topNav');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > lastScrollY && window.scrollY > 80) {
+        topNav.classList.add('hidden');
+      } else {
+        topNav.classList.remove('hidden');
+      }
+      lastScrollY = window.scrollY;
+    });
+
+    /* =========================================================================
+       2. FILM LEVER TOGGLE & WHEEL-TO-HORIZONTAL MAPPING
+       ========================================================================= */
+    const leverToggle = document.getElementById('leverToggle');
+    const gridView = document.getElementById('gridView');
+    const filmstripView = document.getElementById('filmstripView');
+    let isFilmMode = false;
+
+    function buildFilmstrip() {
+      filmstripView.innerHTML = '';
+      const cards = gridView.querySelectorAll('.photo-card');
+      
+      cards.forEach(card => {
+        const imgSrc = card.querySelector('img').src;
+        const fullSrc = card.dataset.full;
+
+        const frame = document.createElement('div');
+        frame.className = 'film-frame';
+        frame.dataset.full = fullSrc;
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'film-img-wrapper';
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = "Film Negative";
+
+        imgWrapper.appendChild(img);
+        frame.appendChild(imgWrapper);
+
+        filmstripView.appendChild(frame);
+      });
+    }
+
+    buildFilmstrip();
+
+    leverToggle.addEventListener('click', () => {
+      isFilmMode = !isFilmMode;
+      leverToggle.classList.toggle('active', isFilmMode);
+
+      if (isFilmMode) {
+        gridView.style.display = 'none';
+        filmstripView.style.display = 'flex';
+      } else {
+        filmstripView.style.display = 'none';
+        gridView.style.display = 'grid';
+      }
+    });
+
+    // Map vertical mouse wheel / trackpad scrolling to horizontal film movement
+    window.addEventListener('wheel', (e) => {
+      if (isFilmMode) {
+        e.preventDefault();
+        filmstripView.scrollLeft += e.deltaY * 1.5;
+      }
+    }, { passive: false });
+
+    /* =========================================================================
+       3. LIGHTBOX & REAL EXIF METADATA READER
+       ========================================================================= */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const exifCamera = document.getElementById('exifCamera');
+    const exifLens = document.getElementById('exifLens');
+    const exifFocal = document.getElementById('exifFocal');
+    const exifAperture = document.getElementById('exifAperture');
+    const exifShutter = document.getElementById('exifShutter');
+    const exifIso = document.getElementById('exifIso');
+
+    async function openLightbox(imgSrc) {
+      lightboxImg.src = imgSrc;
+      
+      // Reset HUD to loading state
+      exifCamera.textContent = 'Reading...';
+      exifLens.textContent = '—';
+      exifFocal.textContent = '—';
+      exifAperture.textContent = '—';
+      exifShutter.textContent = '—';
+      exifIso.textContent = '—';
+      lightbox.classList.add('open');
+
+      try {
+        // Read raw EXIF tags directly from the image file bytes
+        const tags = await ExifReader.load(imgSrc);
+
+        const make = tags['Make'] ? tags['Make'].description : '';
+        const model = tags['Model'] ? tags['Model'].description : '';
+        exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
+        
+        exifLens.textContent = tags['LensModel'] ? tags['LensModel'].description : '—';
+        exifFocal.textContent = tags['FocalLength'] ? `${tags['FocalLength'].description}mm` : '—';
+        exifAperture.textContent = tags['FNumber'] ? `f/${tags['FNumber'].description}` : '—';
+        exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
+        exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
+      } catch (error) {
+        console.error("No EXIF metadata found or failed to parse:", error);
+        exifCamera.textContent = 'No Metadata';
+      }
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    // Event delegation for opening cards from both grid and filmstrip views
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.photo-card, .film-frame');
+      if (card) {
+        const fullSrc = card.dataset.full;
+        if (fullSrc) {
+          openLightbox(fullSrc);
+        }
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+</html>
