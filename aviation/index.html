@@ -95,13 +95,13 @@
       color: #ffffff;
     }
 
-    /* ================= LARGER, LIGHTER, LEATHERY CAMERA BODY HOUSING ================= */
+    /* ================= CAMERA BODY HOUSING WITH SILVER DIALS ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
       cursor: pointer;
       user-select: none;
-      background-color: #222227; /* Lighter charcoal body */
+      background-color: #222227;
       background-image: 
         radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.25'/%3E%3C/svg%3E");
@@ -118,18 +118,18 @@
       height: 56px;
     }
 
-    /* Unlabeled Grooved Dial on the Left */
+    /* Left Silver Grooved Dial */
     .camera-dial-left {
       position: absolute;
       left: 6px;
       top: 8px;
       width: 38px;
       height: 38px;
-      background: radial-gradient(circle, #71717a 40%, #27272a 90%);
-      border: 1.5px solid #a1a1aa;
+      background: radial-gradient(circle, #f4f4f5 30%, #a1a1aa 75%, #3f3f46 95%);
+      border: 1.5px solid #e4e4e7;
       border-radius: 50%;
       box-shadow: 0 4px 10px rgba(0,0,0,0.8);
-      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.5) 2px, rgba(0,0,0,0.5) 4px);
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 4px);
     }
 
     .camera-dial-left::after {
@@ -141,18 +141,18 @@
       border: 1px solid #52525b;
     }
 
-    /* Unlabeled Grooved Dial in the Center */
+    /* Center Silver Grooved Dial (Shifted Up and Left) */
     .camera-dial-center {
       position: absolute;
-      left: 54px;
-      top: 10px;
+      left: 48px;
+      top: 6px;
       width: 28px;
       height: 28px;
-      background: radial-gradient(circle, #a1a1aa 40%, #3f3f46 90%);
-      border: 1.5px solid #d4d4d8;
+      background: radial-gradient(circle, #f4f4f5 30%, #a1a1aa 75%, #3f3f46 95%);
+      border: 1.5px solid #e4e4e7;
       border-radius: 50%;
       box-shadow: 0 3px 8px rgba(0,0,0,0.7);
-      background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 3px);
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.35) 2px, rgba(0,0,0,0.35) 3px);
     }
 
     /* Knurled Winding Drum Base (Right Fulcrum) */
