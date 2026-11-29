@@ -53,7 +53,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.5rem);
+      padding: 1.75rem 2.5rem;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -71,29 +71,31 @@
       pointer-events: auto;
     }
 
+    /* Untinted Liquid Glass Home Button */
     .back-home {
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: clamp(0.75rem, 1vw, 0.85rem);
+      font-size: 0.8rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #d4d4d8;
-      background: rgba(20, 10, 10, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      backdrop-filter: blur(10px);
-      padding: 0.6rem 1.2rem;
+      color: #f4f4f5;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.65rem 1.25rem;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-      transition: all 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.25s ease;
     }
 
     .back-home:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
       color: #ffffff;
-      border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(40, 15, 15, 0.95);
     }
 
-    /* ================= OPAQUE CAMERA BODY & SICKLE LEVER ================= */
+    /* ================= LARGER CAMERA BODY HOUSING WITH GROOVED DIALS ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
@@ -105,23 +107,61 @@
         url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.18'/%3E%3C/svg%3E");
       border: 1.5px solid #27272a;
       border-top-color: #52525b;
-      padding: 0.6rem 1.1rem;
-      border-radius: 14px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 0.6rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .slr-lever-housing {
       position: relative;
-      width: 120px;
-      height: 48px;
+      width: 175px;
+      height: 56px;
     }
 
+    /* Unlabeled Grooved Dial on the Left */
+    .camera-dial-left {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: 38px;
+      height: 38px;
+      background: radial-gradient(circle, #52525b 40%, #18181b 90%);
+      border: 1.5px solid #71717a;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.5) 2px, rgba(0,0,0,0.5) 4px);
+    }
+
+    .camera-dial-left::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      background: #111115;
+      border-radius: 50%;
+      border: 1px solid #3f3f46;
+    }
+
+    /* Unlabeled Grooved Dial in the Center */
+    .camera-dial-center {
+      position: absolute;
+      left: 54px;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle, #71717a 40%, #27272a 90%);
+      border: 1.5px solid #a1a1aa;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 3px);
+    }
+
+    /* Knurled Winding Drum Base (Right Fulcrum) */
     .slr-drum {
       position: absolute;
       right: 6px;
-      top: 5px;
-      width: 36px;
-      height: 36px;
+      top: 8px;
+      width: 40px;
+      height: 40px;
       background: radial-gradient(circle, #e4e4e7 30%, #52525b 75%, #18181b 95%);
       border: 1.5px solid #d4d4d8;
       border-radius: 50%;
@@ -132,54 +172,54 @@
     .slr-drum::after {
       content: '';
       position: absolute;
-      inset: 7px;
+      inset: 8px;
       background-color: #121215;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cap'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cap)' opacity='0.3'/%3E%3C/svg%3E");
       border-radius: 50%;
       border: 1px solid #3f3f46;
     }
 
-    /* True Tapered Sickle Winding Arm anchored on the right drum center */
+    /* Straight Arm with Tilting Tip */
     .slr-arm {
       position: absolute;
-      right: 24px;
-      top: 23px;
-      width: 88px;
-      height: 26px;
-      margin-top: -13px;
-      margin-right: -13px;
-      background: linear-gradient(270deg, #d4d4d8 0%, #71717a 40%, #27272a 100%);
-      border-radius: 22px 10px 16px 32px;
-      transform-origin: 101px center;
+      right: 26px;
+      top: 28px;
+      width: 95px;
+      height: 22px;
+      margin-top: -11px;
+      margin-right: -11px;
+      background: linear-gradient(90deg, #27272a, #a1a1aa 50%, #e4e4e7);
+      border-radius: 4px;
+      transform-origin: 106px center;
       transform: rotate(0deg);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.75);
       z-index: 1;
     }
 
+    /* Tilting Tip */
     .slr-arm::after {
       content: '';
       position: absolute;
-      left: -8px;
+      left: -6px;
       top: -3px;
-      width: 30px;
-      height: 32px;
+      width: 26px;
+      height: 28px;
       background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
       border: 1.5px solid #52525b;
-      border-radius: 18px 6px 12px 18px;
-      transform: rotate(-16deg);
-      box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.7);
+      border-radius: 5px;
+      transform: rotate(-15deg);
+      transform-origin: right center;
+      box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
     }
 
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
-      background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 40%, #52525b 100%);
     }
 
     /* ================= MAIN CONTAINER ================= */
     main {
       position: relative;
-      padding-top: clamp(100px, 14vh, 130px);
+      padding-top: 130px;
       min-height: 100vh;
       width: 100%;
       z-index: 10;
@@ -187,11 +227,11 @@
 
     /* ================= VIEW 1: MASONRY GRID ================= */
     .grid-view {
-      max-width: 1500px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: clamp(1.25rem, 3vw, 3rem);
-      columns: clamp(260px, 24vw, 340px);
-      column-gap: clamp(1.25rem, 2vw, 2rem);
+      padding: 2rem 3rem 4rem;
+      columns: 320px;
+      column-gap: 2rem;
       opacity: 1;
       transform: translateX(0);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
@@ -204,7 +244,7 @@
       pointer-events: none;
       visibility: hidden;
       position: absolute;
-      top: clamp(100px, 14vh, 130px);
+      top: 130px;
       left: 0;
       right: 0;
     }
@@ -215,7 +255,7 @@
       border-radius: 12px;
       overflow: hidden;
       break-inside: avoid;
-      margin-bottom: clamp(1.25rem, 2vw, 2rem);
+      margin-bottom: 2rem;
       width: 100%;
       cursor: pointer;
       border: 1px solid rgba(239, 68, 68, 0.15);
@@ -289,9 +329,9 @@
       display: inline-flex;
       align-items: center;
       background: #d4d4d8; 
-      padding: clamp(14px, 2.2vh, 22px) 8vw;
+      padding: 20px 8vw;
       position: relative;
-      height: clamp(320px, 64vh, 640px);
+      height: 60vh;
       min-width: 100vw;
       width: max-content;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
@@ -329,7 +369,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      min-width: clamp(200px, 24vw, 320px);
+      min-width: 280px;
     }
 
     .film-frame img {
@@ -376,7 +416,7 @@
 
     .exif-hud {
       position: absolute;
-      bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+      bottom: 2.5rem;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(30, 10, 10, 0.88);
@@ -385,8 +425,8 @@
       padding: 0.75rem 1.5rem;
       border-radius: 999px;
       display: flex;
-      gap: clamp(1rem, 2vw, 2rem);
-      font-size: clamp(0.7rem, 1vw, 0.82rem);
+      gap: 2rem;
+      font-size: 0.8rem;
       font-family: "Times New Roman", Times, Georgia, serif;
       letter-spacing: 0.08em;
       color: #d4d4d8;
@@ -406,8 +446,8 @@
 
     .lightbox-close {
       position: absolute;
-      top: clamp(1.25rem, 3vh, 2rem);
-      right: clamp(1.5rem, 3.5vw, 2.5rem);
+      top: 2rem;
+      right: 2.5rem;
       background: none;
       border: none;
       color: #a1a1aa;
@@ -422,8 +462,8 @@
 
     .exif-toggle-btn {
       position: absolute;
-      top: clamp(1.4rem, 3.2vh, 2.2rem);
-      left: clamp(1.5rem, 3.5vw, 2.5rem);
+      top: 2rem;
+      left: 2.5rem;
       background: rgba(30, 10, 10, 0.88);
       border: 1px solid rgba(239, 68, 68, 0.25);
       color: #d4d4d8;
@@ -462,6 +502,8 @@
     <a href="../index.html" class="back-home">&larr; Home</a>
     <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
       <div class="slr-lever-housing">
+        <div class="camera-dial-left"></div>
+        <div class="camera-dial-center"></div>
         <div class="slr-drum"></div>
         <div class="slr-arm"></div>
       </div>
