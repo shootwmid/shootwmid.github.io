@@ -11,7 +11,7 @@
   <!-- Open Graph Social Embed Previews -->
   <meta property="og:title" content="shootwmid | Photography" />
   <meta property="og:description" content="Automotive, aviation, and abstract photography portfolio by @mid.gonna.shoot.you." />
-  <meta property="og:image" content="hero.jpeg" />
+  <meta property="og:image" content="hero.png" />
   <meta property="og:url" content="https://shootwmid.github.io" />
 
   <style>
@@ -95,19 +95,6 @@
       transform: translateZ(0);
     }
 
-    /* Instant CSS Fallback Image */
-    #hero-fallback {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: brightness(0.88);
-      z-index: 0;
-      pointer-events: none;
-    }
-
     #shader-canvas {
       position: absolute;
       inset: 0;
@@ -115,31 +102,12 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    #shader-canvas.ready {
-      opacity: 1;
     }
 
     #shader-canvas canvas {
       width: 100% !important;
       height: 100% !important;
       display: block;
-    }
-
-    /* Silky smooth multi-stop bottom gradient blend for the hero */
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 260px;
-      background: linear-gradient(to bottom, rgba(3, 3, 5, 0) 0%, rgba(3, 3, 5, 0.6) 50%, #030305 100%);
-      z-index: 2;
-      pointer-events: none;
     }
 
     .hero-overlay {
@@ -512,9 +480,8 @@
   <!-- Dynamic Procedural Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- 1. HERO WITH INSTANT FALLBACK + ASPECT-ADAPTIVE SHADER -->
+  <!-- 1. HERO WITH ASPECT-ADAPTIVE SHADER -->
   <header class="hero">
-    <img id="hero-fallback" src="hero.jpeg" alt="shootwmid hero" />
     <div id="shader-canvas"></div>
     <div class="hero-overlay">
       <h1>shootwmid</h1>
@@ -603,11 +570,10 @@
 
   <script>
     /* =========================================================================
-       1. ASPECT-ADAPTIVE HERO SHADER WITH SAFE FALLBACK
+       1. ASPECT-ADAPTIVE HERO SHADER (USING hero.png)
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
-      const fallbackImg = document.getElementById('hero-fallback');
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       
@@ -617,8 +583,7 @@
       container.appendChild(renderer.domElement);
 
       const textureLoader = new THREE.TextureLoader();
-      let currentMode = null;
-
+      
       const uniforms = {
         u_texture: { value: null },
         u_screenAspect: { value: container.clientWidth / container.clientHeight },
@@ -628,6 +593,15 @@
         u_time: { value: 0.0 },
         u_hover: { value: 0.0 }
       };
+
+      textureLoader.load('hero.png', (texture) => {
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        if (texture.image) {
+          uniforms.u_imageAspect.value = texture.image.width / texture.image.height;
+        }
+        uniforms.u_texture.value = texture;
+      });
 
       const vertexShader = `
         varying vec2 vUv;
@@ -650,7 +624,7 @@
         void main() {
           vec2 uv = vUv;
 
-          // Object-fit: cover math (crops edges automatically instead of squishing)
+          // Object-fit: cover math
           vec2 ratio = vec2(
             min(u_screenAspect / u_imageAspect, 1.0),
             min(u_imageAspect / u_screenAspect, 1.0)
@@ -665,7 +639,7 @@
           float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.015 * u_hover;
           vec2 distortedUv = centeredUv + normalize(uv - u_mouse + 0.0001) * wave;
 
-          vec3 color = texture2D(u_texture, distortedUv).rgb * 0.88;
+          vec3 color = texture2D(u_texture, distortedUv).rgb;
           gl_FragColor = vec4(color, 1.0);
         }
       `;
@@ -673,46 +647,6 @@
       const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
       scene.add(mesh);
-
-      function applyTexture(src) {
-        textureLoader.load(
-          src,
-          (texture) => {
-            texture.minFilter = THREE.LinearFilter;
-            texture.magFilter = THREE.LinearFilter;
-            texture.generateMipmaps = false;
-            if (texture.image) {
-              uniforms.u_imageAspect.value = texture.image.width / texture.image.height;
-            }
-            uniforms.u_texture.value = texture;
-            fallbackImg.src = src;
-            container.classList.add('ready');
-          },
-          undefined,
-          () => {
-            if (src !== 'hero.jpeg') {
-              applyTexture('hero.jpeg');
-            }
-          }
-        );
-      }
-
-      function updateHeroAsset() {
-        const width = container.clientWidth || window.innerWidth;
-        const height = container.clientHeight || window.innerHeight;
-        const aspect = width / height;
-        uniforms.u_screenAspect.value = aspect;
-
-        const targetMode = aspect < 1.0 ? 'portrait' : 'landscape';
-
-        if (targetMode !== currentMode) {
-          currentMode = targetMode;
-          const imgSrc = targetMode === 'portrait' ? 'hero-vertical.jpeg' : 'hero.jpeg';
-          applyTexture(imgSrc);
-        }
-      }
-
-      updateHeroAsset();
 
       window.addEventListener('mousemove', (e) => {
         const rect = container.getBoundingClientRect();
@@ -734,20 +668,16 @@
       }, { passive: true });
 
       window.addEventListener('resize', () => {
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        renderer.setSize(w, h);
-        updateHeroAsset();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        uniforms.u_screenAspect.value = container.clientWidth / container.clientHeight;
       });
 
       function animateShader() {
         requestAnimationFrame(animateShader);
-        if (uniforms.u_texture.value) {
-          uniforms.u_time.value += 0.02;
-          uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.1);
-          uniforms.u_hover.value *= 0.97;
-          renderer.render(scene, camera);
-        }
+        uniforms.u_time.value += 0.02;
+        uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.1);
+        uniforms.u_hover.value *= 0.97;
+        renderer.render(scene, camera);
       }
       animateShader();
     })();
