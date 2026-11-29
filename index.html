@@ -1,1 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shootwmid | Photography Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #08080a;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ================= HERO SECTION (FRAGMENT SHADER) ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #shader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      padding: 0 1.5rem;
+    }
+
+    .hero-overlay h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-overlay p {
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: #d4d4d8;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.95);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      z-index: 2;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .scroll-cue:hover {
+      color: #ffffff;
+      transform: translateY(3px);
+    }
+
+    /* ================= GENIE SCROLL REVEAL WRAPPER ================= */
+    .genie-section {
+      opacity: 0;
+      transform: translateY(70px) scale(0.88) perspective(900px) rotateX(8deg);
+      transform-origin: bottom center;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+      will-change: transform, opacity;
+    }
+
+    .genie-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) perspective(900px) rotateX(0deg);
+    }
+
+    /* ================= CYLINDER CAROUSEL PREVIEW ================= */
+    .preview-section {
+      padding: 6rem 1.5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: #71717a;
+      font-size: 0.95rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .cylinder-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .cylinder-stage:active {
+      cursor: grabbing;
+    }
+
+    .cylinder-ring {
+      position: relative;
+      width: 240px;
+      height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+    }
+
+    .cylinder-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #141418;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      backface-visibility: visible;
+    }
+
+    .cylinder-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .cylinder-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f4f4f5;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #ffffff;
+      color: #08080a;
+    }
+
+    /* ================= CATEGORY NAVIGATION BUTTONS ================= */
+    .categories-section {
+      padding: 4rem 1.5rem 6rem;
+      max-width: 1050px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .cat-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2.25rem 1.25rem;
+      background: linear-gradient(145deg, #121217, #0c0c0f);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      color: #f4f4f5;
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    .cat-btn span.cat-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .cat-btn span.cat-path {
+      font-size: 0.75rem;
+      color: #71717a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* ================= INSTAGRAM AUTO-SYNC FEED ================= */
+    .ig-section {
+      padding: 3rem 1.5rem 6rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ig-widget-box {
+      margin-top: 2rem;
+      min-height: 200px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #52525b;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    footer a {
+      color: #a1a1aa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .cylinder-stage {
+        height: 290px;
+      }
+      .cylinder-ring {
+        width: 185px;
+        height: 235px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO WITH FRAGMENT SHADER -->
+  <header class="hero">
+    <div id="shader-canvas"></div>
+    <div class="hero-overlay">
+      <h1>shootwmid</h1>
+      <p>@mid.gonna.shoot.you</p>
+    </div>
+    <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
+  </header>
+
+  <!-- 2. QUICK PREVIEW (CYLINDER CAROUSEL + GENIE SCROLL) -->
+  <section id="preview" class="preview-section genie-section">
+    <h2 class="section-title">Quick Preview</h2>
+    <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
+
+    <div class="cylinder-stage" id="cylinder-stage">
+      <div class="cylinder-ring" id="cylinder-ring">
+        <!-- Populated dynamically from preview1.jpeg ... preview6.jpeg -->
+      </div>
+    </div>
+
+    <div class="cylinder-controls">
+      <button class="ctrl-btn" id="prev-btn">&larr; Prev</button>
+      <button class="ctrl-btn" id="toggle-spin-btn">Pause Spin</button>
+      <button class="ctrl-btn" id="next-btn">Next &rarr;</button>
+    </div>
+  </section>
+
+  <!-- 3. FOLDER NAVIGATION BUTTONS (GENIE SCROLL) -->
+  <section id="galleries" class="categories-section genie-section">
+    <h2 class="section-title">Explore Galleries</h2>
+    <p class="section-subtitle">Select a category to view full collections</p>
+
+    <div class="category-grid">
+      <a href="aviation/index.html" class="cat-btn">
+        <span class="cat-name">Aviation</span>
+        <span class="cat-path">/aviation/</span>
+      </a>
+      <a href="automotive/index.html" class="cat-btn">
+        <span class="cat-name">Automotive</span>
+        <span class="cat-path">/automotive/</span>
+      </a>
+      <a href="monotone/index.html" class="cat-btn">
+        <span class="cat-name">Monotone</span>
+        <span class="cat-path">/monotone/</span>
+      </a>
+      <a href="abstract/index.html" class="cat-btn">
+        <span class="cat-name">Abstract</span>
+        <span class="cat-path">/abstract/</span>
+      </a>
+      <a href="other/index.html" class="cat-btn">
+        <span class="cat-name">Other</span>
+        <span class="cat-path">/other/</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. AUTO-SYNCING INSTAGRAM WIDGET SECTION -->
+  <section id="instagram" class="ig-section genie-section">
+    <h2 class="section-title">Latest on Instagram</h2>
+    <p class="section-subtitle">Live feed from @mid.gonna.shoot.you</p>
+
+    <div class="ig-widget-box">
+      <!-- PASTE YOUR FREE BEHOLD / SNAPWIDGET EMBED CODE BELOW -->
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 shootwmid &bull; <a href="https://instagram.com/mid.gonna.shoot.you" target="_blank" rel="noopener">@mid.gonna.shoot.you</a></p>
+  </footer>
+
+  <!-- Three.js CDN for Hero Fragment Shader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. HERO FRAGMENT SHADER (Liquid Cursor + Subtle RGB Shift)
+       ========================================================================= */
+    (function initHeroShader() {
+      const container = document.getElementById('shader-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const textureLoader = new THREE.TextureLoader();
+      const heroTexture = textureLoader.load('preview1.jpeg');
+
+      const uniforms = {
+        u_texture: { value: heroTexture },
+        u_mouse: { value: new THREE.Vector2(0.5, 0.5) },
+        u_targetMouse: { value: new THREE.Vector2(0.5, 0.5) },
+        u_time: { value: 0.0 },
+        u_hover: { value: 0.0 }
+      };
+
+      const vertexShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position, 1.0);
+        }
+      `;
+
+      const fragmentShader = `
+        uniform sampler2D u_texture;
+        uniform vec2 u_mouse;
+        uniform float u_time;
+        uniform float u_hover;
+        varying vec2 vUv;
+
+        void main() {
+          vec2 uv = vUv;
+          float dist = distance(uv, u_mouse);
+
+          float wave = sin(dist * 24.0 - u_time * 4.5) * exp(-dist * 5.5) * 0.025 * u_hover;
+          vec2 distortedUv = uv + normalize(uv - u_mouse + 0.0001) * wave;
+
+          float r = texture2D(u_texture, distortedUv + vec2(wave * 0.45, 0.0)).r;
+          float g = texture2D(u_texture, distortedUv).g;
+          float b = texture2D(u_texture, distortedUv - vec2(wave * 0.45, 0.0)).b;
+
+          vec3 color = vec3(r, g, b) * 0.82;
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader,
+        fragmentShader
+      });
+
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+      scene.add(mesh);
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        if (e.clientY <= rect.bottom) {
+          uniforms.u_targetMouse.value.x = (e.clientX - rect.left) / rect.width;
+          uniforms.u_targetMouse.value.y = 1.0 - (e.clientY - rect.top) / rect.height;
+          uniforms.u_hover.value = 1.0;
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animateShader() {
+        requestAnimationFrame(animateShader);
+        uniforms.u_time.value += 0.03;
+        uniforms.u_mouse.value.lerp(uniforms.u_targetMouse.value, 0.08);
+        uniforms.u_hover.value *= 0.985;
+        renderer.render(scene, camera);
+      }
+      animateShader();
+    })();
+
+    /* =========================================================================
+       2. 3D CYLINDER CAROUSEL (preview1.jpeg through preview6.jpeg)
+       ========================================================================= */
+    (function initCylinderCarousel() {
+      const ring = document.getElementById('cylinder-ring');
+      const stage = document.getElementById('cylinder-stage');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const toggleSpinBtn = document.getElementById('toggle-spin-btn');
+
+      const previewImages = [
+        'preview1.jpeg',
+        'preview2.jpeg',
+        'preview3.jpeg',
+        'preview4.jpeg',
+        'preview5.jpeg',
+        'preview6.jpeg'
+      ];
+
+      const count = previewImages.length;
+      const angleStep = 360 / count;
+      let currentAngle = 0;
+      let autoSpin = true;
+      let isDragging = false;
+      let startX = 0;
+
+      function buildCards() {
+        ring.innerHTML = '';
+        const radius = window.innerWidth < 640 ? 210 : 300;
+
+        previewImages.forEach((src, index) => {
+          const card = document.createElement('div');
+          card.className = 'cylinder-card';
+          const angle = index * angleStep;
+          card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `Preview ${index + 1}`;
+          card.appendChild(img);
+          ring.appendChild(card);
+        });
+      }
+
+      buildCards();
+      window.addEventListener('resize', buildCards);
+
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        startX = e.clientX;
+        currentAngle += deltaX * 0.35;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      prevBtn.addEventListener('click', () => {
+        currentAngle += angleStep;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentAngle -= angleStep;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+      });
+
+      toggleSpinBtn.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        toggleSpinBtn.textContent = autoSpin ? 'Pause Spin' : 'Resume Spin';
+      });
+
+      function spinLoop() {
+        if (autoSpin && !isDragging) {
+          currentAngle -= 0.18;
+          ring.style.transform = `rotateY(${currentAngle}deg)`;
+        }
+        requestAnimationFrame(spinLoop);
+      }
+      spinLoop();
+    })();
+
+    /* =========================================================================
+       3. GENIE SCROLL REVEAL (IntersectionObserver)
+       ========================================================================= */
+    (function initGenieScroll() {
+      const genieSections = document.querySelectorAll('.genie-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      genieSections.forEach((sec) => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
