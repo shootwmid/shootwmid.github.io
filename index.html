@@ -26,13 +26,72 @@
     }
 
     body {
-      /* Seamless gradient background starting with exact photo edge colour #08080a */
-      background: linear-gradient(180deg, #08080a 0%, #0d0d12 45%, #050508 100%);
+      /* Seamless top gradient matching photo edge #08080a, opening up into rich atmospheric depth */
+      background: linear-gradient(180deg, #08080a 0%, #0c0c14 30%, #11111d 70%, #07070b 100%);
       background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
       line-height: 1.5;
+      position: relative;
+    }
+
+    /* Ambient glowing background orbs */
+    .ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      mix-blend-mode: screen;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: 25%;
+      left: 15%;
+      width: 450px;
+      height: 450px;
+      background: rgba(30, 41, 59, 0.35);
+    }
+
+    .orb-2 {
+      top: 60%;
+      right: 10%;
+      width: 550px;
+      height: 550px;
+      background: rgba(49, 46, 129, 0.22);
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      top: 85%;
+      left: 25%;
+      width: 400px;
+      height: 400px;
+      background: rgba(15, 23, 42, 0.4);
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -60px) scale(1.1); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    header, section, footer, .back-to-top {
+      position: relative;
+      z-index: 1;
     }
 
     /* ================= HERO SECTION (FRAGMENT SHADER) ================= */
@@ -46,6 +105,7 @@
       align-items: center;
       text-align: center;
       overflow: hidden;
+      z-index: 2;
     }
 
     #shader-canvas {
@@ -113,7 +173,7 @@
 
     /* ================= ROUNDED THICK 3D CAROUSEL CARDS ================= */
     .preview-section {
-      padding: 6rem 1.5rem 4rem;
+      padding: 7rem 1.5rem 4rem;
       max-width: 1200px;
       margin: 0 auto;
       text-align: center;
@@ -127,7 +187,7 @@
     }
 
     .section-subtitle {
-      color: #71717a;
+      color: #94a3b8;
       font-size: 0.95rem;
       margin-bottom: 3.5rem;
     }
@@ -161,23 +221,23 @@
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      border-radius: 20px; /* Rounded out */
+      border-radius: 24px;
     }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 20px; /* Rounded out */
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
     }
 
     .card-front {
       background: #141418;
-      transform: translateZ(8px);
+      transform: translateZ(10px);
     }
 
     .card-front img {
@@ -188,43 +248,46 @@
       pointer-events: none;
     }
 
+    /* Frosted Liquid Glass Back Face (Mirrored Photo with heavy blur & tint) */
     .card-back {
-      background: linear-gradient(135deg, #14141a, #0a0a0e);
-      transform: rotateY(180deg) translateZ(8px);
+      transform: rotateY(180deg) translateZ(10px);
+      background: rgba(15, 15, 22, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 2rem;
-      text-align: center;
+      justify-content: center;
     }
 
-    /* Solid 3D Card Edge Extrusion Panels */
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scaleX(-1); /* Mirrored version of the front */
+      filter: blur(10px) brightness(0.65) saturate(1.2);
+      pointer-events: none;
+    }
+
+    /* Smooth rounded 3D card edge extrusion panels */
     .card-side-edge {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 16px;
-      background: linear-gradient(to right, #1f1f26, #121217);
+      width: 20px;
+      background: linear-gradient(to right, #242433, #13131c);
       backface-visibility: hidden;
+      border-radius: 10px;
     }
     .card-side-edge.left {
       left: 0;
-      transform: rotateY(-90deg) translateX(-8px);
+      transform: rotateY(-90deg) translateX(-10px);
       transform-origin: left;
     }
     .card-side-edge.right {
       right: 0;
-      transform: rotateY(90deg) translateX(8px);
+      transform: rotateY(90deg) translateX(10px);
       transform-origin: right;
-    }
-
-    .back-details {
-      font-size: 0.9rem;
-      color: #d4d4d8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.8;
-      letter-spacing: 0.05em;
     }
 
     .cylinder-controls {
@@ -239,7 +302,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: #f4f4f5;
       padding: 0.6rem 1.4rem;
-      border-radius: 999px; /* Rounded pill buttons */
+      border-radius: 999px;
       font-size: 0.85rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -254,7 +317,7 @@
 
     /* ================= CATEGORY NAVIGATION BUTTONS ================= */
     .categories-section {
-      padding: 4rem 1.5rem 6rem;
+      padding: 5rem 1.5rem 6rem;
       max-width: 1050px;
       margin: 0 auto;
       text-align: center;
@@ -274,9 +337,10 @@
       justify-content: center;
       align-items: center;
       padding: 2.25rem 1.25rem;
-      background: linear-gradient(145deg, #16161c, #0d0d12);
+      background: linear-gradient(145deg, rgba(22, 22, 32, 0.85), rgba(13, 13, 20, 0.95));
+      backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px; /* Nicely rounded cards */
+      border-radius: 20px;
       color: #f4f4f5;
       text-decoration: none;
       overflow: hidden;
@@ -301,13 +365,13 @@
 
     .cat-btn span.cat-path {
       font-size: 0.75rem;
-      color: #71717a;
+      color: #94a3b8;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* ================= INSTAGRAM AUTO-SYNC FEED ================= */
     .ig-section {
-      padding: 3rem 1.5rem 6rem;
+      padding: 4rem 1.5rem 6rem;
       max-width: 1100px;
       margin: 0 auto;
       text-align: center;
@@ -324,8 +388,9 @@
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
       color: #fff;
       width: 44px;
       height: 44px;
@@ -355,7 +420,7 @@
     footer {
       padding: 2.5rem 1.5rem;
       text-align: center;
-      color: #52525b;
+      color: #71717a;
       font-size: 0.85rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
@@ -381,6 +446,13 @@
   </style>
 </head>
 <body>
+
+  <!-- Ambient Glowing Background Orbs -->
+  <div class="ambient-glow">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
 
   <!-- 1. HERO WITH FRAGMENT SHADER -->
   <header class="hero">
@@ -546,7 +618,7 @@
     })();
 
     /* =========================================================================
-       2. 3D CYLINDER CAROUSEL (Rounded Thick 3D Cards)
+       2. 3D CYLINDER CAROUSEL (Rounded Thick Cards + Frosted Mirrored Backs)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -555,16 +627,16 @@
       const nextBtn = document.getElementById('next-btn');
       const toggleSpinBtn = document.getElementById('toggle-spin-btn');
 
-      const slides = [
-        { img: 'preview1.jpg', meta: 'ISO 100 &bull; 1/1000s<br>f/4.0 &bull; 200mm' },
-        { img: 'preview2.jpg', meta: 'ISO 800 &bull; 1/250s<br>f/1.8 &bull; 35mm' },
-        { img: 'preview3.jpg', meta: 'ISO 200 &bull; 1/500s<br>f/2.8 &bull; 50mm' },
-        { img: 'preview4.jpg', meta: 'ISO 400 &bull; 1/125s<br>f/5.6 &bull; 85mm' },
-        { img: 'preview5.jpg', meta: 'ISO 160 &bull; 1/1600s<br>f/4.5 &bull; 300mm' },
-        { img: 'preview6.jpg', meta: 'ISO 320 &bull; 1/60s<br>f/2.0 &bull; 50mm' }
+      const previewImages = [
+        'preview1.jpg',
+        'preview2.jpg',
+        'preview3.jpg',
+        'preview4.jpg',
+        'preview5.jpg',
+        'preview6.jpg'
       ];
 
-      const count = slides.length;
+      const count = previewImages.length;
       const angleStep = 360 / count;
       let currentAngle = 0;
       let autoSpin = true;
@@ -575,7 +647,7 @@
         ring.innerHTML = '';
         const radius = window.innerWidth < 640 ? 240 : 380;
 
-        slides.forEach((slide, index) => {
+        previewImages.forEach((src, index) => {
           const card = document.createElement('div');
           card.className = 'cylinder-card';
           const angle = index * angleStep;
@@ -584,15 +656,18 @@
           // Front Face (Photo)
           const frontFace = document.createElement('div');
           frontFace.className = 'card-face card-front';
-          const img = document.createElement('img');
-          img.src = slide.img;
-          img.alt = `Preview ${index + 1}`;
-          frontFace.appendChild(img);
+          const imgFront = document.createElement('img');
+          imgFront.src = src;
+          imgFront.alt = `Preview ${index + 1}`;
+          frontFace.appendChild(imgFront);
 
-          // Back Face (Metadata)
+          // Back Face (Frosted Liquid Glass Mirrored Photo)
           const backFace = document.createElement('div');
           backFace.className = 'card-face card-back';
-          backFace.innerHTML = `<div class="back-details">${slide.meta}</div>`;
+          const imgBack = document.createElement('img');
+          imgBack.src = src;
+          imgBack.alt = `Preview ${index + 1} Back`;
+          backFace.appendChild(imgBack);
 
           // Physical 3D Edge Panels
           const edgeLeft = document.createElement('div');
