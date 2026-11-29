@@ -21,7 +21,6 @@
 
     html, body {
       background-color: #030305;
-      /* Cinematic radial darkroom vignette background */
       background-image: radial-gradient(circle at 50% 20%, #111118 0%, #030305 75%);
       background-attachment: fixed;
       color: #f4f4f5;
@@ -86,14 +85,13 @@
       color: #ffffff;
     }
 
-    /* Authentic Mechanical SLR Film Advance Lever */
+    /* Exact Reference-Matched SLR Film Advance Lever Widget */
     .film-lever-container {
       display: flex;
       align-items: center;
-      gap: 1rem;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.4rem 1.1rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
       user-select: none;
@@ -105,62 +103,66 @@
       background: rgba(255, 255, 255, 0.07);
     }
 
-    .lever-label {
-      font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: clamp(0.75rem, 1.1vw, 0.85rem);
-      letter-spacing: 0.15em;
-      color: #d4d4d8;
-    }
-
-    /* Heavy Mechanical Winding Lever Mechanism */
     .lever-mechanism {
-      width: 36px;
-      height: 18px;
+      width: 44px;
+      height: 20px;
       position: relative;
     }
 
+    /* Circular Dial Hub/Base */
     .lever-pivot-drum {
       position: absolute;
       left: 2px;
       top: 1px;
-      width: 16px;
-      height: 16px;
-      background: radial-gradient(circle, #52525b 40%, #18181b 80%);
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #3f3f46 35%, #09090b 80%);
       border: 1px solid #71717a;
       border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
       z-index: 2;
     }
 
+    .lever-pivot-drum::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      background: #18181b;
+      border-radius: 50%;
+      border: 1px solid #52525b;
+    }
+
+    /* Angular Mechanical Arm matching reference */
     .lever-angular-arm {
       position: absolute;
-      left: 10px;
-      top: 4px;
-      width: 32px;
+      left: 11px;
+      top: 5px;
+      width: 36px;
       height: 10px;
-      background: linear-gradient(90deg, #27272a, #71717a);
-      border-radius: 3px 6px 6px 3px;
+      background: linear-gradient(90deg, #18181b, #52525b);
+      border-radius: 2px 8px 8px 2px;
       transform-origin: 2px center;
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 3px 6px rgba(0,0,0,0.7);
       z-index: 1;
     }
 
+    /* Plastic/Rubberized Thumb Tip */
     .lever-angular-arm::after {
       content: '';
       position: absolute;
-      right: -3px;
-      top: -3px;
-      width: 16px;
-      height: 16px;
-      background: linear-gradient(135deg, #d4d4d8, #52525b);
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      right: -2px;
+      top: -2px;
+      width: 12px;
+      height: 14px;
+      background: #09090b;
+      border: 1px solid #3f3f46;
+      border-radius: 3px;
     }
 
     .film-lever-container.active .lever-angular-arm {
-      transform: rotate(-55deg);
-      background: linear-gradient(90deg, #1e3a8a, #60a5fa);
+      transform: rotate(-50deg);
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
     }
 
     /* ================= MAIN CONTAINER ================= */
@@ -172,7 +174,7 @@
       margin: 0 auto;
     }
 
-    /* ================= VIEW 1: GRID MODE (Fluid & Zoom Adaptive) ================= */
+    /* ================= VIEW 1: GRID MODE ================= */
     .grid-view {
       width: 100%;
       padding: clamp(1rem, 3vw, 3rem);
@@ -237,7 +239,6 @@
       display: none;
     }
 
-    /* Continuous Horizontal Film Strip Track with Sprocket Holes */
     .film-strip-track {
       display: inline-flex;
       align-items: center;
@@ -378,11 +379,10 @@
 </head>
 <body>
 
-  <!-- Top Smart Nav & Mechanical Film Lever -->
+  <!-- Top Smart Nav & Mechanical SLR Lever (Text-Free) -->
   <nav class="top-nav" id="topNav">
     <div class="nav-controls">
       <div class="film-lever-container" id="leverToggle" title="Advance film mode">
-        <span class="lever-label">FILM ADVANCE</span>
         <div class="lever-mechanism">
           <div class="lever-pivot-drum"></div>
           <div class="lever-angular-arm"></div>
