@@ -19,6 +19,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -26,13 +27,26 @@
     }
 
     body {
-      background: linear-gradient(180deg, #08080a 0%, #0c0c14 30%, #11111d 70%, #07070b 100%);
+      background: linear-gradient(180deg, #050507 0%, #0a0a12 30%, #0f0f1a 70%, #050507 100%);
       background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
       line-height: 1.5;
       position: relative;
+    }
+
+    /* Subtle Cinematic Film Grain Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     /* Ambient glowing background orbs */
@@ -45,38 +59,55 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      opacity: 0.4;
+      opacity: 0.5;
       transform: translateZ(0);
     }
 
     .glow-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(100px);
+      filter: blur(120px);
       will-change: transform;
-      animation: floatOrb 20s ease-in-out infinite alternate;
+      animation: floatOrb 25s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      top: 25%;
-      left: 15%;
-      width: 400px;
-      height: 400px;
-      background: rgba(30, 41, 59, 0.3);
+      top: 20%;
+      left: 10%;
+      width: 450px;
+      height: 450px;
+      background: rgba(30, 41, 59, 0.35);
     }
 
     .orb-2 {
-      top: 60%;
-      right: 10%;
-      width: 500px;
-      height: 500px;
-      background: rgba(49, 46, 129, 0.2);
-      animation-delay: -5s;
+      top: 55%;
+      right: 5%;
+      width: 600px;
+      height: 600px;
+      background: rgba(67, 56, 202, 0.18);
+      animation-delay: -7s;
+    }
+
+    /* Dynamic mouse spotlight glow */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.07) 0%, rgba(0, 0, 0, 0) 70%);
+      transform: translate(-50%, -50%) translateZ(0);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      transition: opacity 0.3s ease;
     }
 
     @keyframes floatOrb {
-      0% { transform: translate(0, 0) translateZ(0); }
-      100% { transform: translate(30px, -40px) translateZ(0); }
+      0% { transform: translate(0, 0) translateZ(0) scale(1); }
+      50% { transform: translate(40px, -50px) translateZ(0) scale(1.05); }
+      100% { transform: translate(-30px, 40px) translateZ(0) scale(0.95); }
     }
 
     header, section, footer, .back-to-top {
@@ -121,8 +152,8 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 180px;
-      background: linear-gradient(to bottom, rgba(8, 8, 10, 0) 0%, #08080a 100%);
+      height: 200px;
+      background: linear-gradient(to bottom, rgba(5, 5, 7, 0) 0%, #050507 100%);
       z-index: 2;
       pointer-events: none;
     }
@@ -135,30 +166,30 @@
     }
 
     .hero-overlay h1 {
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-size: clamp(3rem, 8vw, 6.5rem);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
       margin-bottom: 0.4rem;
     }
 
     .hero-overlay p {
-      font-size: clamp(0.95rem, 2vw, 1.2rem);
-      color: #d4d4d8;
-      letter-spacing: 0.2em;
+      font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+      color: #a1a1aa;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
     }
 
     .scroll-cue {
       position: absolute;
-      bottom: 2rem;
+      bottom: 2.5rem;
       z-index: 3;
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: #a1a1aa;
+      color: #71717a;
       text-decoration: none;
       transition: color 0.3s ease, transform 0.3s ease;
     }
@@ -170,34 +201,36 @@
 
     /* ================= 3D CYLINDER CAROUSEL ================= */
     .preview-section {
-      padding: 7rem 1.5rem 4rem;
+      padding: 8rem 1.5rem 5rem;
       max-width: 1200px;
       margin: 0 auto;
       text-align: center;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      letter-spacing: 0.12em;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
     }
 
     .section-subtitle {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      margin-bottom: 3.5rem;
+      color: #71717a;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 4rem;
     }
 
     .cylinder-stage {
       position: relative;
       width: 100%;
       height: 420px;
-      perspective: 1600px;
+      perspective: 1800px;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
       cursor: grab;
       user-select: none;
     }
@@ -220,23 +253,23 @@
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      border-radius: 24px;
+      border-radius: 20px;
       will-change: transform;
     }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 24px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
     }
 
     .card-front {
-      background: #141418;
+      background: #0f0f14;
       transform: translateZ(10px);
     }
 
@@ -251,7 +284,7 @@
     /* Frosted Liquid Glass Back Face */
     .card-back {
       transform: rotateY(180deg) translateZ(10px);
-      background: rgba(15, 15, 22, 0.75);
+      background: rgba(12, 12, 18, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -263,19 +296,19 @@
       object-fit: cover;
       display: block;
       transform: scaleX(-1);
-      filter: blur(8px) brightness(0.65) saturate(1.2);
+      filter: blur(12px) brightness(0.55) saturate(1.1);
       pointer-events: none;
     }
 
     /* Smooth 3D Card Edge Extrusion Panels */
     .card-side-edge {
       position: absolute;
-      top: 12px;
-      bottom: 12px;
+      top: 10px;
+      bottom: 10px;
       width: 20px;
-      background: linear-gradient(to right, #242433, #13131c);
+      background: linear-gradient(to right, #1a1a24, #0d0d12);
       backface-visibility: hidden;
-      border-radius: 8px;
+      border-radius: 6px;
     }
     .card-side-edge.left {
       left: 0;
@@ -292,40 +325,41 @@
       display: flex;
       justify-content: center;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
     }
 
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #f4f4f5;
-      padding: 0.6rem 1.4rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #a1a1aa;
+      padding: 0.5rem 1.4rem;
       border-radius: 999px;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .ctrl-btn:hover {
-      background: #ffffff;
-      color: #08080a;
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
     }
 
     /* ================= CATEGORY NAVIGATION BUTTONS ================= */
     .categories-section {
-      padding: 5rem 1.5rem 6rem;
-      max-width: 1050px;
+      padding: 6rem 1.5rem 7rem;
+      max-width: 1100px;
       margin: 0 auto;
       text-align: center;
     }
 
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1.25rem;
-      margin-top: 2.5rem;
+      margin-top: 3rem;
     }
 
     .cat-btn {
@@ -334,47 +368,47 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 2.25rem 1.25rem;
-      background: linear-gradient(145deg, rgba(22, 22, 32, 0.9), rgba(13, 13, 20, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
+      padding: 2.5rem 1.25rem;
+      background: #0b0b10;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
       color: #f4f4f5;
       text-decoration: none;
       overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease;
     }
 
     .cat-btn:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: #101017;
     }
 
     .cat-btn span.cat-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
     .cat-btn span.cat-path {
-      font-size: 0.75rem;
-      color: #94a3b8;
+      font-size: 0.7rem;
+      color: #71717a;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* ================= INSTAGRAM FEED ================= */
     .ig-section {
-      padding: 4rem 1.5rem 6rem;
+      padding: 5rem 1.5rem 7rem;
       max-width: 1100px;
       margin: 0 auto;
       text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .ig-widget-box {
-      margin-top: 2rem;
+      margin-top: 2.5rem;
       min-height: 200px;
     }
 
@@ -383,20 +417,21 @@
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      width: 44px;
-      height: 44px;
+      background: rgba(15, 15, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #a1a1aa;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      font-size: 1rem;
+      font-size: 0.85rem;
       text-decoration: none;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease, background 0.3s ease, color 0.3s ease;
+      transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease;
       z-index: 100;
     }
 
@@ -406,22 +441,24 @@
     }
 
     .back-to-top:hover {
-      background: #ffffff;
-      color: #08080a;
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
     }
 
     /* ================= FOOTER ================= */
     footer {
-      padding: 2.5rem 1.5rem;
+      padding: 3rem 1.5rem;
       text-align: center;
-      color: #71717a;
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #52525b;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     footer a {
       color: #a1a1aa;
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
     footer a:hover {
@@ -440,6 +477,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Interactive cursor-tracking atmospheric light -->
+  <div class="cursor-glow" id="cursorGlow"></div>
 
   <!-- Ambient Glow Background -->
   <div class="ambient-glow">
@@ -460,7 +500,7 @@
   <!-- 2. QUICK PREVIEW CAROUSEL -->
   <section id="preview" class="preview-section">
     <h2 class="section-title">Gallery Preview</h2>
-    <p class="section-subtitle">Drag or use buttons to spin the gallery.</p>
+    <p class="section-subtitle">Drag or use buttons to spin the gallery</p>
 
     <div class="cylinder-stage" id="cylinder-stage">
       <div class="cylinder-ring" id="cylinder-ring"></div>
@@ -717,10 +757,17 @@
     })();
 
     /* =========================================================================
-       3. SCROLL EFFECTS
+       3. INTERACTIVE MOUSE SPOTLIGHT & SCROLL EFFECTS
        ========================================================================= */
-    (function initScrollEffects() {
+    (function initUIEffects() {
       const backToTop = document.getElementById('backToTop');
+      const cursorGlow = document.getElementById('cursorGlow');
+
+      window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      });
+
       window.addEventListener('scroll', () => {
         if (window.scrollY > 500) {
           backToTop.classList.add('show');
