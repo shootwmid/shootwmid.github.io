@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shootwmid | Photography Portfolio</title>
+  <title>shootwmid | Photography</title>
   
-  <!-- Open Graph Social Previews -->
-  <meta property="og:title" content="shootwmid | Photography" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <!-- Open Graph Social Embed Previews -->
+  <meta property="og:title" content="shootwmid | Photography Portfolio" />
   <meta property="og:description" content="Automotive, aviation, and abstract photography portfolio by @mid.gonna.shoot.you." />
-  <meta property="og:image" content="preview1.jpeg" />
+  <meta property="og:image" content="hero.jpeg" />
   <meta property="og:url" content="https://shootwmid.github.io" />
 
   <style>
@@ -332,14 +335,14 @@
     <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
   </header>
 
-  <!-- 2. QUICK PREVIEW (3D CYLINDER CAROUSEL + SNAP PAUSE) -->
+  <!-- 2. QUICK PREVIEW (3D CYLINDER CAROUSEL) -->
   <section id="preview" class="preview-section genie-section">
     <h2 class="section-title">Quick Preview</h2>
     <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
 
     <div class="cylinder-stage" id="cylinder-stage">
       <div class="cylinder-ring" id="cylinder-ring">
-        <!-- Populated dynamically from preview1.jpeg ... preview6.jpeg -->
+        <!-- Populated dynamically from preview1.jpg ... preview6.jpg -->
       </div>
     </div>
 
@@ -400,7 +403,7 @@
 
   <script>
     /* =========================================================================
-       1. HERO FRAGMENT SHADER (Liquid Cursor + Subtle RGB Shift)
+       1. HERO FRAGMENT SHADER (Uses horizontal hero.jpeg)
        ========================================================================= */
     (function initHeroShader() {
       const container = document.getElementById('shader-canvas');
@@ -486,7 +489,7 @@
     })();
 
     /* =========================================================================
-       2. 3D CYLINDER CAROUSEL (Snap-to-Nearest Pause)
+       2. 3D CYLINDER CAROUSEL (Uses preview1.jpg ... preview6.jpg)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -496,12 +499,12 @@
       const toggleSpinBtn = document.getElementById('toggle-spin-btn');
 
       const previewImages = [
-        'preview1.jpeg',
-        'preview2.jpeg',
-        'preview3.jpeg',
-        'preview4.jpeg',
-        'preview5.jpeg',
-        'preview6.jpeg'
+        'preview1.jpg',
+        'preview2.jpg',
+        'preview3.jpg',
+        'preview4.jpg',
+        'preview5.jpg',
+        'preview6.jpg'
       ];
 
       const count = previewImages.length;
@@ -549,28 +552,31 @@
         isDragging = false;
       });
 
-      prevBtn.addEventListener('click', () => {
-        currentAngle += angleStep;
+      // Smooth slow transition when clicking Next/Prev (especially when paused)
+      function animateToAngle(targetAngle) {
+        ring.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        currentAngle = targetAngle;
         ring.style.transform = `rotateY(${currentAngle}deg)`;
+        setTimeout(() => {
+          ring.style.transition = 'transform 0.1s ease-out';
+        }, 600);
+      }
+
+      prevBtn.addEventListener('click', () => {
+        animateToAngle(currentAngle + angleStep);
       });
 
       nextBtn.addEventListener('click', () => {
-        currentAngle -= angleStep;
-        ring.style.transform = `rotateY(${currentAngle}deg)`;
+        animateToAngle(currentAngle - angleStep);
       });
 
-      // Pause button swings/snaps to the nearest card face before halting
+      // Pause button swings/snaps to nearest card face smoothly before halting
       toggleSpinBtn.addEventListener('click', () => {
         if (autoSpin) {
           autoSpin = false;
           toggleSpinBtn.textContent = 'Resume Spin';
           const nearestCardIndex = Math.round(currentAngle / angleStep);
-          currentAngle = nearestCardIndex * angleStep;
-          ring.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-          ring.style.transform = `rotateY(${currentAngle}deg)`;
-          setTimeout(() => {
-            ring.style.transition = 'transform 0.1s ease-out';
-          }, 600);
+          animateToAngle(nearestCardIndex * angleStep);
         } else {
           autoSpin = true;
           toggleSpinBtn.textContent = 'Pause Spin';
