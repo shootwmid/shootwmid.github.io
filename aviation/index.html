@@ -21,7 +21,6 @@
 
     html, body {
       background-color: #030101;
-      /* Rich, deep darkroom red safe-light gradients with multi-zone lighting */
       background-image: 
         radial-gradient(circle at 50% -10%, rgba(185, 28, 28, 0.45) 0%, rgba(127, 29, 29, 0.2) 35%, #050202 75%),
         radial-gradient(circle at 15% 90%, rgba(153, 27, 27, 0.12) 0%, transparent 45%),
@@ -33,6 +32,10 @@
       line-height: 1.5;
       min-height: 100vh;
       position: relative;
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
     }
 
     /* Heavy Film Grain & Darkroom Wall Texture Overlay */
@@ -94,7 +97,7 @@
       background: rgba(40, 15, 15, 0.95);
     }
 
-    /* ================= OPAQUE CAMERA BODY & REMODELED SICKLE LEVER ================= */
+    /* ================= RIGID CAMERA BODY & SICKLE FILM ADVANCE LEVER ================= */
     .film-lever-wrapper {
       display: flex;
       align-items: center;
@@ -109,12 +112,11 @@
       padding: 0.6rem 1.1rem;
       border-radius: 14px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: border-color 0.25s ease; /* No transform shift on click/hover */
     }
 
     .film-lever-wrapper:hover {
       border-color: #71717a;
-      transform: translateY(-1px);
     }
 
     .slr-lever-housing {
@@ -123,7 +125,6 @@
       height: 48px;
     }
 
-    /* Knurled Winding Drum Base (Right Fulcrum) */
     .slr-drum {
       position: absolute;
       right: 6px;
@@ -147,7 +148,6 @@
       border: 1px solid #3f3f46;
     }
 
-    /* Completely Remodeled Tapered Crescent/Sickle Shaft */
     .slr-arm {
       position: absolute;
       right: 20px;
@@ -155,7 +155,6 @@
       width: 90px;
       height: 26px;
       background: linear-gradient(270deg, #d4d4d8 0%, #71717a 45%, #27272a 100%);
-      /* True curved sickle profile: thick near drum, gracefully swooping and tapering */
       border-radius: 20px 8px 14px 28px;
       transform-origin: calc(100% - 16px) center;
       transform: rotate(0deg);
@@ -164,7 +163,6 @@
       z-index: 1;
     }
 
-    /* Molded Ergonomic Beveled Thumb Grip Tip */
     .slr-arm::after {
       content: '';
       position: absolute;
@@ -179,13 +177,12 @@
       box-shadow: -2px 3px 6px rgba(0, 0, 0, 0.6);
     }
 
-    /* Active State: 135° Counterclockwise Sweep */
     .film-lever-wrapper.active .slr-arm {
       transform: rotate(-135deg);
       background: linear-gradient(270deg, #e4e4e7 0%, #a1a1aa 45%, #52525b 100%);
     }
 
-    /* ================= MAIN CONTAINER & HORIZONTAL TABLE PULL ================= */
+    /* ================= MAIN CONTAINER ================= */
     main {
       position: relative;
       padding-top: clamp(100px, 14vh, 130px);
@@ -263,7 +260,7 @@
       pointer-events: none;
     }
 
-    /* ================= VIEW 2: HORIZONTAL FILMSTRIP (PULLS ONTO TABLE FROM RIGHT) ================= */
+    /* ================= VIEW 2: HORIZONTAL FILMSTRIP ================= */
     .filmstrip-view {
       position: fixed;
       top: 0;
@@ -354,7 +351,7 @@
       padding: 3rem;
     }
 
-    /* ================= FULLSCREEN LIGHTBOX & REAL EXIF HUD ================= */
+    /* ================= FULLSCREEN LIGHTBOX & EXIF HUD ================= */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -399,6 +396,12 @@
       letter-spacing: 0.08em;
       color: #d4d4d8;
       white-space: nowrap;
+      transition: opacity 0.3s ease;
+    }
+
+    .exif-hud.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .exif-hud span span {
@@ -422,6 +425,30 @@
       color: #ffffff;
     }
 
+    .exif-toggle-btn {
+      position: absolute;
+      top: clamp(1.4rem, 3.2vh, 2.2rem);
+      left: clamp(1.5rem, 3.5vw, 2.5rem);
+      background: rgba(30, 10, 10, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #d4d4d8;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .exif-toggle-btn:hover {
+      color: #ffffff;
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(50, 15, 15, 0.95);
+    }
+
     @media (max-width: 768px) {
       .exif-hud {
         flex-direction: column;
@@ -435,7 +462,7 @@
 </head>
 <body>
 
-  <!-- Smart Hiding Floating Header: Home Button (Left) & Sickle SLR Lever on Camera Body (Right) -->
+  <!-- Header Controls -->
   <header class="floating-header" id="floatingHeader">
     <a href="../index.html" class="back-home">&larr; Home</a>
     <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
@@ -447,22 +474,19 @@
   </header>
 
   <main>
-    <!-- VIEW 1: Masonry Grid Mode (Native Aspect Ratio) -->
-    <section class="grid-view" id="gridView">
-      <!-- Generated dynamically from photos array -->
-    </section>
+    <!-- VIEW 1: Masonry Grid Mode -->
+    <section class="grid-view" id="gridView"></section>
 
-    <!-- VIEW 2: Full-Width Horizontal Filmstrip Mode -->
+    <!-- VIEW 2: Filmstrip Mode -->
     <section class="filmstrip-view" id="filmstripView">
-      <div class="film-strip-track" id="filmTrack">
-        <!-- Generated dynamically from photos array -->
-      </div>
+      <div class="film-strip-track" id="filmTrack"></div>
     </section>
   </main>
 
-  <!-- Fullscreen Lightbox & Real EXIF Metadata HUD -->
+  <!-- Fullscreen Lightbox & EXIF HUD -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="exif-toggle-btn" id="exifToggleBtn">EXIF [I]</button>
     <img id="lightboxImg" src="" alt="Full Resolution View" />
     <div class="exif-hud" id="exifHud">
       <span>Camera: <span id="exifCamera">Reading...</span></span>
@@ -475,9 +499,6 @@
   </div>
 
   <script>
-    /* =========================================================================
-       SINGLE SOURCE OF TRUTH: Add or remove your photos here once!
-       ========================================================================= */
     const photos = [
       "aviation1.jpg",
       "aviation2.jpg",
@@ -487,15 +508,17 @@
 
     const gridView = document.getElementById('gridView');
     const filmTrack = document.getElementById('filmTrack');
+    let currentIndex = 0;
 
     function renderGallery() {
       gridView.innerHTML = '';
       filmTrack.innerHTML = '';
 
       photos.forEach((filename, index) => {
-        // 1. Grid Card (Preserves exact native aspect ratio)
+        // Grid Card
         const card = document.createElement('div');
         card.className = 'photo-card';
+        card.dataset.index = index;
         card.dataset.full = filename;
 
         const img = document.createElement('img');
@@ -518,9 +541,10 @@
         card.appendChild(placeholder);
         gridView.appendChild(card);
 
-        // 2. Film Frame (Preserves exact native aspect ratio)
+        // Film Frame
         const frame = document.createElement('div');
         frame.className = 'film-frame';
+        frame.dataset.index = index;
         frame.dataset.full = filename;
 
         const imgWrapper = document.createElement('div');
@@ -550,7 +574,7 @@
     renderGallery();
 
     /* =========================================================================
-       SMART HIDING FLOATING TABS (ACTIVE IN GRID VIEW ONLY)
+       SMART HIDING HEADER
        ========================================================================= */
     const floatingHeader = document.getElementById('floatingHeader');
     let lastScrollY = window.scrollY;
@@ -601,11 +625,14 @@
     }, { passive: false });
 
     /* =========================================================================
-       LIGHTBOX & REAL EXIF METADATA READER
+       LIGHTBOX, EXIF HUD & KEYBOARD NAVIGATION
        ========================================================================= */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxClose = document.getElementById('lightboxClose');
+    const exifHud = document.getElementById('exifHud');
+    const exifToggleBtn = document.getElementById('exifToggleBtn');
+    
     const exifCamera = document.getElementById('exifCamera');
     const exifLens = document.getElementById('exifLens');
     const exifFocal = document.getElementById('exifFocal');
@@ -613,20 +640,16 @@
     const exifShutter = document.getElementById('exifShutter');
     const exifIso = document.getElementById('exifIso');
 
-    async function openLightbox(imgSrc) {
-      lightboxImg.src = imgSrc;
-      
+    async function loadExifData(imgSrc) {
       exifCamera.textContent = 'Reading...';
       exifLens.textContent = '—';
       exifFocal.textContent = '—';
       exifAperture.textContent = '—';
       exifShutter.textContent = '—';
       exifIso.textContent = '—';
-      lightbox.classList.add('open');
 
       try {
         const tags = await ExifReader.load(imgSrc);
-
         const make = tags['Make'] ? tags['Make'].description : '';
         const model = tags['Model'] ? tags['Model'].description : '';
         exifCamera.textContent = `${make} ${model}`.trim() || 'Unknown Camera';
@@ -637,29 +660,67 @@
         exifShutter.textContent = tags['ExposureTime'] ? `${tags['ExposureTime'].description}s` : '—';
         exifIso.textContent = tags['ISOSpeedRatings'] ? `ISO ${tags['ISOSpeedRatings'].description}` : '—';
       } catch (error) {
-        console.error("No EXIF metadata found or failed to parse:", error);
+        console.error("No EXIF metadata found:", error);
         exifCamera.textContent = 'Available Light / No EXIF';
       }
     }
 
+    function openLightbox(index) {
+      currentIndex = parseInt(index);
+      const imgSrc = photos[currentIndex];
+      lightboxImg.src = imgSrc;
+      lightbox.classList.add('open');
+      document.body.classList.add('lightbox-open');
+      loadExifData(imgSrc);
+    }
+
     function closeLightbox() {
       lightbox.classList.remove('open');
+      document.body.classList.remove('lightbox-open');
       lightboxImg.src = '';
     }
 
+    function nextPhoto() {
+      currentIndex = (currentIndex + 1) % photos.length;
+      openLightbox(currentIndex);
+    }
+
+    function prevPhoto() {
+      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+      openLightbox(currentIndex);
+    }
+
+    // Click triggers
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.photo-card, .film-frame');
       if (card) {
-        const fullSrc = card.dataset.full;
-        if (fullSrc) {
-          openLightbox(fullSrc);
-        }
+        openLightbox(card.dataset.index);
       }
     });
 
     lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
+    });
+
+    // EXIF toggle button
+    exifToggleBtn.addEventListener('click', () => {
+      exifHud.classList.toggle('hidden');
+    });
+
+    // Keyboard controls (Escape, Arrows, EXIF Toggle)
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        nextPhoto();
+      } else if (e.key === 'ArrowLeft') {
+        prevPhoto();
+      } else if (e.key === 'i' || e.key === 'I') {
+        exifHud.classList.toggle('hidden');
+      }
     });
   </script>
 </body>
