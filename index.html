@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>shootwmid | Photography Portfolio</title>
+  
+  <!-- Open Graph Social Previews -->
+  <meta property="og:title" content="shootwmid | Photography" />
+  <meta property="og:description" content="Automotive, aviation, and abstract photography portfolio by @mid.gonna.shoot.you." />
+  <meta property="og:image" content="preview1.jpeg" />
+  <meta property="og:url" content="https://shootwmid.github.io" />
+
   <style>
     * {
       box-sizing: border-box;
@@ -256,6 +263,34 @@
       min-height: 200px;
     }
 
+    /* ================= BACK TO TOP BUTTON ================= */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 0.6rem 0.9rem;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      text-decoration: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, background 0.3s ease;
+      z-index: 100;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: #ffffff;
+      color: #08080a;
+    }
+
     /* ================= FOOTER ================= */
     footer {
       padding: 2.5rem 1.5rem;
@@ -297,7 +332,7 @@
     <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
   </header>
 
-  <!-- 2. QUICK PREVIEW (CYLINDER CAROUSEL + GENIE SCROLL) -->
+  <!-- 2. QUICK PREVIEW (3D CYLINDER CAROUSEL + SNAP PAUSE) -->
   <section id="preview" class="preview-section genie-section">
     <h2 class="section-title">Quick Preview</h2>
     <p class="section-subtitle">Drag or use buttons to spin the 3D gallery</p>
@@ -315,7 +350,7 @@
     </div>
   </section>
 
-  <!-- 3. FOLDER NAVIGATION BUTTONS (GENIE SCROLL) -->
+  <!-- 3. FOLDER NAVIGATION BUTTONS -->
   <section id="galleries" class="categories-section genie-section">
     <h2 class="section-title">Explore Galleries</h2>
     <p class="section-subtitle">Select a category to view full collections</p>
@@ -344,11 +379,10 @@
     </div>
   </section>
 
-  <!-- 4. AUTO-SYNCING INSTAGRAM WIDGET SECTION -->
+  <!-- 4. INSTAGRAM WIDGET SECTION -->
   <section id="instagram" class="ig-section genie-section">
     <h2 class="section-title">Latest on Instagram</h2>
     <p class="section-subtitle">Live feed from @mid.gonna.shoot.you</p>
-
     <div class="ig-widget-box">
       <!-- PASTE YOUR FREE BEHOLD / SNAPWIDGET EMBED CODE BELOW -->
     </div>
@@ -357,6 +391,9 @@
   <footer>
     <p>&copy; 2026 shootwmid &bull; <a href="https://instagram.com/mid.gonna.shoot.you" target="_blank" rel="noopener">@mid.gonna.shoot.you</a></p>
   </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" id="backToTop">&uarr; Top</a>
 
   <!-- Three.js CDN for Hero Fragment Shader -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -449,7 +486,7 @@
     })();
 
     /* =========================================================================
-       2. 3D CYLINDER CAROUSEL (preview1.jpeg through preview6.jpeg)
+       2. 3D CYLINDER CAROUSEL (Snap-to-Nearest Pause)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -522,9 +559,22 @@
         ring.style.transform = `rotateY(${currentAngle}deg)`;
       });
 
+      // Pause button swings/snaps to the nearest card face before halting
       toggleSpinBtn.addEventListener('click', () => {
-        autoSpin = !autoSpin;
-        toggleSpinBtn.textContent = autoSpin ? 'Pause Spin' : 'Resume Spin';
+        if (autoSpin) {
+          autoSpin = false;
+          toggleSpinBtn.textContent = 'Resume Spin';
+          const nearestCardIndex = Math.round(currentAngle / angleStep);
+          currentAngle = nearestCardIndex * angleStep;
+          ring.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+          ring.style.transform = `rotateY(${currentAngle}deg)`;
+          setTimeout(() => {
+            ring.style.transition = 'transform 0.1s ease-out';
+          }, 600);
+        } else {
+          autoSpin = true;
+          toggleSpinBtn.textContent = 'Pause Spin';
+        }
       });
 
       function spinLoop() {
@@ -538,9 +588,9 @@
     })();
 
     /* =========================================================================
-       3. GENIE SCROLL REVEAL (IntersectionObserver)
+       3. GENIE SCROLL REVEAL & BACK-TO-TOP BUTTON
        ========================================================================= */
-    (function initGenieScroll() {
+    (function initScrollEffects() {
       const genieSections = document.querySelectorAll('.genie-section');
       const observer = new IntersectionObserver(
         (entries) => {
@@ -552,8 +602,16 @@
         },
         { threshold: 0.15 }
       );
-
       genieSections.forEach((sec) => observer.observe(sec));
+
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
     })();
   </script>
 </body>
