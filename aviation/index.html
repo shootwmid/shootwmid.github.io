@@ -20,8 +20,11 @@
     }
 
     html, body {
-      background-color: #030305;
-      background-image: radial-gradient(circle at 50% 20%, #111118 0%, #030305 75%);
+      background-color: #050202;
+      /* Deep darkroom red gradient background with textured vignettes */
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(127, 29, 29, 0.35) 0%, rgba(69, 10, 10, 0.15) 40%, #050202 85%),
+        radial-gradient(circle at 80% 80%, rgba(153, 27, 27, 0.08) 0%, transparent 50%);
       background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -31,32 +34,20 @@
       position: relative;
     }
 
-    /* Cinematic Red Top-Down Ambient Light Layer (Behind images to protect quality) */
-    .ambient-red-light {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 50vh;
-      background: linear-gradient(180deg, rgba(220, 38, 38, 0.12) 0%, rgba(185, 28, 28, 0.03) 50%, transparent 100%);
-      pointer-events: none;
-      z-index: 1; /* Sits behind images and interactive elements */
-    }
-
-    /* Film Grain Overlay */
-    body::after {
+    /* Darkroom Wall Texture & Film Grain Overlay */
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.03;
+      opacity: 0.04;
       pointer-events: none;
-      z-index: 999;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= MINIMAL FLOATING HEADER ================= */
+    /* ================= SMART HIDING FLOATING HEADER ================= */
     .floating-header {
       position: fixed;
       top: 0;
@@ -68,6 +59,12 @@
       align-items: flex-start;
       z-index: 100;
       pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+
+    .floating-header.is-hidden {
+      transform: translateY(-130%);
+      opacity: 0;
     }
 
     .floating-header > * {
@@ -78,9 +75,9 @@
       font-size: 0.75rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #a1a1aa;
-      background: rgba(15, 15, 20, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d4d4d8;
+      background: rgba(30, 10, 10, 0.6);
+      border: 1px solid rgba(239, 68, 68, 0.2);
       backdrop-filter: blur(10px);
       padding: 0.5rem 1rem;
       border-radius: 999px;
@@ -90,8 +87,8 @@
 
     .back-home:hover {
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(69, 10, 10, 0.7);
     }
 
     /* Authentic Mechanical SLR Film Advance Lever Widget (Right Side) */
@@ -100,18 +97,18 @@
       align-items: center;
       cursor: pointer;
       user-select: none;
-      background: linear-gradient(135deg, rgba(212, 212, 216, 0.15) 0%, rgba(113, 113, 122, 0.15) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(69, 10, 10, 0.7) 0%, rgba(30, 10, 10, 0.8) 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.3);
       backdrop-filter: blur(12px);
       padding: 0.6rem 1.2rem;
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
       transition: all 0.25s ease;
     }
 
     .film-lever-wrapper:hover {
-      border-color: rgba(255, 255, 255, 0.5);
-      background: linear-gradient(135deg, rgba(212, 212, 216, 0.25) 0%, rgba(113, 113, 122, 0.25) 100%);
+      border-color: rgba(239, 68, 68, 0.6);
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.4) 0%, rgba(69, 10, 10, 0.8) 100%);
       transform: translateY(-1px);
     }
 
@@ -189,14 +186,13 @@
       z-index: 10;
     }
 
-    /* ================= VIEW 1: GRID MODE ================= */
+    /* ================= VIEW 1: ASPECT-RATIO-AGNOSTIC MASONRY GRID ================= */
     .grid-view {
       max-width: 1500px;
       margin: 0 auto;
       padding: 3rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
+      columns: 320px;
+      column-gap: 2rem;
       opacity: 1;
       transform: translateX(0);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.65s;
@@ -219,24 +215,30 @@
       background: #09090c;
       border-radius: 12px;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
+      break-inside: avoid;
+      margin-bottom: 2rem;
+      width: 100%;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.15);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .photo-card.is-placeholder {
+      min-height: 280px;
     }
 
     .photo-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(239, 68, 68, 0.4);
     }
 
     .photo-card img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -246,7 +248,7 @@
     }
 
     .photo-card .placeholder-art {
-      color: #3f3f46;
+      color: #71717a;
       font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 1rem;
       letter-spacing: 0.1em;
@@ -295,8 +297,8 @@
       width: max-content;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.9);
       background-image: 
-        radial-gradient(circle, #030305 55%, transparent 60%),
-        radial-gradient(circle, #030305 55%, transparent 60%);
+        radial-gradient(circle, #050202 55%, transparent 60%),
+        radial-gradient(circle, #050202 55%, transparent 60%);
       background-size: 36px 16px;
       background-repeat: repeat-x, repeat-x;
       background-position: top 4px left 16px, bottom 4px left 16px;
@@ -349,7 +351,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(3, 3, 5, 0.96);
+      background: rgba(5, 2, 2, 0.96);
       backdrop-filter: blur(16px);
       z-index: 1000;
       display: flex;
@@ -378,8 +380,8 @@
       bottom: 2.5rem;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 15, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(30, 10, 10, 0.85);
+      border: 1px solid rgba(239, 68, 68, 0.2);
       backdrop-filter: blur(8px);
       padding: 0.75rem 1.5rem;
       border-radius: 999px;
@@ -387,7 +389,7 @@
       gap: 2rem;
       font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #a1a1aa;
+      color: #d4d4d8;
       letter-spacing: 0.05em;
       white-space: nowrap;
     }
@@ -417,6 +419,9 @@
       .floating-header {
         padding: 1rem 1.5rem;
       }
+      .grid-view {
+        padding: 1.5rem;
+      }
       .exif-hud {
         flex-direction: column;
         gap: 0.3rem;
@@ -429,11 +434,8 @@
 </head>
 <body>
 
-  <!-- Cinematic Red Top-Down Lighting Layer (Behind content) -->
-  <div class="ambient-red-light"></div>
-
-  <!-- Minimal Floating Header: Home Button (Left) & Sickle SLR Lever (Right) -->
-  <header class="floating-header">
+  <!-- Smart Hiding Floating Header: Home Button (Left) & Sickle SLR Lever (Right) -->
+  <header class="floating-header" id="floatingHeader">
     <a href="../index.html" class="back-home">&larr; Home</a>
     <div class="film-lever-wrapper" id="leverToggle" title="Advance film">
       <div class="slr-lever-housing">
@@ -444,7 +446,7 @@
   </header>
 
   <main>
-    <!-- VIEW 1: Grid Mode -->
+    <!-- VIEW 1: Masonry Grid Mode (Native Aspect Ratio) -->
     <section class="grid-view" id="gridView">
       <!-- Generated dynamically from photos array -->
     </section>
@@ -490,7 +492,7 @@
       filmTrack.innerHTML = '';
 
       photos.forEach((filename, index) => {
-        // 1. Grid Card
+        // 1. Grid Card (Preserves exact native aspect ratio)
         const card = document.createElement('div');
         card.className = 'photo-card';
         card.dataset.full = filename;
@@ -508,13 +510,14 @@
         img.onerror = () => {
           img.style.display = 'none';
           placeholder.style.display = 'block';
+          card.classList.add('is-placeholder');
         };
 
         card.appendChild(img);
         card.appendChild(placeholder);
         gridView.appendChild(card);
 
-        // 2. Film Frame
+        // 2. Film Frame (Preserves exact native aspect ratio)
         const frame = document.createElement('div');
         frame.className = 'film-frame';
         frame.dataset.full = filename;
@@ -546,15 +549,37 @@
     renderGallery();
 
     /* =========================================================================
+       SMART HIDING FLOATING TABS (ACTIVE IN GRID VIEW ONLY)
+       ========================================================================= */
+    const floatingHeader = document.getElementById('floatingHeader');
+    let lastScrollY = window.scrollY;
+    let isFilmMode = false;
+
+    window.addEventListener('scroll', () => {
+      if (isFilmMode) {
+        floatingHeader.classList.remove('is-hidden');
+        return;
+      }
+
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 80) {
+        floatingHeader.classList.add('is-hidden');
+      } else {
+        floatingHeader.classList.remove('is-hidden');
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    /* =========================================================================
        LEVER TOGGLE & HORIZONTAL WHEEL SCROLLING
        ========================================================================= */
     const leverToggle = document.getElementById('leverToggle');
     const filmstripView = document.getElementById('filmstripView');
-    let isFilmMode = false;
 
     leverToggle.addEventListener('click', () => {
       isFilmMode = !isFilmMode;
       leverToggle.classList.toggle('active', isFilmMode);
+      floatingHeader.classList.remove('is-hidden');
 
       if (isFilmMode) {
         filmstripView.scrollLeft = 0;
@@ -563,6 +588,7 @@
       } else {
         filmstripView.classList.remove('is-active');
         gridView.classList.remove('is-hidden');
+        lastScrollY = window.scrollY;
       }
     });
 
