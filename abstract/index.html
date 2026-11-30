@@ -639,6 +639,7 @@
       const canvas = document.getElementById('abstract-canvas');
       const ctx = canvas.getContext('2d');
       let width, height, time = 0;
+      let isPaused = false;
 
       function resize() {
         width = canvas.width = window.innerWidth;
@@ -682,31 +683,38 @@
       }
 
       function draw() {
-        time += 0.01;
+        if (!isPaused) {
+          time += 0.01;
 
-        if (canvas.height !== document.documentElement.scrollHeight) {
-          canvas.width = window.innerWidth;
-          canvas.height = document.documentElement.scrollHeight;
+          if (canvas.height !== document.documentElement.scrollHeight) {
+            canvas.width = window.innerWidth;
+            canvas.height = document.documentElement.scrollHeight;
+          }
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          triangles.forEach(t => {
+            t.x += t.speedX + Math.sin(time + t.y * 0.001) * 0.1;
+            t.y += t.speedY;
+            t.angle += t.rotSpeed;
+
+            if (t.x < -350) t.x = canvas.width + 350;
+            if (t.x > canvas.width + 350) t.x = -350;
+            if (t.y < -350) t.y = canvas.height + 350;
+            if (t.y > canvas.height + 350) t.y = -350;
+
+            drawTriangle(t.x, t.y, t.size, t.angle, t.color);
+          });
         }
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        triangles.forEach(t => {
-          t.x += t.speedX + Math.sin(time + t.y * 0.001) * 0.1;
-          t.y += t.speedY;
-          t.angle += t.rotSpeed;
-
-          if (t.x < -350) t.x = canvas.width + 350;
-          if (t.x > canvas.width + 350) t.x = -350;
-          if (t.y < -350) t.y = canvas.height + 350;
-          if (t.y > canvas.height + 350) t.y = -350;
-
-          drawTriangle(t.x, t.y, t.size, t.angle, t.color);
-        });
 
         requestAnimationFrame(draw);
       }
       draw();
+
+      // Pause/Resume animation loop when tab is minimized or hidden
+      document.addEventListener("visibilitychange", () => {
+        isPaused = document.hidden;
+      });
     })();
 
     /* =========================================================================
@@ -720,6 +728,7 @@
       let currentX = targetX;
       let currentY = targetY;
       let hue = 0;
+      let isPaused = false;
 
       window.addEventListener('mousemove', (e) => {
         targetX = e.clientX;
@@ -727,20 +736,26 @@
       });
 
       function updateSpotlight() {
-        // Fluid lerp damping factor for smooth gliding trail
-        currentX += (targetX - currentX) * 0.08;
-        currentY += (targetY - currentY) * 0.08;
+        if (!isPaused) {
+          // Fluid lerp damping factor for smooth gliding trail
+          currentX += (targetX - currentX) * 0.08;
+          currentY += (targetY - currentY) * 0.08;
 
-        hue = (hue + 0.4) % 360;
-        // Lowered color alpha values (0.28 -> 0.14) for a softer, more subtle aura
-        const color1 = `hsla(${hue}, 85%, 60%, 0.28)`;
-        const color2 = `hsla(${(hue + 60) % 360}, 85%, 60%, 0.14)`;
-        const color3 = `transparent`;
+          hue = (hue + 0.4) % 360;
+          const color1 = `hsla(${hue}, 85%, 60%, 0.28)`;
+          const color2 = `hsla(${(hue + 60) % 360}, 85%, 60%, 0.14)`;
+          const color3 = `transparent`;
 
-        spotlight.style.background = `radial-gradient(circle 420px at ${currentX}px ${currentY}px, ${color1} 0%, ${color2} 55%, ${color3} 85%)`;
+          spotlight.style.background = `radial-gradient(circle 420px at ${currentX}px ${currentY}px, ${color1} 0%, ${color2} 55%, ${color3} 85%)`;
+        }
+
         requestAnimationFrame(updateSpotlight);
       }
       updateSpotlight();
+
+      document.addEventListener("visibilitychange", () => {
+        isPaused = document.hidden;
+      });
     })();
 
     const floatingHeader = document.getElementById('floatingHeader');
