@@ -48,13 +48,13 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= LIVE REACTIVE BACKGROUND CANVAS ================= */
+    /* ================= LIVE REACTIVE BACKGROUND CANVAS (FULL PAGE) ================= */
     #bg-canvas {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100%;
       pointer-events: none;
       z-index: 0;
       display: block;
@@ -472,7 +472,7 @@
   <!-- Interactive cursor spotlight -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Live Dynamic Reactive Background Canvas -->
+  <!-- Live Reactive Background Canvas (Full Document) -->
   <canvas id="bg-canvas"></canvas>
 
   <!-- 1. HERO -->
@@ -685,7 +685,7 @@
     })();
 
     /* =========================================================================
-       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS (SUNSET GLOW PARALLAX)
+       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS (FULL PAGE DYNAMIC HEIGHT)
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
@@ -695,34 +695,35 @@
 
       function resize() {
         width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        height = canvas.height = document.documentElement.scrollHeight;
         mouseX = width * 0.5;
-        mouseY = height * 0.4;
+        mouseY = height * 0.2;
         targetMouseX = mouseX;
         targetMouseY = mouseY;
       }
       window.addEventListener('resize', resize);
-      resize();
+      window.addEventListener('load', resize);
+      setTimeout(resize, 100); // Ensure full document height is captured after layout loads
 
       window.addEventListener('mousemove', (e) => {
         targetMouseX = e.clientX;
-        targetMouseY = e.clientY;
+        targetMouseY = e.clientY + window.scrollY;
       });
 
       window.addEventListener('touchmove', (e) => {
         if (e.touches.length > 0) {
           targetMouseX = e.touches[0].clientX;
-          targetMouseY = e.touches[0].clientY;
+          targetMouseY = e.touches[0].clientY + window.scrollY;
         }
       }, { passive: true });
 
-      const particles = Array.from({ length: 50 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
+      const particles = Array.from({ length: 60 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * document.documentElement.scrollHeight,
         size: Math.random() * 2.2 + 0.6,
-        speedX: (Math.random() - 0.5) * 0.3,
-        speedY: (Math.random() - 0.5) * 0.3 - 0.12,
-        alpha: Math.random() * 0.45 + 0.1
+        speedX: (Math.random() - 0.5) * 0.2,
+        speedY: (Math.random() - 0.5) * 0.2 - 0.05,
+        alpha: Math.random() * 0.4 + 0.1
       }));
 
       function draw() {
@@ -730,27 +731,33 @@
         mouseX += (targetMouseX - mouseX) * 0.05;
         mouseY += (targetMouseY - mouseY) * 0.05;
 
-        ctx.clearRect(0, 0, width, height);
+        // Keep canvas height synced if page content shifts
+        if (canvas.height !== document.documentElement.scrollHeight) {
+          canvas.width = window.innerWidth;
+          canvas.height = document.documentElement.scrollHeight;
+        }
 
-        // Organic shifting sunset ember glow following mouse smoothly
-        const glowX = width * 0.5 + (mouseX - width * 0.5) * 0.15 + Math.sin(time * 0.6) * (width * 0.08);
-        const glowY = height * 0.35 + (mouseY - height * 0.35) * 0.15 + Math.cos(time * 0.5) * (height * 0.06);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        let grad = ctx.createRadialGradient(glowX, glowY, 80, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        // Organic shifting sunset ember glow near the top hero area following mouse
+        const glowX = canvas.width * 0.5 + (mouseX - canvas.width * 0.5) * 0.15 + Math.sin(time * 0.6) * (canvas.width * 0.08);
+        const glowY = 400 + (mouseY - 400) * 0.1 + Math.cos(time * 0.5) * 50;
+
+        let grad = ctx.createRadialGradient(glowX, glowY, 80, canvas.width * 0.5, 600, Math.max(canvas.width, canvas.height) * 0.85);
         grad.addColorStop(0, '#22080d');
-        grad.addColorStop(0.45, '#0b0407');
+        grad.addColorStop(0.35, '#0b0407');
         grad.addColorStop(1, '#060608');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         particles.forEach(p => {
           p.x += p.speedX;
           p.y += p.speedY;
 
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-          if (p.y < 0) p.y = height;
-          if (p.y > height) p.y = 0;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
 
           ctx.fillStyle = `rgba(235, 140, 155, ${p.alpha * (0.75 + Math.sin(time * 1.5 + p.x) * 0.25)})`;
           ctx.beginPath();
