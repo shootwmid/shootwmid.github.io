@@ -42,7 +42,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.03;
+      opacity: 0.035;
       pointer-events: none;
       z-index: 999;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
@@ -68,7 +68,7 @@
       width: 600px;
       height: 600px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(120, 119, 198, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(185, 28, 28, 0.07) 0%, rgba(0, 0, 0, 0) 70%);
       transform: translate(-50%, -50%) translateZ(0);
       pointer-events: none;
       z-index: 0;
@@ -80,7 +80,7 @@
       z-index: 1;
     }
 
-    /* ================= HERO SECTION ================= */
+    /* ================= HERO SECTION (EDITORIAL STYLE) ================= */
     .hero {
       position: relative;
       width: 100%;
@@ -110,28 +110,46 @@
       display: block;
     }
 
+    /* Clean Dark Vignette for Legibility */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(3, 3, 5, 0.2) 0%, rgba(3, 3, 5, 0.78) 75%, #030305 100%),
+        linear-gradient(180deg, rgba(3, 3, 5, 0.5) 0%, transparent 30%, transparent 70%, #030305 100%);
+    }
+
     .hero-overlay {
       position: relative;
       z-index: 3;
-      pointer-events: none;
       padding: 0 1.5rem;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .hero-overlay h1 {
-      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-size: clamp(3.2rem, 9.5vw, 8rem);
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
-      margin-bottom: 0.3rem;
+      line-height: 1.0;
+      color: #ffffff;
+      text-shadow: 0 15px 50px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0, 0, 0, 0.9);
+      margin-right: -0.14em;
     }
 
-    .hero-overlay p {
-      font-size: clamp(0.85rem, 1.8vw, 1.1rem);
-      color: #a1a1aa;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+    .hero-handle {
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      color: #ffffff;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: lowercase;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9);
+      margin-top: 1rem;
     }
 
     .scroll-cue {
@@ -141,7 +159,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: #71717a;
+      color: #a1a1aa;
       text-decoration: none;
       transition: color 0.3s ease, transform 0.3s ease;
     }
@@ -151,31 +169,34 @@
       transform: translateY(3px);
     }
 
-    /* ================= 3D CYLINDER CAROUSEL ================= */
+    /* ================= 3D CYLINDER CAROUSEL (10 PHOTOS) ================= */
     .preview-section {
-      padding: 8rem 1rem 4rem;
-      max-width: 1200px;
+      padding: 8rem 1rem 4.5rem;
+      max-width: 1300px;
       margin: 0 auto;
       text-align: center;
     }
 
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
     .section-title {
       font-size: clamp(1.4rem, 2.5vw, 2rem);
-      letter-spacing: 0.15em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       font-weight: 700;
-      margin-bottom: 2.5rem;
     }
 
     .cylinder-stage {
       position: relative;
       width: 100%;
       height: 380px;
-      perspective: 1600px;
+      perspective: 1800px;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -187,36 +208,35 @@
 
     .cylinder-ring {
       position: relative;
-      width: 240px;
-      height: 300px;
+      width: 220px;
+      height: 295px;
       transform-style: preserve-3d;
       will-change: transform;
       transform: translateZ(0);
-      transition: transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
     }
 
     .cylinder-card {
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      border-radius: 16px;
+      border-radius: 14px;
       will-change: transform;
     }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
     }
 
     .card-front {
-      background: #0f0f14;
-      transform: translateZ(10px);
+      background: #09090c;
+      transform: translateZ(4px);
     }
 
     .card-front img {
@@ -228,58 +248,27 @@
     }
 
     .card-back {
-      transform: rotateY(180deg) translateZ(10px);
-      background: rgba(12, 12, 18, 0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card-back img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scaleX(-1);
-      filter: blur(12px) brightness(0.55) saturate(1.1);
-      pointer-events: none;
-    }
-
-    .card-side-edge {
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      width: 20px;
-      background: linear-gradient(to right, #1a1a24, #0d0d12);
-      backface-visibility: hidden;
-      border-radius: 4px;
-    }
-    .card-side-edge.left {
-      left: 0;
-      transform: rotateY(-90deg) translateX(-10px);
-      transform-origin: left;
-    }
-    .card-side-edge.right {
-      right: 0;
-      transform: rotateY(90deg) translateX(10px);
-      transform-origin: right;
+      transform: rotateY(180deg) translateZ(4px);
+      background: #050508;
+      border-color: rgba(255, 255, 255, 0.05);
     }
 
     .cylinder-controls {
       display: flex;
       justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
     }
 
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #a1a1aa;
-      padding: 0.5rem 1.2rem;
+      padding: 0.55rem 1.25rem;
       border-radius: 999px;
       font-size: 0.7rem;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -288,10 +277,15 @@
     .ctrl-btn:hover {
       border-color: rgba(255, 255, 255, 0.4);
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
     }
 
-    /* ================= COLLECTIONS (RAW EDITORIAL GRID) ================= */
+    .ctrl-btn.is-paused {
+      border-color: rgba(220, 38, 38, 0.55);
+      color: #fca5a5;
+    }
+
+    /* ================= COLLECTIONS (EDITORIAL GRID) ================= */
     .collections-section {
       padding: 6rem 1.5rem 8rem;
       max-width: 1200px;
@@ -354,15 +348,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.4;
-      filter: grayscale(30%) contrast(1.1);
+      opacity: 0.45;
+      filter: grayscale(20%) contrast(1.08);
       transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
       z-index: 0;
     }
 
     .col-card:hover .col-card-bg {
       transform: scale(1.04);
-      opacity: 0.65;
+      opacity: 0.7;
     }
 
     .col-card-content {
@@ -462,8 +456,8 @@
         height: 320px;
       }
       .cylinder-ring {
-        width: 195px;
-        height: 250px;
+        width: 170px;
+        height: 230px;
       }
       .col-card {
         min-height: 220px;
@@ -480,19 +474,24 @@
   <!-- Dynamic Procedural Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- 1. HERO WITH ASPECT-ADAPTIVE SHADER -->
+  <!-- 1. HERO (CLEAN EDITORIAL TYPOGRAPHY & SUNSET BACKGROUND) -->
   <header class="hero">
     <div id="shader-canvas"></div>
+    <div class="hero-vignette"></div>
+
     <div class="hero-overlay">
       <h1>shootwmid</h1>
-      <p>@mid.gonna.shoot.you</p>
+      <p class="hero-handle">@mid.gonna.shoot.you</p>
     </div>
+
     <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
   </header>
 
-  <!-- 2. QUICK PREVIEW CAROUSEL -->
+  <!-- 2. QUICK PREVIEW CAROUSEL (10 PHOTOS, BUTTERY SMOOTH INERTIA) -->
   <section id="preview" class="preview-section">
-    <h2 class="section-title">Gallery Preview</h2>
+    <div class="section-header">
+      <h2 class="section-title">Gallery Preview</h2>
+    </div>
 
     <div class="cylinder-stage" id="cylinder-stage">
       <div class="cylinder-ring" id="cylinder-ring"></div>
@@ -507,7 +506,9 @@
 
   <!-- 3. COLLECTIONS GRID -->
   <section id="collections" class="collections-section">
-    <h2 class="section-title">Collections</h2>
+    <div class="section-header" style="text-align: center;">
+      <h2 class="section-title">Collections</h2>
+    </div>
 
     <div class="collections-grid">
       <a href="aviation/index.html" class="col-card">
@@ -636,7 +637,7 @@
           );
 
           float dist = distance(uv, u_mouse);
-          float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.015 * u_hover;
+          float wave = sin(dist * 18.0 - u_time * 3.5) * exp(-dist * 4.5) * 0.012 * u_hover;
           vec2 distortedUv = centeredUv + normalize(uv - u_mouse + 0.0001) * wave;
 
           vec3 color = texture2D(u_texture, distortedUv).rgb;
@@ -697,21 +698,21 @@
       window.addEventListener('resize', resize);
       resize();
 
-      const particles = Array.from({ length: 35 }, () => ({
+      const particles = Array.from({ length: 30 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 1.5 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.2,
-        speedY: (Math.random() - 0.5) * 0.2 - 0.1,
-        alpha: Math.random() * 0.4 + 0.1
+        size: Math.random() * 1.4 + 0.4,
+        speedX: (Math.random() - 0.5) * 0.18,
+        speedY: (Math.random() - 0.5) * 0.18 - 0.08,
+        alpha: Math.random() * 0.35 + 0.08
       }));
 
       function draw() {
         ctx.clearRect(0, 0, width, height);
 
-        let grad = ctx.createRadialGradient(width * 0.5, height * 0.3, 50, width * 0.5, height * 0.5, Math.max(width, height) * 0.8);
-        grad.addColorStop(0, '#0d0d17');
-        grad.addColorStop(0.5, '#060609');
+        let grad = ctx.createRadialGradient(width * 0.5, height * 0.25, 50, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        grad.addColorStop(0, '#120709');
+        grad.addColorStop(0.45, '#070508');
         grad.addColorStop(1, '#030305');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
@@ -725,7 +726,7 @@
           if (p.y < 0) p.y = height;
           if (p.y > height) p.y = 0;
 
-          ctx.fillStyle = `rgba(160, 170, 210, ${p.alpha})`;
+          ctx.fillStyle = `rgba(180, 175, 195, ${p.alpha})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
@@ -737,7 +738,7 @@
     })();
 
     /* =========================================================================
-       3. 3D CYLINDER CAROUSEL
+       3. SMOOTH INERTIA 3D CYLINDER CAROUSEL (10 PHOTOS)
        ========================================================================= */
     (function initCylinderCarousel() {
       const ring = document.getElementById('cylinder-ring');
@@ -746,17 +747,24 @@
       const nextBtn = document.getElementById('next-btn');
       const toggleSpinBtn = document.getElementById('toggle-spin-btn');
 
-      const previewImages = ['preview1.jpg', 'preview2.jpg', 'preview3.jpg', 'preview4.jpg', 'preview5.jpg', 'preview6.jpg'];
+      const previewImages = [
+        'preview1.jpg', 'preview2.jpg', 'preview3.jpg', 'preview4.jpg', 'preview5.jpg',
+        'preview6.jpg', 'preview7.jpg', 'preview8.jpg', 'preview9.jpg', 'preview10.jpg'
+      ];
+
       const count = previewImages.length;
       const angleStep = 360 / count;
+
       let currentAngle = 0;
+      let targetAngle = null;
+      let velocity = 0;
       let autoSpin = true;
       let isDragging = false;
       let startX = 0;
 
       function buildCards() {
         ring.innerHTML = '';
-        const radius = window.innerWidth < 640 ? 210 : 360;
+        const radius = window.innerWidth < 640 ? 275 : 480;
 
         previewImages.forEach((src, index) => {
           const card = document.createElement('div');
@@ -769,24 +777,14 @@
           const imgFront = document.createElement('img');
           imgFront.src = src;
           imgFront.alt = `Preview ${index + 1}`;
+          imgFront.loading = 'eager';
           frontFace.appendChild(imgFront);
 
           const backFace = document.createElement('div');
           backFace.className = 'card-face card-back';
-          const imgBack = document.createElement('img');
-          imgBack.src = src;
-          imgBack.alt = `Preview ${index + 1} Back`;
-          backFace.appendChild(imgBack);
-
-          const edgeLeft = document.createElement('div');
-          edgeLeft.className = 'card-side-edge left';
-          const edgeRight = document.createElement('div');
-          edgeRight.className = 'card-side-edge right';
 
           card.appendChild(frontFace);
           card.appendChild(backFace);
-          card.appendChild(edgeLeft);
-          card.appendChild(edgeRight);
           ring.appendChild(card);
         });
       }
@@ -796,6 +794,8 @@
 
       stage.addEventListener('pointerdown', (e) => {
         isDragging = true;
+        targetAngle = null;
+        velocity = 0;
         startX = e.clientX;
       });
 
@@ -803,41 +803,66 @@
         if (!isDragging) return;
         const deltaX = e.clientX - startX;
         startX = e.clientX;
-        currentAngle += deltaX * 0.35;
-        ring.style.transform = `rotateY(${currentAngle}deg)`;
+        velocity = deltaX * 0.28;
+        currentAngle += velocity;
       });
 
-      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!autoSpin && Math.abs(velocity) < 0.5) {
+          targetAngle = Math.round(currentAngle / angleStep) * angleStep;
+        }
+      });
 
-      function animateToAngle(targetAngle) {
-        ring.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-        currentAngle = targetAngle;
-        ring.style.transform = `rotateY(${currentAngle}deg)`;
-        setTimeout(() => { ring.style.transition = 'transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1)'; }, 600);
+      function stepTo(delta) {
+        const base = targetAngle !== null ? targetAngle : currentAngle;
+        targetAngle = Math.round((base + delta) / angleStep) * angleStep;
+        velocity = 0;
       }
 
-      prevBtn.addEventListener('click', () => { animateToAngle(currentAngle + angleStep); });
-      nextBtn.addEventListener('click', () => { animateToAngle(currentAngle - angleStep); });
+      prevBtn.addEventListener('click', () => stepTo(angleStep));
+      nextBtn.addEventListener('click', () => stepTo(-angleStep));
 
       toggleSpinBtn.addEventListener('click', () => {
-        if (autoSpin) {
-          autoSpin = false;
+        autoSpin = !autoSpin;
+        if (!autoSpin) {
           toggleSpinBtn.textContent = 'Resume';
-          animateToAngle(Math.round(currentAngle / angleStep) * angleStep);
+          toggleSpinBtn.classList.add('is-paused');
+          targetAngle = Math.round(currentAngle / angleStep) * angleStep;
+          velocity = 0;
         } else {
-          autoSpin = true;
           toggleSpinBtn.textContent = 'Pause';
+          toggleSpinBtn.classList.remove('is-paused');
+          targetAngle = null;
         }
       });
 
-      function spinLoop() {
-        if (autoSpin && !isDragging) {
-          currentAngle -= 0.18;
-          ring.style.transform = `rotateY(${currentAngle}deg)`;
+      function renderLoop() {
+        if (!isDragging) {
+          if (targetAngle !== null) {
+            const diff = targetAngle - currentAngle;
+            currentAngle += diff * 0.12;
+            if (Math.abs(diff) < 0.05) {
+              currentAngle = targetAngle;
+              targetAngle = null;
+            }
+          } else if (Math.abs(velocity) > 0.02) {
+            currentAngle += velocity;
+            velocity *= 0.92;
+            if (!autoSpin && Math.abs(velocity) <= 0.08) {
+              targetAngle = Math.round(currentAngle / angleStep) * angleStep;
+              velocity = 0;
+            }
+          } else if (autoSpin) {
+            currentAngle -= 0.15;
+          }
         }
-        requestAnimationFrame(spinLoop);
+
+        ring.style.transform = `rotateY(${currentAngle.toFixed(3)}deg)`;
+        requestAnimationFrame(renderLoop);
       }
-      spinLoop();
+      renderLoop();
     })();
 
     /* =========================================================================
