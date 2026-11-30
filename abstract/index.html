@@ -53,8 +53,8 @@
       pointer-events: none;
       z-index: 0;
       display: block;
-      filter: blur(25px); /* Slight blur for atmospheric depth */
-      opacity: 0.75;
+      filter: blur(35px); /* Slight atmospheric blur */
+      opacity: 0.85;
     }
 
     /* ================= HEADER CONTROLS ================= */
@@ -307,7 +307,7 @@
       pointer-events: none;
     }
 
-    /* ================= VIEW 2: FILMSTRIP ================= */
+    /* ================= VIEW 2: FILMSTRIP (RESTORED TO WHITE) ================= */
     .filmstrip-view {
       position: fixed;
       top: 0;
@@ -342,18 +342,18 @@
       display: inline-flex;
       flex: 0 0 max-content;
       align-items: center;
-      background: #18181b; 
+      background: #e4e4e7; /* Clean white/light grey negative strip */
       padding: 20px 8vw;
       position: relative;
       height: 60vh;
       width: max-content;
       min-width: 100vw;
       box-shadow: -20px 30px 60px rgba(0, 0, 0, 0.95);
-      border-top: 1px solid #27272a;
-      border-bottom: 1px solid #27272a;
+      border-top: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
       background-image: 
-        radial-gradient(circle, #000000 55%, transparent 60%),
-        radial-gradient(circle, #000000 55%, transparent 60%);
+        radial-gradient(circle, #030305 55%, transparent 60%),
+        radial-gradient(circle, #030305 55%, transparent 60%);
       background-size: 36px 16px;
       background-repeat: repeat-x, repeat-x;
       background-position: top 4px left 16px, bottom 4px left 16px;
@@ -510,7 +510,7 @@
 </head>
 <body>
 
-  <!-- Live Abstract Triangles Background Canvas -->
+  <!-- Live Abstract Large Triangles Background Canvas -->
   <canvas id="abstract-canvas"></canvas>
 
   <!-- Header Controls -->
@@ -634,7 +634,7 @@
     renderGallery();
 
     /* =========================================================================
-       LIVE 5-COLOR RANDOM TRIANGLES BACKGROUND CANVAS
+       LIVE 5-COLOR LARGE SCALED TRIANGLES BACKGROUND CANVAS
        ========================================================================= */
     (function initAbstractBackground() {
       const canvas = document.getElementById('abstract-canvas');
@@ -651,22 +651,22 @@
 
       // 5 distinct colors for triangles
       const triangleColors = [
-        'rgba(220, 38, 38, 0.15)',   // Sunset Red
-        'rgba(59, 130, 246, 0.15)',  // Electric Blue
-        'rgba(168, 85, 247, 0.15)',  // Deep Purple
-        'rgba(234, 179, 8, 0.15)',   // Warm Amber
-        'rgba(20, 184, 166, 0.15)'   // Teal
+        'rgba(220, 38, 38, 0.14)',   // Sunset Red
+        'rgba(59, 130, 246, 0.14)',  // Electric Blue
+        'rgba(168, 85, 247, 0.14)',  // Deep Purple
+        'rgba(234, 179, 8, 0.14)',   // Warm Amber
+        'rgba(20, 184, 166, 0.14)'   // Teal
       ];
 
-      // Generate random triangles with varied size, position, orientation, and color
-      const triangles = Array.from({ length: 12 }, () => ({
+      // Significantly larger size range (280px to 550px) to comfortably fill and wash across the page
+      const triangles = Array.from({ length: 14 }, () => ({
         x: Math.random() * window.innerWidth,
-        y: Math.random() * 2000,
-        size: Math.random() * 160 + 60,
-        speedX: (Math.random() - 0.5) * 0.15,
-        speedY: (Math.random() - 0.5) * 0.15,
+        y: Math.random() * 2500,
+        size: Math.random() * 270 + 280,
+        speedX: (Math.random() - 0.5) * 0.12,
+        speedY: (Math.random() - 0.5) * 0.12,
         angle: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.004,
+        rotSpeed: (Math.random() - 0.5) * 0.002,
         color: triangleColors[Math.floor(Math.random() * triangleColors.length)]
       }));
 
@@ -676,7 +676,7 @@
         ctx.rotate(angle);
         ctx.fillStyle = color;
         ctx.beginPath();
-        // Equilateral triangle coordinates
+        // Equilateral triangle coordinates scaled up
         ctx.moveTo(0, -size * 0.8);
         ctx.lineTo(size * 0.7, size * 0.5);
         ctx.lineTo(-size * 0.7, size * 0.5);
@@ -686,7 +686,7 @@
       }
 
       function draw() {
-        time += 0.008;
+        time += 0.006;
 
         if (canvas.height !== document.documentElement.scrollHeight) {
           canvas.width = window.innerWidth;
@@ -696,14 +696,14 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         triangles.forEach(t => {
-          t.x += t.speedX + Math.sin(time + t.y) * 0.08;
+          t.x += t.speedX + Math.sin(time + t.y * 0.001) * 0.05;
           t.y += t.speedY;
           t.angle += t.rotSpeed;
 
-          if (t.x < -150) t.x = canvas.width + 150;
-          if (t.x > canvas.width + 150) t.x = -150;
-          if (t.y < -150) t.y = canvas.height + 150;
-          if (t.y > canvas.height + 150) t.y = -150;
+          if (t.x < -300) t.x = canvas.width + 300;
+          if (t.x > canvas.width + 300) t.x = -300;
+          if (t.y < -300) t.y = canvas.height + 300;
+          if (t.y > canvas.height + 300) t.y = -300;
 
           drawTriangle(t.x, t.y, t.size, t.angle, t.color);
         });
