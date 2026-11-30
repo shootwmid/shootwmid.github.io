@@ -48,7 +48,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= LIVE REACTIVE BACKGROUND CANVAS (PINNED TO HERO) ================= */
+    /* ================= LIVE REACTIVE BACKGROUND CANVAS ================= */
     #bg-canvas {
       position: absolute;
       top: 0;
@@ -111,15 +111,27 @@
       display: block;
     }
 
-    /* Seamless Gradient Vignette matching #060608 */
+    /* Updated Hero Vignette Gradient Fade */
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(6, 6, 8, 0.22) 0%, rgba(6, 6, 8, 0.78) 78%, #060608 100%),
-        linear-gradient(180deg, rgba(6, 6, 8, 0.5) 0%, transparent 25%, transparent 68%, #060608 100%);
+        radial-gradient(
+          ellipse at 50% 45%,
+          rgba(6, 6, 8, 0.12) 0%,
+          rgba(6, 6, 8, 0.45) 55%,
+          rgba(6, 6, 8, 0.85) 85%,
+          #060608 100%
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(6, 6, 8, 0.1) 45%,
+          rgba(6, 6, 8, 0.35) 65%,
+          rgba(6, 6, 8, 0.8) 85%,
+          #060608 100%
+        );
     }
 
     .hero-overlay {
@@ -172,10 +184,30 @@
 
     /* ================= 3D CYLINDER CAROUSEL (10 PHOTOS) ================= */
     .preview-section {
+      position: relative;
+      isolation: isolate;
       padding: 8rem 1rem 4.5rem;
       max-width: 1300px;
       margin: 0 auto;
       text-align: center;
+    }
+
+    /* Preview Section Gradient Blend Overlay */
+    .preview-section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -180px;
+      height: 180px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(6, 6, 8, 0.65) 55%,
+        #060608 100%
+      );
+      pointer-events: none;
+      z-index: -1;
     }
 
     .section-header {
@@ -472,11 +504,11 @@
   <!-- Interactive cursor spotlight -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- 1. HERO (PINNED BACKGROUND CANVAS ATTACHED DIRECTLY HERE) -->
+  <!-- Live Reactive Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 1. HERO -->
   <header class="hero">
-    <!-- Live Reactive Background Canvas Pinned to Hero -->
-    <canvas id="bg-canvas"></canvas>
-    
     <div id="shader-canvas"></div>
     <div class="hero-vignette"></div>
 
@@ -685,7 +717,7 @@
     })();
 
     /* =========================================================================
-       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS (PINNED INSIDE HERO)
+       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
