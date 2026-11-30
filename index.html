@@ -27,7 +27,7 @@
     }
 
     body {
-      background-color: #030305;
+      background-color: #060608;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
@@ -48,7 +48,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= LIVE DYNAMIC BACKGROUND CANVAS ================= */
+    /* ================= LIVE REACTIVE BACKGROUND CANVAS ================= */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -68,7 +68,7 @@
       width: 600px;
       height: 600px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.09) 0%, rgba(0, 0, 0, 0) 70%);
       transform: translate(-50%, -50%) translateZ(0);
       pointer-events: none;
       z-index: 0;
@@ -93,6 +93,7 @@
       overflow: hidden;
       z-index: 2;
       transform: translateZ(0);
+      background-color: #060608;
     }
 
     #shader-canvas {
@@ -110,15 +111,15 @@
       display: block;
     }
 
-    /* Clean Dark Vignette for Text Legibility over Sunset */
+    /* Seamless Gradient Vignette matching #060608 */
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(3, 3, 5, 0.25) 0%, rgba(3, 3, 5, 0.8) 75%, #030305 100%),
-        linear-gradient(180deg, rgba(3, 3, 5, 0.55) 0%, transparent 30%, transparent 70%, #030305 100%);
+        radial-gradient(circle at 50% 48%, rgba(6, 6, 8, 0.22) 0%, rgba(6, 6, 8, 0.78) 78%, #060608 100%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.5) 0%, transparent 25%, transparent 68%, #060608 100%);
     }
 
     .hero-overlay {
@@ -332,7 +333,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(3, 3, 5, 0.95) 100%);
+      background: linear-gradient(180deg, transparent 40%, rgba(6, 6, 8, 0.95) 100%);
       z-index: 1;
       transition: opacity 0.4s ease;
     }
@@ -471,7 +472,7 @@
   <!-- Interactive cursor spotlight -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Live Dynamic Atmospheric Background Canvas -->
+  <!-- Live Dynamic Reactive Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
   <!-- 1. HERO -->
@@ -684,41 +685,61 @@
     })();
 
     /* =========================================================================
-       2. LIVE DYNAMIC PROCEDURAL BACKGROUND (PULSING SUNSET ATMOSPHERE)
+       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS (SUNSET GLOW PARALLAX)
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
       const ctx = canvas.getContext('2d');
       let width, height, time = 0;
+      let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
 
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
+        mouseX = width * 0.5;
+        mouseY = height * 0.4;
+        targetMouseX = mouseX;
+        targetMouseY = mouseY;
       }
       window.addEventListener('resize', resize);
       resize();
 
-      const particles = Array.from({ length: 45 }, () => ({
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          targetMouseX = e.touches[0].clientX;
+          targetMouseY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      const particles = Array.from({ length: 50 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 1.8 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.25,
-        speedY: (Math.random() - 0.5) * 0.25 - 0.1,
-        alpha: Math.random() * 0.4 + 0.1
+        size: Math.random() * 2.2 + 0.6,
+        speedX: (Math.random() - 0.5) * 0.3,
+        speedY: (Math.random() - 0.5) * 0.3 - 0.12,
+        alpha: Math.random() * 0.45 + 0.1
       }));
 
       function draw() {
-        time += 0.01;
+        time += 0.012;
+        mouseX += (targetMouseX - mouseX) * 0.05;
+        mouseY += (targetMouseY - mouseY) * 0.05;
+
         ctx.clearRect(0, 0, width, height);
 
-        // Breathing red/sunset atmospheric glow that shifts organically
-        const pulseX = width * 0.5 + Math.sin(time * 0.5) * (width * 0.15);
-        const pulseY = height * 0.35 + Math.cos(time * 0.4) * (height * 0.1);
+        // Organic shifting sunset ember glow following mouse smoothly
+        const glowX = width * 0.5 + (mouseX - width * 0.5) * 0.15 + Math.sin(time * 0.6) * (width * 0.08);
+        const glowY = height * 0.35 + (mouseY - height * 0.35) * 0.15 + Math.cos(time * 0.5) * (height * 0.06);
 
-        let grad = ctx.createRadialGradient(pulseX, pulseY, 60, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
-        grad.addColorStop(0, '#1c080b');
-        grad.addColorStop(0.4, '#0a0406');
-        grad.addColorStop(1, '#030305');
+        let grad = ctx.createRadialGradient(glowX, glowY, 80, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        grad.addColorStop(0, '#22080d');
+        grad.addColorStop(0.45, '#0b0407');
+        grad.addColorStop(1, '#060608');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
@@ -731,7 +752,7 @@
           if (p.y < 0) p.y = height;
           if (p.y > height) p.y = 0;
 
-          ctx.fillStyle = `rgba(220, 150, 160, ${p.alpha * (0.8 + Math.sin(time + p.x) * 0.2)})`;
+          ctx.fillStyle = `rgba(235, 140, 155, ${p.alpha * (0.75 + Math.sin(time * 1.5 + p.x) * 0.25)})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
