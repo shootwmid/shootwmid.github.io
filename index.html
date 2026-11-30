@@ -111,27 +111,15 @@
       display: block;
     }
 
-    /* Updated Hero Vignette Gradient Fade */
+    /* Balanced Hero Vignette */
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(
-          ellipse at 50% 45%,
-          rgba(6, 6, 8, 0.12) 0%,
-          rgba(6, 6, 8, 0.45) 55%,
-          rgba(6, 6, 8, 0.85) 85%,
-          #060608 100%
-        ),
-        linear-gradient(
-          to bottom,
-          rgba(6, 6, 8, 0.1) 45%,
-          rgba(6, 6, 8, 0.35) 65%,
-          rgba(6, 6, 8, 0.8) 85%,
-          #060608 100%
-        );
+        radial-gradient(circle at 50% 48%, rgba(6, 6, 8, 0.15) 0%, rgba(6, 6, 8, 0.6) 75%, #060608 100%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.3) 0%, transparent 30%, transparent 70%, #060608 100%);
     }
 
     .hero-overlay {
@@ -190,24 +178,6 @@
       max-width: 1300px;
       margin: 0 auto;
       text-align: center;
-    }
-
-    /* Preview Section Gradient Blend Overlay */
-    .preview-section::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -180px;
-      height: 180px;
-      background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(6, 6, 8, 0.65) 55%,
-        #060608 100%
-      );
-      pointer-events: none;
-      z-index: -1;
     }
 
     .section-header {
@@ -504,7 +474,7 @@
   <!-- Interactive cursor spotlight -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Live Reactive Background Canvas -->
+  <!-- Live Reactive Atmospheric Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
   <!-- 1. HERO -->
@@ -582,7 +552,7 @@
     </div>
   </section>
 
-  <!-- 4. INSTAGRAM WIDGET SECTION -->
+  <!-- 4. INSTAGRAM FEED SECTION -->
   <section id="instagram" class="ig-section">
     <h2 class="section-title">Instagram Feed</h2>
     <div class="ig-widget-box">
@@ -717,7 +687,7 @@
     })();
 
     /* =========================================================================
-       2. LIVE REACTIVE AMBIENT BACKGROUND CANVAS
+       2. LIVE ATMOSPHERIC DRAFT CANVAS (SUNSET GLOW & DRIFTING LIGHT PLUMES)
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
@@ -748,32 +718,35 @@
         }
       }, { passive: true });
 
-      const particles = Array.from({ length: 40 }, () => ({
+      // Organic drifting sunset light dust particles
+      const particles = Array.from({ length: 45 }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        size: Math.random() * 2.0 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.25,
-        speedY: (Math.random() - 0.5) * 0.25 - 0.1,
-        alpha: Math.random() * 0.4 + 0.1
+        size: Math.random() * 2.5 + 0.8,
+        speedX: (Math.random() - 0.5) * 0.2,
+        speedY: (Math.random() - 0.5) * 0.2 - 0.08,
+        alpha: Math.random() * 0.35 + 0.05
       }));
 
       function draw() {
-        time += 0.012;
+        time += 0.01;
         mouseX += (targetMouseX - mouseX) * 0.05;
         mouseY += (targetMouseY - mouseY) * 0.05;
 
         ctx.clearRect(0, 0, width, height);
 
-        const glowX = width * 0.5 + (mouseX - width * 0.5) * 0.12 + Math.sin(time * 0.6) * (width * 0.06);
-        const glowY = height * 0.4 + (mouseY - height * 0.4) * 0.12 + Math.cos(time * 0.5) * (height * 0.05);
+        // Rich, warm sunset core gradient that gently breathes and shifts with the mouse
+        const glowX = width * 0.5 + (mouseX - width * 0.5) * 0.1 + Math.sin(time * 0.5) * (width * 0.07);
+        const glowY = height * 0.4 + (mouseY - height * 0.4) * 0.1 + Math.cos(time * 0.4) * (height * 0.05);
 
-        let grad = ctx.createRadialGradient(glowX, glowY, 60, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
-        grad.addColorStop(0, '#22080d');
-        grad.addColorStop(0.45, '#0b0407');
-        grad.addColorStop(1, '#060608');
+        let grad = ctx.createRadialGradient(glowX, glowY, 40, width * 0.5, height * 0.45, Math.max(width, height) * 0.8);
+        grad.addColorStop(0, '#2d0a12');   // Rich sunset red-crimson core
+        grad.addColorStop(0.35, '#15060a'); // Deep warm ambient transition
+        grad.addColorStop(1, '#060608');    // Seamless page dark base
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
+        // Drifting light plumes
         particles.forEach(p => {
           p.x += p.speedX;
           p.y += p.speedY;
@@ -783,7 +756,7 @@
           if (p.y < 0) p.y = height;
           if (p.y > height) p.y = 0;
 
-          ctx.fillStyle = `rgba(235, 140, 155, ${p.alpha * (0.75 + Math.sin(time * 1.5 + p.x) * 0.25)})`;
+          ctx.fillStyle = `rgba(244, 150, 165, ${p.alpha * (0.7 + Math.sin(time * 1.2 + p.x) * 0.3)})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
