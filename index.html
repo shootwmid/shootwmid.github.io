@@ -48,7 +48,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* ================= DYNAMIC PROCEDURAL BACKGROUND CANVAS ================= */
+    /* ================= LIVE DYNAMIC BACKGROUND CANVAS ================= */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -68,7 +68,7 @@
       width: 600px;
       height: 600px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(185, 28, 28, 0.07) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
       transform: translate(-50%, -50%) translateZ(0);
       pointer-events: none;
       z-index: 0;
@@ -80,7 +80,7 @@
       z-index: 1;
     }
 
-    /* ================= HERO SECTION (EDITORIAL STYLE) ================= */
+    /* ================= HERO SECTION ================= */
     .hero {
       position: relative;
       width: 100%;
@@ -110,15 +110,15 @@
       display: block;
     }
 
-    /* Clean Dark Vignette for Legibility */
+    /* Clean Dark Vignette for Text Legibility over Sunset */
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(3, 3, 5, 0.2) 0%, rgba(3, 3, 5, 0.78) 75%, #030305 100%),
-        linear-gradient(180deg, rgba(3, 3, 5, 0.5) 0%, transparent 30%, transparent 70%, #030305 100%);
+        radial-gradient(circle at 50% 48%, rgba(3, 3, 5, 0.25) 0%, rgba(3, 3, 5, 0.8) 75%, #030305 100%),
+        linear-gradient(180deg, rgba(3, 3, 5, 0.55) 0%, transparent 30%, transparent 70%, #030305 100%);
     }
 
     .hero-overlay {
@@ -471,10 +471,10 @@
   <!-- Interactive cursor spotlight -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Dynamic Procedural Background Canvas -->
+  <!-- Live Dynamic Atmospheric Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- 1. HERO (CLEAN EDITORIAL TYPOGRAPHY & SUNSET BACKGROUND) -->
+  <!-- 1. HERO -->
   <header class="hero">
     <div id="shader-canvas"></div>
     <div class="hero-vignette"></div>
@@ -487,7 +487,7 @@
     <a href="#preview" class="scroll-cue">Scroll Down &darr;</a>
   </header>
 
-  <!-- 2. QUICK PREVIEW CAROUSEL (10 PHOTOS, BUTTERY SMOOTH INERTIA) -->
+  <!-- 2. QUICK PREVIEW CAROUSEL (10 PHOTOS) -->
   <section id="preview" class="preview-section">
     <div class="section-header">
       <h2 class="section-title">Gallery Preview</h2>
@@ -684,12 +684,12 @@
     })();
 
     /* =========================================================================
-       2. PROCEDURAL ATMOSPHERIC BACKGROUND
+       2. LIVE DYNAMIC PROCEDURAL BACKGROUND (PULSING SUNSET ATMOSPHERE)
        ========================================================================= */
     (function initBackgroundCanvas() {
       const canvas = document.getElementById('bg-canvas');
       const ctx = canvas.getContext('2d');
-      let width, height;
+      let width, height, time = 0;
 
       function resize() {
         width = canvas.width = window.innerWidth;
@@ -698,21 +698,26 @@
       window.addEventListener('resize', resize);
       resize();
 
-      const particles = Array.from({ length: 30 }, () => ({
+      const particles = Array.from({ length: 45 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 1.4 + 0.4,
-        speedX: (Math.random() - 0.5) * 0.18,
-        speedY: (Math.random() - 0.5) * 0.18 - 0.08,
-        alpha: Math.random() * 0.35 + 0.08
+        size: Math.random() * 1.8 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.25,
+        speedY: (Math.random() - 0.5) * 0.25 - 0.1,
+        alpha: Math.random() * 0.4 + 0.1
       }));
 
       function draw() {
+        time += 0.01;
         ctx.clearRect(0, 0, width, height);
 
-        let grad = ctx.createRadialGradient(width * 0.5, height * 0.25, 50, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
-        grad.addColorStop(0, '#120709');
-        grad.addColorStop(0.45, '#070508');
+        // Breathing red/sunset atmospheric glow that shifts organically
+        const pulseX = width * 0.5 + Math.sin(time * 0.5) * (width * 0.15);
+        const pulseY = height * 0.35 + Math.cos(time * 0.4) * (height * 0.1);
+
+        let grad = ctx.createRadialGradient(pulseX, pulseY, 60, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        grad.addColorStop(0, '#1c080b');
+        grad.addColorStop(0.4, '#0a0406');
         grad.addColorStop(1, '#030305');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
@@ -726,7 +731,7 @@
           if (p.y < 0) p.y = height;
           if (p.y > height) p.y = 0;
 
-          ctx.fillStyle = `rgba(180, 175, 195, ${p.alpha})`;
+          ctx.fillStyle = `rgba(220, 150, 160, ${p.alpha * (0.8 + Math.sin(time + p.x) * 0.2)})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
